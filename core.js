@@ -1,5 +1,5 @@
 export const VERSION=1;
-export const ENERGY={attack:10,skill:25,charge:20};
+export const ENERGY={attack:10,skill:25,charge:10,quest:5,blessing:20,respawn:20};
 export const HAIRSTYLES=['짧은 삐침','일자 단발','둥근 곱슬','가르마 묶음'];
 export const HAIR_COLORS=['갈색','검정','금색','남색'];
 export const CHARTS={
@@ -2196,6 +2196,353 @@ export const DROUGHT={
  ]
 };
 DROUGHT.charts=CHARTS;DROUGHT.requests=REQUESTS;RESEARCH.push(DROUGHT.research);
+
+// Additional reading requests use observed figures; table and graph sources remain separate.
+CHARTS.heatMonthTable={"id": "heatMonthTable", "presentation": "table", "title": "월별 폭염 기록표", "scope": "2024년 7~9월 · 전국 관측 지점 평균", "unit": "일", "columns": ["월", "2024년", "평년"], "rows": [["7월", 4.3, 4.1], ["8월", 16.9, 5.9], ["9월", 6.0, 0.2]], "normalColumn": 2, "normalPeriod": "1991~2020년", "note": "같은 줄에서 해당 달의 두 값을 나란히 비교해요.", "source": null};
+CHARTS.heatRegions={"id": "heatRegions", "title": "2024년 세 지역의 폭염 일수", "scope": "전주·정읍·남원 관측지점 · 연간", "unit": "일", "labels": ["전주", "정읍", "남원"], "series": [{"name": "2024년", "values": [46, 51, 44], "color": "#bf694b"}], "yMax": 60, "tick": 10, "axisLabel": "지역", "readGuide": ["2024년 세 관측지점의 폭염 일수예요.", "막대 높이와 지역 이름을 함께 살펴봐요."], "note": "세 관측지점의 값이며 전국 평균이 아니에요.", "source": {"label": "전주기상지청 · 2024년 전북 연 기후특성", "kind": "observed", "url": "https://www.kma.go.kr/kma/flexer/html/press2/2025/01/09/ATC202501090954211_9dfe22b2-cd78-41e7-885c-6fd645173aeb.hwp.files/Sections1.html", "detail": "14쪽 연 폭염일수 최다 순위의 2024년 값: 전주46일·정읍51일·남원44일", "date": "2025-01-09"}};
+CHARTS.coldPeriodTable={"id": "coldPeriodTable", "presentation": "table", "title": "기간이 다른 한파 기록표", "scope": "2024년 12월~2025년 2월 · 전국 62개 지점 평균", "unit": "일", "columns": ["기간", "관측값", "평년"], "rows": [["겨울 전체", 4.3, 6.4], ["2월", 2.4, 1.5]], "normalColumn": 2, "normalPeriod": "1991~2020년", "note": "겨울 전체는 12월~다음 해2월이에요. 2월이 이미 포함돼 있어요.", "source": {"label": "기상청 · 2024/25년 겨울철 기후특성", "kind": "observed", "url": "https://www.kma.go.kr/kma/flexer/html/press/2025/03/05/ATC202503051608232_efdb598c-48f5-47f3-aeb8-8f021da046b5.hwp.files/Sections1.html", "detail": "22쪽 겨울철 평년대비 표,23쪽 2025년2월 평년대비 표의 한파 일수", "date": "2025-03-06"}};
+CHARTS.coldFebruary={"id": "coldFebruary", "title": "2월의 전국 한파 일수", "scope": "각 해 2월 · 전국 62개 지점 평균", "unit": "일", "labels": ["2024년 2월", "2025년 2월"], "series": [{"name": "관측값", "values": [0.1, 2.4], "color": "#638a98"}], "baseline": {"value": 1.5, "label": "평년 1.5일"}, "normalPeriod": "1991~2020년", "yMax": 3, "tick": 1, "axisLabel": "연도", "note": "2월끼리 비교해요. 겨울 전체의 평년6.4일과 구별해요.", "source": {"label": "기상청 · 2024/25년 겨울철 기후특성", "kind": "observed", "url": "https://www.kma.go.kr/kma/flexer/html/press/2025/03/05/ATC202503051608232_efdb598c-48f5-47f3-aeb8-8f021da046b5.hwp.files/Sections1.html", "detail": "23쪽 2025년2월 평년대비 표:2025년2.4일·2024년0.1일·2월 평년1.5일", "date": "2025-03-06"}};
+CHARTS.rainMonthTable={"id": "rainMonthTable", "presentation": "table", "title": "두 달의 강수량 기록표", "scope": "2024년 2월·8월 · 전국 관측 지점 평균", "unit": "mm", "columns": ["월", "2024년", "평년"], "rows": [["2월", 102.6, 35.7], ["8월", 87.3, 282.6]], "normalColumn": 2, "normalPeriod": "1991~2020년", "note": "달의 이름과 연도 열을 먼저 확인해요.", "source": {"label": "기상청 · 2024년 연 기후특성", "kind": "observed", "url": "https://www.kma.go.kr/kma/flexer/html/press/2025/01/09/ATC202501090914272_ecf71522-0d6b-4881-925a-8330dd5407bb.hwp.files/Sections1.html", "detail": "본문 표1과 붙임1 월별 강수량:2월102.6/평년35.7mm,8월87.3/평년282.6mm", "date": "2025-01-09"}};
+CHARTS.rainSummer={"id": "rainSummer", "title": "2024년 7~9월 전국 강수량", "scope": "2024년 각 달의 합계 · 전국 관측 지점 평균", "unit": "mm", "labels": ["7월", "8월", "9월"], "series": [{"name": "2024년", "values": [383.6, 87.3, 241.0], "color": "#638a98"}, {"name": "평년", "values": [296.5, 282.6, 155.1], "color": "#799986"}], "normalPeriod": "1991~2020년", "yMax": 400, "tick": 100, "axisLabel": "월", "note": "한 해의 합계가 비슷해도 달별 물 사정은 다를 수 있어요.", "source": {"label": "기상청 · 2024년 연 기후특성", "kind": "observed", "url": "https://www.kma.go.kr/kma/flexer/html/press/2025/01/09/ATC202501090914272_ecf71522-0d6b-4881-925a-8330dd5407bb.hwp.files/Sections1.html", "detail": "붙임1의 월별 강수량 본문 및 그림3:7월383.6/296.5,8월87.3/282.6,9월241.0/155.1mm", "date": "2025-01-09"}};
+CHARTS.heatRegions.decimals=0;
+CHARTS.heatMonthTable.source={...CHARTS.heatMonth.source,detail:CHARTS.heatMonth.source.detail+"（7~9월을 표로 재구성）"};
+RESEARCH[0].push(...[
+ {
+  "id": "heat-table",
+  "title": "표에서 달과 평년 찾기",
+  "x": 3730,
+  "chart": "heatMonthTable",
+  "offer": [
+   "이번에는 같은 기록을 표로 펼쳐 보자.",
+   "달의 줄과 연도의 칸을 맞춰 읽어 줘!"
+  ],
+  "report": [
+   "표에서도 달과 연도를 맞춰야 하는구나.",
+   "숫자만 고르지 않고 무슨 기록인지 잘 확인했어!"
+  ],
+  "questions": [
+   {
+    "id": "heat-table-cell",
+    "q": "2024년 7월의 폭염 일수는?",
+    "a": [
+     "4.1일",
+     "4.3일",
+     "16.9일"
+    ],
+    "correct": 1,
+    "why": "7월 줄과 2024년 열이 만나는 4.3일을 읽어. 4.1일은 같은 달의 평년이야.",
+    "topic": 3,
+    "art": "record"
+   },
+   {
+    "id": "heat-table-column",
+    "q": "9월 줄의 6.0일과 0.2일은 각각 무엇일까?",
+    "a": [
+     "2024년 기록과 평년 기록",
+     "평년 기록과 2024년 기록",
+     "2024년 기록과 다음 해 예보"
+    ],
+    "correct": 0,
+    "why": "위쪽 열 이름을 보면 6.0은 2024년,0.2는평년 기록이야.",
+    "topic": 3,
+    "art": "record"
+   },
+   {
+    "id": "heat-table-report",
+    "q": "7월 기록을 표에 맞게 보고하면?",
+    "a": [
+     "2024년과 평년이 같다",
+     "2024년이 평년보다 적다",
+     "2024년이 평년보다 많다"
+    ],
+    "correct": 2,
+    "why": "7월은 2024년 4.3일,평년 4.1일이야. 같은 줄의 두 값을 비교해.",
+    "topic": 3,
+    "art": "record"
+   }
+  ]
+ },
+ {
+  "id": "heat-region",
+  "title": "지역마다 쉼터 계획 세우기",
+  "x": 4010,
+  "chart": "heatRegions",
+  "offer": [
+   "다른 지역의 폭염 기록도 살펴보자.",
+   "지역별로 쉼터 준비가 필요한 까닭을 알려 줘."
+  ],
+  "report": [
+   "세 지역의 폭염 일수가 서로 다르네.",
+   "전국 평균만으로 각 지역의 준비를 같게 정하지 않겠어!"
+  ],
+  "questions": [
+   {
+    "id": "heat-region-max",
+    "q": "폭염 일수가 가장 많은 곳은?",
+    "a": [
+     "정읍",
+     "전주",
+     "남원"
+    ],
+    "correct": 0,
+    "why": "정읍 51일의 막대가 가장 높아. 지역 이름과 값을 함께 읽어.",
+    "topic": 3,
+    "art": "record"
+   },
+   {
+    "id": "heat-region-compare",
+    "q": "전주와 남원 기록을 비교하면?",
+    "a": [
+     "전주는 44일,남원은 46일이다",
+     "전주는 46일,남원은 44일이다",
+     "전주와 남원은 모두 51일이다"
+    ],
+    "correct": 1,
+    "why": "전주는 46일,남원은 44일이야. 두 지역의 막대를 구별해.",
+    "topic": 3,
+    "art": "record"
+   },
+   {
+    "id": "heat-region-plan",
+    "q": "이 자료를 보고 세울 쉼터 계획은?",
+    "a": [
+     "세 지역의 값으로 전국 모든 지역을 정하기",
+     "전국 평균만으로 세 지역을 같게 준비하기",
+     "지역별 기록과 예보를 살피며 준비하기"
+    ],
+    "correct": 2,
+    "why": "이 그래프는세 지역의 기록이야. 각 지역의 상황과 예보를 함께 살펴.",
+    "topic": 3,
+    "art": "record"
+   }
+  ]
+ }
+]);
+RESEARCH[1].push(...[
+ {
+  "id": "cold-period",
+  "title": "겹치는 기간을 구별하자",
+  "x": 3730,
+  "chart": "coldPeriodTable",
+  "offer": [
+   "겨울 전체와 2월 기록을 한 표에 모았어.",
+   "기간을 살피고 숫자를 더해도 되는지 알려줄래?"
+  ],
+  "report": [
+   "2월은 겨울 전체에 이미 들어 있구나!",
+   "기록의 기간부터 확인하는 습관이 생겼네."
+  ],
+  "questions": [
+   {
+    "id": "cold-period-cell",
+    "q": "관측된 2월의 한파 일수는?",
+    "a": [
+     "4.3일",
+     "1.5일",
+     "2.4일"
+    ],
+    "correct": 2,
+    "why": "2월 줄의 관측값 열은 2.4일이야. 1.5일은 2월의 평년이야.",
+    "topic": 3,
+    "art": "record"
+   },
+   {
+    "id": "cold-period-normal",
+    "q": "겨울 전체의 평년 한파 일수는?",
+    "a": [
+     "6.4일",
+     "4.3일",
+     "1.5일"
+    ],
+    "correct": 0,
+    "why": "겨울 전체 줄과평년 열이 만나는 6.4일을 읽어.",
+    "topic": 3,
+    "art": "record"
+   },
+   {
+    "id": "cold-period-overlap",
+    "q": "겨울 4.3일에 2월 2.4일을 더하면 안 되는 까닭은?",
+    "a": [
+     "두 기록의 단위가 서로 다르기 때문이다",
+     "2월이 겨울 전체에 이미 포함되기 때문이다",
+     "평년은 관측값에 언제나 더해야 하기 때문이다"
+    ],
+    "correct": 1,
+    "why": "두 기록 모두 단위는 일이야. 2월을 더하면 같은 기간을 두 번 세게 돼.",
+    "topic": 3,
+    "art": "record"
+   }
+  ]
+ },
+ {
+  "id": "cold-february",
+  "title": "늦겨울 배달 준비하기",
+  "x": 4010,
+  "chart": "coldFebruary",
+  "offer": [
+   "이번에는 2월끼리 비교한 그래프야.",
+   "늦겨울 배달에도 방한 준비가 필요할까?"
+  ],
+  "report": [
+   "2025년 2월은 이전 해와 평년보다 한파가 많았구나.",
+   "봄이 가까워져도 예보를 확인하며 방한 준비를 이어가자!"
+  ],
+  "questions": [
+   {
+    "id": "cold-february-read",
+    "q": "2025년 2월의 한파 일수는?",
+    "a": [
+     "0.1일",
+     "2.4일",
+     "1.5일"
+    ],
+    "correct": 1,
+    "why": "2025년 2월 막대 위의 2.4일을 읽어. 점선은평년 1.5일이야.",
+    "topic": 3,
+    "art": "record"
+   },
+   {
+    "id": "cold-february-compare",
+    "q": "2025년 2월 기록을 비교하면?",
+    "a": [
+     "이전 해보다 많고 평년보다 적다",
+     "이전 해보다 적고 평년보다 많다",
+     "이전 해보다 많고 평년보다 많다"
+    ],
+    "correct": 2,
+    "why": "2.4일은 이전 해 0.1일보다 많고 평년 1.5일보다도 많아.",
+    "topic": 3,
+    "art": "record"
+   },
+   {
+    "id": "cold-february-plan",
+    "q": "2월 배달에 알맞은 준비는?",
+    "a": [
+     "추위 예보를 확인하고 방한 물품 준비하기",
+     "봄이 가까워졌으므로 방한 물품 치우기",
+     "지난해 2월이 따뜻했으므로 같은 날씨로 정하기"
+    ],
+    "correct": 0,
+    "why": "늦겨울에도 한파가 있을 수 있어. 이전 해 기록만으로 오늘 날씨를 정하지 않아.",
+    "topic": 3,
+    "art": "record"
+   }
+  ]
+ }
+]);
+RESEARCH[2].push(...[
+ {
+  "id": "drought-month-table",
+  "title": "겨울과 여름의 비 기록표",
+  "x": 3730,
+  "chart": "rainMonthTable",
+  "offer": [
+   "대개 여름에 비가 많지만 해마다 다를 수 있네.",
+   "2024년 두 달의 실제 기록을 읽어 주겠나?"
+  ],
+  "report": [
+   "이 해에는 2월이 8월보다 비가 많았군.",
+   "계절 이름만 보고 물 공급을 정하면 안 되겠어!"
+  ],
+  "questions": [
+   {
+    "id": "drought-table-read",
+    "q": "2024년 2월의 강수량은?",
+    "a": [
+     "35.7mm",
+     "102.6mm",
+     "87.3mm"
+    ],
+    "correct": 1,
+    "why": "2월 줄과 2024년 열의 102.6mm를 읽어. 35.7mm는평년이야.",
+    "topic": 3,
+    "art": "record"
+   },
+   {
+    "id": "drought-table-compare",
+    "q": "2024년 두 달의 실제 강수량을 비교하면?",
+    "a": [
+     "2월이 8월보다 많다",
+     "2월과 8월이 같다",
+     "2월이 8월보다 적다"
+    ],
+    "correct": 0,
+    "why": "2024년 열에서 102.6mm와 87.3mm를 비교해. 평년 열과 섞지 않아.",
+    "topic": 3,
+    "art": "record"
+   },
+   {
+    "id": "drought-table-normal",
+    "q": "8월의 관측값을 평년과 비교하면?",
+    "a": [
+     "87.3mm로 평년과 같다",
+     "87.3mm로 평년보다 많다",
+     "87.3mm로 평년보다 적다"
+    ],
+    "correct": 2,
+    "why": "8월 관측값 87.3mm는 같은 달 평년 282.6mm보다 적어.",
+    "topic": 3,
+    "art": "record"
+   }
+  ]
+ },
+ {
+  "id": "drought-season",
+  "title": "물 보급은 어느 달에 더 살필까?",
+  "x": 4010,
+  "chart": "rainSummer",
+  "offer": [
+   "이번에는 7~9월을 그래프로 비교해 보세.",
+   "한 달에 비가 많았다고 다른 달도 안심할 수 있을까?"
+  ],
+  "report": [
+   "8월은 앞뒤 달과 달리 평년보다 비가 적었군.",
+   "월별 기록과 마을 물 사정을 함께 살피며 보급을 준비하겠네."
+  ],
+  "questions": [
+   {
+    "id": "drought-season-min",
+    "q": "2024년 강수량이 가장 적은 달은?",
+    "a": [
+     "7월",
+     "9월",
+     "8월"
+    ],
+    "correct": 2,
+    "why": "관측값 막대에서 8월 87.3mm가 가장 낮아. 초록 막대는평년이야.",
+    "topic": 3,
+    "art": "record"
+   },
+   {
+    "id": "drought-season-normal",
+    "q": "세 달 중 평년보다 강수량이 적은 달은?",
+    "a": [
+     "8월",
+     "7월",
+     "9월"
+    ],
+    "correct": 0,
+    "why": "8월만 관측값 막대가 같은 달의 초록색 평년 막대보다 낮아.",
+    "topic": 3,
+    "art": "record"
+   },
+   {
+    "id": "drought-season-plan",
+    "q": "월별 자료를 반영한 물 보급 계획은?",
+    "a": [
+     "7월에 비가 많았으므로 8월 점검 생략하기",
+     "달별 비 기록과 실제 물 부족을 함께 확인하기",
+     "전국 평균과 모든 마을의 물 사정을 같게 보기"
+    ],
+    "correct": 1,
+    "why": "한 해의 합계가 비슷해도 달별 차이가 커. 실제 마을의 물 사정도 확인해.",
+    "topic": 3,
+    "art": "record"
+   }
+  ]
+ }
+]);
+
 export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export function initialState(){return {version:VERSION,chapter:0,restored:[],stones:[],reflected:[],blessings:[],journeys:[],researchAccepted:[],researchAnswers:[],researchDone:[],researchFirst:[],assessmentEdition:2,taskPhases:{},quest:0,accepted:false,completed:[],clues:[],killed:[],crates:[],supplies:[],records:[],plans:[],bossDead:false,finished:false,xp:0,hp:6,energy:100,x:230,checkpoint:230,learned:0,introSeen:false,sound:false,firstCharge:false,hair:0,color:0,styleVersion:0,appearanceReady:false,playerName:'',profileReady:false,lessonSeen:[],practiceDone:[],practiceFirst:[],testAnswers:[],testReviewed:[]};}
 export class Adventure {
@@ -2215,12 +2562,12 @@ export class Adventure {
  maxEnergy(){return 100+this.s.blessings.length*20;}
  restoreVillage(){if(!this.s.finished||!this.s.stones.includes(this.s.chapter)||this.s.restored.includes(this.s.chapter))return false;this.s.restored.push(this.s.chapter);return true;}
  reflect(){if(!this.s.finished||!this.s.stones.includes(this.s.chapter)||this.s.reflected.includes(this.s.chapter))return false;this.s.reflected.push(this.s.chapter);return true;}
- bless(){if(!this.s.finished||!this.s.reflected.includes(this.s.chapter)||this.s.blessings.includes(this.s.chapter))return false;this.s.blessings.push(this.s.chapter);this.s.energy=this.maxEnergy();this.s.hp=6;return true;}
+ bless(){if(!this.s.finished||!this.s.reflected.includes(this.s.chapter)||this.s.blessings.includes(this.s.chapter))return false;this.s.blessings.push(this.s.chapter);this.s.energy=Math.min(this.maxEnergy(),this.s.energy+ENERGY.blessing);this.s.hp=6;return true;}
  advanceVillage(){
   if(this.s.chapter>=2||!this.s.finished||!this.s.blessings.includes(this.s.chapter))return false;
   const nextChapter=this.s.chapter+1,archive={chapter:this.s.chapter,assessmentEdition:this.s.assessmentEdition,taskPhases:{...this.s.taskPhases}};for(const key of ['completed','clues','killed','crates','supplies','records','plans','lessonSeen','practiceDone','practiceFirst','testAnswers','testReviewed','researchAccepted','researchAnswers','researchDone','researchFirst'])archive[key]=[...this.s[key]];
-  this.s.journeys=[...this.s.journeys.filter(j=>j.chapter!==this.s.chapter),archive];const keep={};for(const key of ['hair','color','styleVersion','playerName','profileReady','appearanceReady','xp','sound','introSeen','restored','stones','reflected','blessings','journeys'])keep[key]=this.s[key];
-  Object.assign(this.s,initialState(),keep,{chapter:nextChapter});this.s.energy=this.maxEnergy();return true;
+  this.s.journeys=[...this.s.journeys.filter(j=>j.chapter!==this.s.chapter),archive];const keep={};for(const key of ['hair','color','styleVersion','playerName','profileReady','appearanceReady','xp','energy','sound','introSeen','restored','stones','reflected','blessings','journeys'])keep[key]=this.s[key];
+  Object.assign(this.s,initialState(),keep,{chapter:nextChapter});return true;
  }
  setProfile(hair,color,name){const clean=Array.from(String(name).trim().replace(/\s+/g,' ')).slice(0,8).join('');if(!clean||!Number.isInteger(hair)||!Number.isInteger(color)||hair<0||hair>=4||color<0||color>=4)return false;this.s.hair=hair;this.s.color=color;this.s.styleVersion=2;this.s.appearanceReady=true;this.s.playerName=clean;this.s.profileReady=true;return true;}
  accept(){if(this.s.finished)return false;this.s.accepted=true;this.s.learned=Math.max(this.s.learned,this.s.quest);return true;}
@@ -2235,11 +2582,11 @@ export class Adventure {
  testGaps(){return this.s.testAnswers.length===5?this.content().final.filter((q,i)=>this.s.testAnswers[i]!==q.correct).map(q=>q.topic):[];}
  hasPassedTest(){return this.s.testAnswers.length===5&&this.testGaps().every(topic=>this.s.testReviewed.includes(topic));}
  canComplete(){return this.evidenceReady()&&this.lessonComplete()&&(this.s.quest<4||this.hasPassedTest())&&(this.s.quest!==3||!this.nextResearch());}
- complete(){if(!this.canComplete())return false;const q=this.s.quest;this.s.completed.push(q);this.s.xp+=this.content().quests[q].reward;this.s.hp=6;this.s.energy=this.maxEnergy();this.s.accepted=false;if(q===4){this.s.finished=true;if(!this.s.stones.includes(this.s.chapter))this.s.stones.push(this.s.chapter);}else this.s.quest++;return true;}
+ complete(){if(!this.canComplete())return false;const q=this.s.quest;this.s.completed.push(q);this.s.xp+=this.content().quests[q].reward;this.s.hp=6;this.s.energy=Math.min(this.maxEnergy(),this.s.energy+ENERGY.quest);this.s.accepted=false;if(q===4){this.s.finished=true;if(!this.s.stones.includes(this.s.chapter))this.s.stones.push(this.s.chapter);}else this.s.quest++;return true;}
  spend(amount){if(this.s.energy<amount)return false;this.s.energy-=amount;return true;}
  charge(correct){if(correct)this.s.energy=Math.min(this.maxEnergy(),this.s.energy+ENERGY.charge);return this.s.energy;}
  hurt(){this.s.hp=Math.max(0,this.s.hp-1);return this.s.hp;}
- respawn(){this.s.hp=6;this.s.energy=this.maxEnergy();this.s.x=this.s.checkpoint;}
+ respawn(){this.s.hp=6;this.s.energy=Math.max(this.s.energy,Math.min(ENERGY.respawn,this.maxEnergy()));this.s.x=this.s.checkpoint;}
  quizPool(){return this.content().questions.filter(q=>q.level<=this.s.learned);}
  serialize(){return JSON.stringify(this.s);}
 }
