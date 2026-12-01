@@ -1,4 +1,4 @@
-import {Adventure, QUESTS, QUESTIONS, HAIRSTYLES, HAIR_COLORS, LESSONS, FINAL_TEST, REVIEW_TEST, ENERGY, clamp} from './core.js?v=drought-question-16';
+import {Adventure, QUESTS, QUESTIONS, HAIRSTYLES, HAIR_COLORS, LESSONS, FINAL_TEST, REVIEW_TEST, ENERGY, clamp} from './core.js?v=normal-guide-17';
 
 const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d',{alpha:false});
 const SAVE_KEY='five-villages-sun-v1';
@@ -539,12 +539,17 @@ function drawRecordChart(chart,x,y,w,h=345){
 }
 function showChartSource(chart){modal={type:'source',chart,returnTo:modal};clearInput();}
 function learningNextLabel(m){if(m.type==='research'){const r=content().research.find(r=>r.id===m.researchId);return m.index===r.questions.length-1?'관측소에 결과 보고':'다음 자료 문제';}if(m.type==='test')return m.index===4?'첫 도전 결과 보기':`${m.index+2}번 문제 풀기`;if(m.type==='review')return m.queue.length>1?'다음 오답 영역 확인':'재확인 결과 보기';return m.index===m.queue.length-1?m.actionLabel:content().lessons[m.q].practice[m.queue[m.index+1]].task;}
+function normalGuideLines(chart){
+ const marker=chart.baseline?'갈색 점선을':chart.series.find(s=>s.name==='평년')?.color==='#799986'?'초록색 막대를':'‘평년’이라고 표시된 막대를';
+ return [`평년은 ${chart.normalPeriod} 30년 동안의 평균이에요.`,`그래프에서는 ${marker} 보면 돼요.`];
+}
+function drawNormalGuide(chart,x,y,w){let top=y;for(const line of normalGuideLines(chart))top+=paragraphs(line,x,top,w,20,26,'#526d45');}
 function drawDataQuestion(m){
  const q=m.question,chart=q.diagram,w=Math.min(1100,W-44),x=(W-w)/2,y=35,rw=w*.36,rx=x+w*.60;panel(x,y,w,650);ribbon(m.type==='research'?`자료 해석 ${m.index+1} / 3`:m.type==='test'?`수호대 확인 ${m.index+1} / 5`:'관측 자료 읽기',W/2-220,y-24,440);
- text(m.type==='research'?content().research.find(r=>r.id===m.researchId).title:chart.source.label,W/2,y+72,20,'#7a6045','center');drawRecordChart(chart,x+20,y+102,w*.55,345);
+ text(m.type==='research'?content().research.find(r=>r.id===m.researchId).title:chart.source.label,W/2,y+72,20,'#7a6045','center');drawRecordChart(chart,x+20,y+102,w*.55,320);drawNormalGuide(chart,x+28,y+455,w*.55-16);
  typedParagraphs(q.q,m.elapsed,rx,y+120,rw,26,35,'#49321e','left',700);
  for(let i=0;i<3;i++){const actual=m.order[i],bad=m.wrong.includes(actual)||(m.answered&&!m.correct&&actual===m.selected),right=m.answered&&actual===q.correct,disabled=m.answered||m.wrong.includes(actual),by=y+246+i*78;button('',rx-8,by,rw+16,72,()=>answerLearning(i),{disabled});const lines=wrap(q.a[actual],rw-26,21,700);paragraphs(q.a[actual],rx+rw/2,by+36-(lines.length-1)*12,rw-26,21,24,right?'#466f3c':bad?'#9d6347':'#49321e','center',700);if(!disabled)hits[hits.length-1].label=q.a[actual];}
- if(m.feedback)typedParagraphs(m.feedback,m.feedbackElapsed,W/2,y+500,w-90,22,28,'#655039','center');
+ if(m.feedback)typedParagraphs(m.feedback,m.feedbackElapsed,W/2,y+520,w-90,21,26,'#655039','center');
  button('출처·읽는 법',x+32,y+578,175,48,()=>showChartSource(chart),{size:21});if(m.answered)button(learningNextLabel(m),W/2-185,y+578,370,48,nextLearning,{size:24});button('학습 창 닫기',x+w-174,y+18,150,38,pauseLearning,{size:18});
 }
 function drawChartSource(m){const c=m.chart,w=Math.min(880,W-60),x=(W-w)/2,y=70;panel(x,y,w,570);ribbon('자료 출처와 읽는 법',W/2-220,y-28,440);heading(c.title,W/2,y+84,27,'#49321e','center');paragraphs(c.source.label,x+40,y+139,w-80,23,32);paragraphs(c.source.detail,x+40,y+210,w-80,22,30);paragraphs(`${c.note}\n평년 기준: ${c.normalPeriod}`,x+40,y+330,w-80,22,32);button('자료로 돌아가기',W/2-180,y+475,360,54,()=>modal=m.returnTo,{size:25});if(c.source.url)button('기상청 원문 열기',x+w-230,y+408,190,43,()=>window.open?.(c.source.url,'_blank','noopener,noreferrer'),{size:20});}
