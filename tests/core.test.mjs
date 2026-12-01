@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Adventure,QUESTS,QUESTIONS,LESSONS,FINAL_TEST,REVIEW_TEST,ENERGY,COLD} from '../core.js';
+import {Adventure,QUESTS,QUESTIONS,LESSONS,FINAL_TEST,REVIEW_TEST,ENERGY,COLD,CHARTS,RESEARCH} from '../core.js';
 
 test('기력은 정답20 회복, 기본10·스킬25 소모로 조정한다',()=>{
  const g=new Adventure();assert.equal(ENERGY.attack,10);assert.equal(ENERGY.skill,25);assert.equal(ENERGY.charge,20);assert.ok(g.spend(100));assert.equal(g.spend(10),false);assert.equal(g.charge(false),0);assert.equal(g.charge(true),20);assert.ok(g.spend(10));assert.equal(g.s.energy,10);assert.equal(g.spend(25),false);for(let i=0;i<7;i++)g.charge(true);assert.equal(g.s.energy,100);
@@ -8,14 +8,15 @@ test('기력은 정답20 회복, 기본10·스킬25 소모로 조정한다',()=>
 test('퀘스트를 받기 전이나 다른 퀘스트의 물품으로 진행할 수 없다',()=>{
  const g=new Adventure();assert.equal(g.collect('clues','a'),false);assert.equal(g.complete(),false);g.accept();assert.equal(g.collect('records','a'),false);assert.equal(g.collect('clues','a'),true);assert.equal(g.collect('clues','a'),false);assert.equal(g.canComplete(),false);
 });
-function learn(g){LESSONS[g.s.quest].practice.forEach(q=>g.recordPractice(q.id,true));}
+function research(g){while(g.nextResearch()){const r=g.nextResearch();assert.ok(g.acceptResearch(r.id));for(const q of r.questions)assert.ok(g.recordResearch(q.id,q.correct));assert.ok(g.finishResearch(r.id));}}
+function learn(g){g.content().lessons[g.s.quest].practice.forEach(q=>g.recordPractice(q.id,true));if(g.s.quest===3)research(g);}
 
 test('도입부 뒤 다섯 부탁과 수호석까지 전체 진행 조건을 지킨다',()=>{
  const g=new Adventure();g.accept();['bench','notice','resident'].forEach(id=>g.collect('clues',id));learn(g);if(g.s.quest===4)FINAL_TEST.forEach((q,i)=>g.recordTestAnswer(i,q.correct));assert.ok(g.complete());assert.equal(g.s.quest,1);
  g.accept();assert.equal(g.collect('crates','a'),false);for(let i=0;i<4;i++)g.kill(`dust-${i}`);assert.ok(g.reportBattle());assert.ok(g.acceptFollowUp());g.collect('crates','a');g.collect('crates','b');learn(g);if(g.s.quest===4)FINAL_TEST.forEach((q,i)=>g.recordTestAnswer(i,q.correct));assert.ok(g.complete());
  g.accept();assert.equal(g.collect('supplies','water'),false);for(let i=0;i<3;i++)g.kill(`thorn-${i}`);assert.ok(g.reportBattle());assert.ok(g.acceptFollowUp());['water','cups','cloth'].forEach(id=>g.collect('supplies',id));learn(g);if(g.s.quest===4)FINAL_TEST.forEach((q,i)=>g.recordTestAnswer(i,q.correct));assert.ok(g.complete());
  g.accept();for(let i=0;i<3;i++)g.collect('records',`record-${i}`);learn(g);if(g.s.quest===4)FINAL_TEST.forEach((q,i)=>g.recordTestAnswer(i,q.correct));assert.ok(g.complete());assert.equal(g.s.quest,4);
- g.accept();assert.equal(g.collect('plans','shade'),false);g.s.bossDead=true;assert.ok(g.reportBattle());assert.ok(g.acceptFollowUp());['shade','water','help'].forEach(id=>g.collect('plans',id));learn(g);if(g.s.quest===4)FINAL_TEST.forEach((q,i)=>g.recordTestAnswer(i,q.correct));assert.ok(g.complete());assert.equal(g.s.finished,true);assert.deepEqual(g.s.completed,[0,1,2,3,4]);assert.equal(g.s.xp,300);assert.equal(g.complete(),false);
+ g.accept();assert.equal(g.collect('plans','shade'),false);g.s.bossDead=true;assert.ok(g.reportBattle());assert.ok(g.acceptFollowUp());['shade','water','help'].forEach(id=>g.collect('plans',id));learn(g);if(g.s.quest===4)FINAL_TEST.forEach((q,i)=>g.recordTestAnswer(i,q.correct));assert.ok(g.complete());assert.equal(g.s.finished,true);assert.deepEqual(g.s.completed,[0,1,2,3,4]);assert.equal(g.s.xp,350);assert.equal(g.complete(),false);
 });
 test('패배해도 완료한 퀘스트와 수집 기록은 보존한다',()=>{
  const g=new Adventure();g.accept();g.collect('clues','bench');g.s.energy=0;g.s.checkpoint=2410;for(let i=0;i<6;i++)g.hurt();assert.equal(g.s.hp,0);g.respawn();assert.equal(g.s.hp,6);assert.equal(g.s.energy,100);assert.equal(g.s.x,2410);assert.deepEqual(g.s.clues,['bench']);
@@ -66,7 +67,7 @@ test('한파 마을도 다섯 부탁·필수16개·새 확인5개와 오답 재�
  const g=new Adventure({version:1,chapter:1,blessings:[0],stones:[0],reflected:[0]});assert.equal(COLD.lessons.flatMap(l=>l.practice).length,16);const ids=[...COLD.lessons.flatMap(l=>l.practice),...COLD.final,...COLD.review].map(q=>q.id);assert.equal(new Set(ids).size,26);
  for(let stage=0;stage<5;stage++){
   g.accept();if(stage===0)['empty','notice','resident'].forEach(x=>g.collect('clues',x));if(stage===1){for(let i=0;i<4;i++)g.kill('dust-'+i);g.reportBattle();g.acceptFollowUp();['a','b'].forEach(x=>g.collect('crates',x));}if(stage===2){for(let i=0;i<3;i++)g.kill('thorn-'+i);g.reportBattle();g.acceptFollowUp();['water','cups','cloth'].forEach(x=>g.collect('supplies',x));}if(stage===3)[0,1,2].forEach(x=>g.collect('records','record-'+x));if(stage===4){g.s.bossDead=true;g.reportBattle();g.acceptFollowUp();['shade','water','help'].forEach(x=>g.collect('plans',x));}
-  assert.equal(g.complete(),false);COLD.lessons[stage].practice.forEach(q=>g.recordPractice(q.id,true));if(stage===4){COLD.final.forEach((q,i)=>g.recordTestAnswer(i,i===3?(q.correct+1)%3:q.correct));assert.equal(g.testScore(),4);assert.equal(g.complete(),false);assert.equal(g.recordReview(3,true),true);assert.equal(g.testScore(),4);}assert.ok(g.complete());
+  assert.equal(g.complete(),false);COLD.lessons[stage].practice.forEach(q=>g.recordPractice(q.id,true));if(stage===3)research(g);if(stage===4){COLD.final.forEach((q,i)=>g.recordTestAnswer(i,i===3?(q.correct+1)%3:q.correct));assert.equal(g.testScore(),4);assert.equal(g.complete(),false);assert.equal(g.recordReview(3,true),true);assert.equal(g.testScore(),4);}assert.ok(g.complete());
  }
  assert.deepEqual(g.s.stones,[0,1]);assert.equal(g.s.finished,true);assert.ok(g.reflect());assert.ok(g.bless());assert.equal(g.maxEnergy(),140);assert.equal(g.advanceVillage(),false);
 });
@@ -78,4 +79,19 @@ test('모든 복합 부탁은 전투·보고·새 부탁 수락·물품 순서�
   if(r.enemy==='boss')g.s.bossDead=true;else for(let i=0;i<r.count;i++)g.kill(r.enemy+'-'+i);assert.equal(g.collect(r.collection,'first'),false);assert.ok(g.reportBattle());assert.equal(g.taskPhase(),1);const restored=new Adventure(JSON.parse(g.serialize()));assert.equal(restored.taskPhase(),1);assert.equal(restored.collect(r.collection,'first'),false);assert.ok(restored.acceptFollowUp());assert.equal(restored.acceptFollowUp(),false);assert.ok(restored.collect(r.collection,'first'));assert.equal(restored.complete(),false);
  }
  const legacy=new Adventure({version:1,quest:1,accepted:true,crates:['crate-0'],killed:['dust-0','dust-1','dust-2','dust-3']});assert.equal(legacy.taskPhase(),2);assert.deepEqual(legacy.s.crates,['crate-0']);assert.ok(legacy.collect('crates','crate-1'));
+});
+
+test('기상청 원자료의 지역·기간·단위·평년과 평가지 자료를 구별한다',()=>{
+ assert.deepEqual(CHARTS.heatAnnual.series[0].values,[31,13.1,7.7,11.8,10.6,14.2,30.1]);assert.equal(CHARTS.heatAnnual.baseline.value,11);assert.equal(CHARTS.heatAnnual.normalPeriod,'1991~2020년');assert.deepEqual(CHARTS.heatMonth.series[0].values,[0,2.8,4.3,16.9,6]);assert.deepEqual(CHARTS.heatMonth.series[1].values,[.1,.7,4.1,5.9,.2]);assert.deepEqual(CHARTS.coldWinter.series[0].values,[7,3.1,4.3]);assert.deepEqual(CHARTS.coldSnow.series.map(s=>s.values),[[4.3,21.9],[6.4,15.9]]);assert.equal(CHARTS.assessment.source.kind,'exercise');
+ for(const c of Object.values(CHARTS)){assert.equal(c.unit,'일');assert.ok(c.scope.length>10);assert.equal(c.yMax%c.tick,0);for(const s of c.series){assert.equal(s.values.length,c.labels.length);assert.ok(s.values.every(v=>v>=0&&v<=c.yMax));}if(c.source.kind==='observed')assert.match(c.source.url,/(?:kma|weather)\.go\.kr/);}
+ const annual=CHARTS.heatAnnual;assert.equal(annual.series[0].values.filter(v=>v>annual.baseline.value).length,5);assert.ok(annual.series[0].values.some((v,i,a)=>i&&v<a[i-1]));
+ for(const chapter of [0,1]){const g=new Adventure({version:1,chapter});const all=[...g.content().questions,...g.content().lessons.flatMap(l=>l.practice),...g.content().final,...g.content().review,...g.content().research.flatMap(r=>r.questions)];for(const q of all){assert.equal(q.a.length,3);assert.equal(new Set(q.a).size,3);assert.ok(q.a[q.correct]);assert.ok((q.why||q.hint).length>8);}}
+});
+
+test('자료 부탁 두 개는 수락·해석·보고를 거쳐야 완료되고 중간 기록을 이어간다',()=>{
+ for(const chapter of [0,1]){const g=new Adventure({version:1,chapter,quest:3,accepted:true,learned:3,records:['a','b','c'],energy:30,playerName:'자료별'});assert.equal(g.acceptResearch(g.nextResearch().id),false);g.content().lessons[3].practice.forEach(q=>g.recordPractice(q.id,true));assert.equal(g.complete(),false);const r=g.nextResearch(),q=r.questions[0];assert.equal(g.recordResearch(q.id,q.correct),false);assert.equal(g.acceptResearch(g.content().research[1].id),false);assert.ok(g.acceptResearch(r.id));assert.equal(g.finishResearch(r.id),false);const wrong=(q.correct+1)%3;assert.equal(g.recordResearch(q.id,wrong),false);assert.ok(g.recordResearch(q.id,q.correct));const restored=new Adventure(JSON.parse(g.serialize()));assert.equal(restored.s.researchFirst[0],q.id+':'+wrong);assert.equal(restored.s.energy,30);assert.ok(restored.s.researchAccepted.includes(r.id));assert.equal(restored.s.researchAnswers.length,1);for(const q2 of r.questions.slice(1))assert.ok(restored.recordResearch(q2.id,q2.correct));assert.equal(restored.complete(),false);assert.ok(restored.finishResearch(r.id));assert.equal(restored.finishResearch(r.id),false);const next=restored.nextResearch();assert.equal(next.id,restored.content().research[1].id);assert.equal(restored.recordResearch(next.questions[0].id,next.questions[0].correct),false);assert.ok(restored.acceptResearch(next.id));next.questions.forEach(q=>restored.recordResearch(q.id,q.correct));assert.ok(restored.finishResearch(next.id));assert.equal(restored.s.xp,50);assert.ok(restored.complete());assert.equal(restored.s.quest,4);assert.equal(restored.s.researchDone.length,2);}
+});
+
+test('문항 갱신 뒤에도 옛 첫 평가와 캐릭터·기력을 보존한다',()=>{
+ for(const chapter of [0,1]){const key=chapter?[0,1,2,0,1]:[1,0,2,0,1];const g=new Adventure({version:1,chapter,quest:4,finished:true,testAnswers:key,energy:17,playerName:'기존별',hair:2,color:3});assert.equal(g.testScore(),5);assert.equal(g.s.assessmentEdition,1);assert.equal(g.s.energy,17);assert.equal(g.s.playerName,'기존별');assert.deepEqual(g.s.testAnswers,key);assert.deepEqual(g.s.researchDone,[]);assert.equal(g.recordResearch(g.content().research[0].questions[0].id,0),false);}
 });
