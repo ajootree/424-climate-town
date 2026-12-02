@@ -2543,11 +2543,1172 @@ RESEARCH[2].push(...[
  }
 ]);
 
+
+// Values transcribed from the two textbook table images supplied by the user.
+CHARTS.textbookHeat={"id": "textbookHeat", "presentation": "table", "layout": "yearBlocks", "title": "우리나라 ○○시 연도별 폭염 일수", "scope": "2014~2023년 · 교과서의 익명 지역 자료", "unit": "일", "columns": ["연도", "일수"], "rows": [["2014", 7.5], ["2015", 8.5], ["2016", 20.5], ["2017", 8.8], ["2018", 31.2], ["2019", 14.2], ["2020", 3.5], ["2021", 15], ["2022", 6.7], ["2023", 13]], "baseline": {"value": 8.5, "label": "평년 8.5일"}, "normalPeriod": "1991~2020년", "readGuide": ["평년은 1991~2020년 30년 동안의 평균이에요.", "표 아래의 ‘평년 8.5일’을 보면 돼요."], "note": "제공된 교과서 표 이미지의 ○○시 자료예요. 지역 이름이 공개되지 않아 전국 평균으로 해석하지 않아요.", "source": {"kind": "textbook", "label": "지학사 과학4-2 교과서 · 폭염 자료표", "detail": "사용자가 제공한 교과서 표 이미지. ○○시의 2014~2023년 값과 1991~2020년 평년값을 그대로 옮김. 실험관찰의 교과서 참조:86쪽.", "credit": "교과서에 표기된 원출처:기상청"}};
+CHARTS.textbookDrought={"id": "textbookDrought", "presentation": "table", "layout": "yearBlocks", "title": "우리나라 ○○지방 연도별 가뭄 일수", "scope": "2014~2023년 · 교과서의 익명 지역 자료", "unit": "일", "columns": ["연도", "일수"], "rows": [["2014", 249], ["2015", 238], ["2016", 134], ["2017", 110], ["2018", 34], ["2019", 190], ["2020", 11], ["2021", 105], ["2022", 65], ["2023", 11]], "baseline": {"value": 58.4, "label": "평년 58.4일"}, "normalPeriod": "1991~2020년", "readGuide": ["평년은 1991~2020년 30년 동안의 평균이에요.", "표 아래의 ‘평년 58.4일’을 보면 돼요."], "note": "제공된 교과서 표 이미지의 ○○지방 자료예요. 지역 이름이 공개되지 않아 전국 평균으로 해석하지 않아요.", "source": {"kind": "textbook", "label": "지학사 과학4-2 교과서 · 가뭄 자료표", "detail": "사용자가 제공한 교과서 표 이미지. ○○지방의 2014~2023년 값과 1991~2020년 평년값을 그대로 옮김. 실험관찰의 교과서 참조:88쪽.", "credit": "교과서에 표기된 원출처:기상청"}};
+RESEARCH[0].push({
+ "id": "heat-textbook",
+ "title": "교과서 폭염 표 읽기",
+ "x": 3850,
+ "chart": "textbookHeat",
+ "offer": [
+  "이번에는 교과서의 ○○시 기록이야.",
+  "평년 8.5일과 각 해의 값을 비교해 줘!"
+ ],
+ "report": [
+  "교과서 표도 평년보다 많은 해와 적은 해가 함께 있네.",
+  "지역과 기간을 확인하면서 읽었구나!"
+ ],
+ "questions": [
+  {
+   "id": "heat-textbook-read",
+   "q": "2018년의 폭염 일수는?",
+   "a": [
+    "8.8일",
+    "31.2일",
+    "14.2일"
+   ],
+   "correct": 1,
+   "why": "2018년 바로 아래의 31.2일을 읽어. 옆 해의 값과 구별해.",
+   "topic": 3,
+   "art": "record"
+  },
+  {
+   "id": "heat-textbook-equal",
+   "q": "평년 8.5일과 폭염 일수가 같은 해는?",
+   "a": [
+    "2014년",
+    "2017년",
+    "2015년"
+   ],
+   "correct": 2,
+   "why": "2015년은 8.5일로 평년과 같아. 2017년의 8.8일과도 구별해.",
+   "topic": 3,
+   "art": "record"
+  },
+  {
+   "id": "heat-textbook-below",
+   "q": "두 해가 모두 평년보다 적은 것은?",
+   "a": [
+    "2020년·2022년",
+    "2017년·2018년",
+    "2019년·2023년"
+   ],
+   "correct": 0,
+   "why": "2020년 3.5일,2022년 6.7일은 모두 평년 8.5일보다 적어.",
+   "topic": 3,
+   "art": "record"
+  }
+ ]
+});
+RESEARCH[2].push({
+ "id": "drought-textbook",
+ "title": "교과서 가뭄 표 읽기",
+ "x": 3850,
+ "chart": "textbookDrought",
+ "offer": [
+  "교과서에는 강수량이 아니라 가뭄 일수 표도 있네.",
+  "단위를 확인하고 평년 58.4일과 비교해 주게."
+ ],
+ "report": [
+  "많은 해가 평년보다 높지만 해마다 늘어난 것은 아니군.",
+  "비의 양과 가뭄이 있었던 날의 수는 다른 자료라는 것도 기억하세."
+ ],
+ "questions": [
+  {
+   "id": "drought-textbook-read",
+   "q": "2023년의 가뭄 일수는?",
+   "a": [
+    "11일",
+    "65일",
+    "190일"
+   ],
+   "correct": 0,
+   "why": "2023년 아래의 11일을 읽어. 단위는 mm가 아니라 일이야.",
+   "topic": 3,
+   "art": "record"
+  },
+  {
+   "id": "drought-textbook-below",
+   "q": "세 해가 모두 평년보다 적은 것은?",
+   "a": [
+    "2017년·2019년·2022년",
+    "2018년·2020년·2023년",
+    "2014년·2015년·2016년"
+   ],
+   "correct": 1,
+   "why": "34일,11일,11일은 모두 평년 58.4일보다 적어.",
+   "topic": 3,
+   "art": "record"
+  },
+  {
+   "id": "drought-textbook-report",
+   "q": "표의 전체 기록을 읽은 보고는?",
+   "a": [
+    "모든 해의 가뭄 일수가 평년보다 적다",
+    "2014년부터 해마다 가뭄 일수가 늘었다",
+    "평년보다 많은 해가 여럿이지만 해마다 늘지는 않았다"
+   ],
+   "correct": 2,
+   "why": "여러 해가 평년보다 높지만 오르내림도 있어. 한 해의 값만으로 다른 해까지 단정하지 않아.",
+   "topic": 3,
+   "art": "record"
+  }
+ ]
+});
+
+
+CHARTS.floodWetDays={"id": "floodWetDays", "title": "전국 연간 강수일수", "scope": "2023·2024년 연간 · 전국 관측 지점 평균", "unit": "일", "labels": ["2023", "2024"], "series": [{"name": "관측값", "values": [108.2, 114.5], "color": "#638a98"}], "baseline": {"value": 105.6, "label": "평년 105.6일"}, "normalPeriod": "1991~2020년", "yMax": 140, "tick": 20, "note": "비나 눈 등이 관측된 날의 수예요. 여러 지점의 평균이어서 소수 일수가 나타나요.", "source": {"kind": "observed", "label": "기상청 · 2024년 연 기후특성", "url": "https://www.kma.go.kr/kma/flexer/html/press/2025/01/09/ATC202501090914272_ecf71522-0d6b-4881-925a-8330dd5407bb.hwp.files/Sections1.html", "date": "2025-01-09", "detail": "붙임5 평년대비 기상요소 값 표: 강수일수2023년108.2일·2024년114.5일·평년105.6일"}};
+CHARTS.floodIntenseHour={"id": "floodIntenseHour", "title": "1시간에 30mm 이상 비가 온 날", "scope": "2023·2024년 연간 · 전국 관측 지점 평균", "unit": "일", "labels": ["2023", "2024"], "series": [{"name": "관측값", "values": [2.9, 2.7], "color": "#638a98"}], "baseline": {"value": 1.9, "label": "평년 1.9일"}, "normalPeriod": "1991~2020년", "yMax": 4, "tick": 1, "note": "이 기준으로 센 날의 평균이에요. 홍수 발생 일수나 특보 발표 기준과는 다른 자료예요.", "source": {"kind": "observed", "label": "기상청 · 2024년 연 기후특성", "url": "https://www.kma.go.kr/kma/flexer/html/press/2025/01/09/ATC202501090914272_ecf71522-0d6b-4881-925a-8330dd5407bb.hwp.files/Sections1.html", "date": "2025-01-09", "detail": "붙임5 평년대비 기상요소 값 표: 1시간 강수량30mm이상일수2023년2.9일·2024년2.7일·평년1.9일"}};
+CHARTS.floodHeavyDay={"id": "floodHeavyDay", "title": "하루에 80mm 이상 비가 온 날", "scope": "2023·2024년 연간 · 전국 관측 지점 평균", "unit": "일", "labels": ["2023", "2024"], "series": [{"name": "관측값", "values": [3.8, 2.4], "color": "#638a98"}], "baseline": {"value": 2.4, "label": "평년 2.4일"}, "normalPeriod": "1991~2020년", "yMax": 5, "tick": 1, "note": "평년과 같아도 비가 많이 온 날은 있었어요. 오늘의 위험은 지역 예보와 안내도 확인해요.", "source": {"kind": "observed", "label": "기상청 · 2024년 연 기후특성", "url": "https://www.kma.go.kr/kma/flexer/html/press/2025/01/09/ATC202501090914272_ecf71522-0d6b-4881-925a-8330dd5407bb.hwp.files/Sections1.html", "date": "2025-01-09", "detail": "붙임5 평년대비 기상요소 값 표: 일강수량80mm이상일수2023년3.8일·2024년2.4일·평년2.4일"}};
+CHARTS.floodRainTable={"id": "floodRainTable", "presentation": "table", "title": "비의 양과 비 온 날의 수", "scope": "전국 연간 관측 지점 평균 · 서로 다른 단위", "unit": "행 이름에 표시", "columns": ["요소", "2023년", "2024년"], "rows": [["강수량(mm)", 1746.0, 1414.6], ["강수일수(일)", 108.2, 114.5]], "readGuide": ["강수량은 내린 물의 양, 강수일수는 날의 수예요.", "단위가 다른 두 값을 서로 더하지 않아요."], "note": "행마다 단위가 달라요. 두 해의 같은 요소끼리 비교해요.", "source": {"kind": "observed", "label": "기상청 · 2024년 연 기후특성", "url": "https://www.kma.go.kr/kma/flexer/html/press/2025/01/09/ATC202501090914272_ecf71522-0d6b-4881-925a-8330dd5407bb.hwp.files/Sections1.html", "date": "2025-01-09", "detail": "붙임5 평년대비 기상요소 값 표: 연강수량1746.0/1414.6mm,강수일수108.2/114.5일"}};
+export const FLOOD={
+ "name": "물빛마을",
+ "stone": "물결의 수호석",
+ "nextName": "별고개마을",
+ "deliveryId": "flood-delivery-time",
+ "bossName": "둑을 흔드는 물결 괴수",
+ "quests": [
+  {
+   "title": "넘친 강물과 닫힌 길",
+   "goal": "안전한 둑길에서 단서 3곳 찾기",
+   "fact": "많은 비로 강물이 넘치면 생활이 불편해져요.",
+   "reward": 30
+  },
+  {
+   "title": "배달원의 안전한 우회길",
+   "goal": "몬스터를 물리치고 우회길과 상자 찾기",
+   "fact": "홍수는 이동과 농사에도 피해를 줘요.",
+   "reward": 50
+  },
+  {
+   "title": "높은 곳의 대피소",
+   "goal": "깨끗한 물·담요·비상 가방 모으기",
+   "fact": "물건보다 안전이 먼저예요.",
+   "reward": 60
+  },
+  {
+   "title": "물길과 비의 기록",
+   "goal": "피해 기록과 관측 자료 해석하기",
+   "fact": "물의 양과 비 온 날의 수를 구별해요.",
+   "reward": 60
+  },
+  {
+   "title": "물결 괴수의 수호석",
+   "goal": "괴수를 이기고 대비 방법 고르기",
+   "fact": "예보와 대피 안내를 따르고 실천을 이어가요.",
+   "reward": 100
+  }
+ ],
+ "lessons": [
+  {
+   "title": "넘친 강물의 단서",
+   "role": "촌장님",
+   "art": "chief",
+   "source": "높은 둑길에서 살펴본 세 단서",
+   "summary": [
+    "많은 비로 강물이 넘치면 생활이 불편해져요.",
+    "비가 온 날과 홍수가 난 날은 같지 않아요."
+   ],
+   "cards": [
+    [
+     "floodGauge",
+     "강물이 넘쳤어요"
+    ],
+    [
+     "record",
+     "길이 통제됐어요"
+    ]
+   ],
+   "practice": [
+    {
+     "id": "flood-clues",
+     "q": "강물이 넘쳐 낮은 집과 밭이 잠겼어. 공통 원인은?",
+     "a": [
+      "오랫동안 비가 적게 내렸다",
+      "눈이 많이 내려 지붕에 쌓였다",
+      "비가 지나치게 많이 내렸다"
+     ],
+     "correct": 2,
+     "why": "많은 비로 강물이 넘치면 집과 밭이 잠기고 생활이 불편해질 수 있어.",
+     "art": "floodGauge",
+     "task": "세 단서 연결하기"
+    },
+    {
+     "id": "flood-state",
+     "q": "홍수의 모습을 바르게 설명한 것은?",
+     "a": [
+      "비가 적어 밭에 줄 물이 부족한 모습",
+      "많은 비로 강물이 넘쳐 집과 밭이 잠긴 모습",
+      "기온이 낮아 수도관 속 물이 언 모습"
+     ],
+     "correct": 1,
+     "why": "많은 비로 강물이 넘치는 모습이야. 비가 부족한 가뭄과 구별해.",
+     "art": "floodObserver",
+     "task": "내용 확인하기"
+    },
+    {
+     "id": "flood-label",
+     "q": "비가 지나치게 많이 내려 강물이 넘치고 생활이 불편해진 현상은?",
+     "a": [
+      "홍수",
+      "가뭄",
+      "폭설"
+     ],
+     "correct": 0,
+     "why": "홍수는 많은 비로 강물이 넘치는 모습이야. 가뭄은 물 부족,폭설은 많은 눈과 관련돼.",
+     "art": "chief",
+     "task": "현상 이름 고르기"
+    },
+    {
+     "id": "flood-evidence",
+     "q": "비가 온다는 말만으로 홍수라고 할 수 있을까?",
+     "a": [
+      "비가 오는 달의 이름만 살펴야 한다",
+      "강물이 넘치는 모습과 생활의 피해도 살펴야 한다",
+      "집에서 쓰는 물의 양만 살펴야 한다"
+     ],
+     "correct": 1,
+     "why": "비가 온 날과 홍수는 같지 않아. 강물이 넘쳤는지,어떤 피해가 있는지도 살펴.",
+     "art": "floodGauge",
+     "task": "내용 확인하기"
+    }
+   ]
+  },
+  {
+   "title": "배달 길과 농사의 피해",
+   "role": "배달원",
+   "art": "courier",
+   "source": "열린 우회길과 두 배달 상자",
+   "summary": [
+    "통제 구간을 피해 안전한 길을 확인해요.",
+    "홍수는 이동과 농사에도 피해를 줘요."
+   ],
+   "cards": [
+    [
+     "courier",
+     "안전한 이동"
+    ],
+    [
+     "floodGauge",
+     "집과 밭의 피해"
+    ]
+   ],
+   "practice": [
+    {
+     "id": "flood-delivery-time",
+     "q": "배달 길에 통제선이 있어. 안전한 계획은?",
+     "a": [
+      "어른의 안내로 열린 우회길 확인하기",
+      "통제선을 넘어 가까운 길로 가기",
+      "물이 얕아 보이는 길을 건너가기"
+     ],
+     "correct": 0,
+     "why": "통제 구간에는 들어가지 않아. 어른의 안내와 열린 우회길을 확인해.",
+     "art": "courier",
+     "task": "안전한 배달 계획 고르기"
+    },
+    {
+     "id": "flood-delivery-road",
+     "q": "홍수 때문에 배달이 멈춘 까닭은?",
+     "a": [
+      "지나친 추위로 수도관이 얼었기 때문이다",
+      "오랜 물 부족으로 우물이 말랐기 때문이다",
+      "도로가 물에 잠겨 이동이 어려워졌기 때문이다"
+     ],
+     "correct": 2,
+     "why": "홍수는 도로와 교통을 막아 물품을 옮기는 활동도 어렵게 해.",
+     "art": "courier",
+     "task": "길의 피해 확인하기"
+    },
+    {
+     "id": "flood-delivery-farm",
+     "q": "물에 잠긴 밭의 농작물이 상했어. 어떤 영향일까?",
+     "a": [
+      "옷차림만 달라진 영향",
+      "먹을거리 생산과 재산에 생긴 피해",
+      "추위로 난방 사용이 늘어난 영향"
+     ],
+     "correct": 1,
+     "why": "밭이 잠기면 농작물과 농사에 피해가 생기고 먹을거리 생산에도 영향을 줘.",
+     "art": "floodGauge",
+     "task": "밭의 피해 확인하기"
+    }
+   ]
+  },
+  {
+   "title": "안전한 대피소 준비",
+   "role": "쉼터 선생님",
+   "art": "caretaker",
+   "source": "깨끗한 물·마른 담요·비상 가방",
+   "summary": [
+    "안전한 곳에서 어른과 이웃을 도와요.",
+    "비상 물품보다 나의 안전이 먼저예요."
+   ],
+   "cards": [
+    [
+     "floodWater",
+     "안전한 물"
+    ],
+    [
+     "floodBag",
+     "미리 준비"
+    ]
+   ],
+   "practice": [
+    {
+     "id": "flood-water",
+     "q": "대피소에 마실 물을 준비하려고 해. 알맞은 것은?",
+     "a": [
+      "봉인이 온전한 깨끗한 물 준비하기",
+      "넘친 강물을 그대로 물통에 담기",
+      "맑아 보이는 고인 물을 마시기"
+     ],
+     "correct": 0,
+     "why": "겉으로 맑아 보여도 안전한 물이라고 할 수 없어. 어른이 확인한 깨끗한 물을 준비해.",
+     "art": "floodWater",
+     "task": "안전한 물 준비하기"
+    },
+    {
+     "id": "flood-blanket",
+     "q": "비에 젖은 이웃에게 담요를 전하려고 해. 알맞은 행동은?",
+     "a": [
+      "물에 잠긴 집으로 혼자 데리러 가기",
+      "대피 안내보다 담요를 먼저 찾으러 가기",
+      "안전한 대피소에서 어른과 마른 담요 전하기"
+     ],
+     "correct": 2,
+     "why": "젖은 몸은 추워질 수 있어. 안전한 곳에서 어른과 함께 도와.",
+     "art": "floodBlanket",
+     "task": "담요 전할 곳 고르기"
+    },
+    {
+     "id": "flood-bag",
+     "q": "대피한 뒤 집에 비상 가방을 두고 온 걸 알았어. 어떻게 할까?",
+     "a": [
+      "혼자 집에 돌아가 챙겨 오기",
+      "위험한 곳에 돌아가지 않고 어른에게 알리기",
+      "통제된 길로 가서 빨리 찾아오기"
+     ],
+     "correct": 1,
+     "why": "물건보다 안전이 먼저야. 비상 물품은 미리 준비하고 위험한 곳에는 돌아가지 않아.",
+     "art": "floodBag",
+     "task": "비상 물품과 안전 확인"
+    }
+   ]
+  },
+  {
+   "title": "물의 양과 날의 수",
+   "role": "관측소 선생님",
+   "art": "observer",
+   "source": "피해 기록과 기상청 자료",
+   "summary": [
+    "자료의 기간과 단위를 먼저 읽어요.",
+    "오늘의 위험은 예보와 지역 안내도 확인해요."
+   ],
+   "cards": [
+    [
+     "record",
+     "수치와 단위"
+    ],
+    [
+     "floodGauge",
+     "지역의 안내"
+    ]
+   ],
+   "practice": [
+    {
+     "id": "flood-damage",
+     "q": "집과 밭이 잠기고 도로가 막혔어. 두 기록이 알려 주는 것은?",
+     "a": [
+      "홍수는 집 안에만 영향을 준다",
+      "홍수는 재산과 이동 활동에 함께 피해를 준다",
+      "홍수는 농작물에만 영향을 준다"
+     ],
+     "correct": 1,
+     "why": "집과 밭의 재산 피해,도로와 교통의 어려움이 함께 나타나.",
+     "art": "floodGauge",
+     "task": "내용 확인하기"
+    },
+    {
+     "id": "flood-records",
+     "q": "2024년 전국 강수일수는?",
+     "a": [
+      "105.6일",
+      "108.2일",
+      "114.5일"
+     ],
+     "correct": 2,
+     "why": "2024년 막대의 114.5일이야. 강수량이 아니라 강수일수를 읽어.",
+     "art": "record",
+     "task": "관측 일수 읽기",
+     "diagram": {
+      "id": "floodWetDays",
+      "title": "전국 연간 강수일수",
+      "scope": "2023·2024년 연간 · 전국 관측 지점 평균",
+      "unit": "일",
+      "labels": [
+       "2023",
+       "2024"
+      ],
+      "series": [
+       {
+        "name": "관측값",
+        "values": [
+         108.2,
+         114.5
+        ],
+        "color": "#638a98"
+       }
+      ],
+      "baseline": {
+       "value": 105.6,
+       "label": "평년 105.6일"
+      },
+      "normalPeriod": "1991~2020년",
+      "yMax": 140,
+      "tick": 20,
+      "note": "비나 눈 등이 관측된 날의 수예요. 여러 지점의 평균이어서 소수 일수가 나타나요.",
+      "source": {
+       "kind": "observed",
+       "label": "기상청 · 2024년 연 기후특성",
+       "url": "https://www.kma.go.kr/kma/flexer/html/press/2025/01/09/ATC202501090914272_ecf71522-0d6b-4881-925a-8330dd5407bb.hwp.files/Sections1.html",
+       "date": "2025-01-09",
+       "detail": "붙임 5 평년대비 기상요소 값 표: 강수일수 2023년 108.2일·2024년 114.5일·평년 105.6일"
+      }
+     }
+    },
+    {
+     "id": "flood-forecast",
+     "q": "지난해 강수일수만으로 오늘 이 마을의 홍수를 알 수 있을까?",
+     "a": [
+      "오늘의 지역 예보와 대피 안내도 확인해야 한다",
+      "지난해 전국 평균만으로 오늘 홍수를 정할 수 있다",
+      "비가 온 날이 많으면 모든 지역이 물에 잠긴다"
+     ],
+     "correct": 0,
+     "why": "오랜 기록과 오늘의 위험 정보는 역할이 달라. 오늘의 예보와 지역 안내도 확인해.",
+     "art": "observer",
+     "task": "내용 확인하기"
+    }
+   ]
+  },
+  {
+   "title": "물길을 되찾는 약속",
+   "role": "촌장님",
+   "art": "chief",
+   "source": "수호석 앞의 대비 방법",
+   "summary": [
+    "안내를 따라 높은 안전한 곳으로 대피해요.",
+    "생활 속 실천도 꾸준히 이어가요."
+   ],
+   "cards": [
+    [
+     "floodBag",
+     "미리 대비"
+    ],
+    [
+     "chief",
+     "꾸준한 실천"
+    ]
+   ],
+   "practice": [
+    {
+     "id": "flood-response-now",
+     "q": "홍수 대피 안내가 나왔어. 알맞은 행동은?",
+     "a": [
+      "강변에 가서 물 높이 확인하기",
+      "물건을 찾으러 낮은 집에 돌아가기",
+      "어른의 안내에 따라 높은 안전한 곳으로 이동하기"
+     ],
+     "correct": 2,
+     "why": "통제 구간이나 강변에 가까이 가지 말고 어른의 대피 안내를 따라.",
+     "art": "chief",
+     "task": "내용 확인하기"
+    },
+    {
+     "id": "flood-response-prepare",
+     "q": "많은 비가 오기 전에 준비할 일은?",
+     "a": [
+      "예보와 대피 장소를 확인하고 비상 물품 챙기기",
+      "비가 시작된 뒤 강변에서 길 찾기",
+      "물이 들어온 뒤 물건부터 옮기기"
+     ],
+     "correct": 0,
+     "why": "예보와 대피 장소를 미리 확인해. 필요한 물품도 위험해지기 전에 준비해.",
+     "art": "floodBag",
+     "task": "내용 확인하기"
+    },
+    {
+     "id": "flood-response-long",
+     "q": "홍수 피해 대비와 기후변화 대응을 함께 이어 가려면?",
+     "a": [
+      "대피 안내 대신 생활 속 절약만 하기",
+      "피해에 대비하고 물과 에너지 낭비도 줄이기",
+      "저주가 풀린 뒤에는 준비와 실천을 마치기"
+     ],
+     "correct": 1,
+     "why": "지금의 피해에 대비하는 일과 생활 속 꾸준한 실천을 함께 이어가.",
+     "art": "chief",
+     "task": "내용 확인하기"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "flood-energy-clues",
+   "q": "강물이 넘쳐 낮은 집과 밭이 잠겼어. 공통 원인은?",
+   "a": [
+    "오랫동안 비가 적게 내렸다",
+    "눈이 많이 내려 지붕에 쌓였다",
+    "비가 지나치게 많이 내렸다"
+   ],
+   "correct": 2,
+   "art": "floodGauge",
+   "level": 0,
+   "hint": "많은 비로 강물이 넘치면 집과 밭이 잠기고 생활이 불편해질 수 있어."
+  },
+  {
+   "id": "flood-energy-state",
+   "q": "홍수의 모습을 바르게 설명한 것은?",
+   "a": [
+    "비가 적어 밭에 줄 물이 부족한 모습",
+    "많은 비로 강물이 넘쳐 집과 밭이 잠긴 모습",
+    "기온이 낮아 수도관 속 물이 언 모습"
+   ],
+   "correct": 1,
+   "art": "floodObserver",
+   "level": 0,
+   "hint": "많은 비로 강물이 넘치는 모습이야. 비가 부족한 가뭄과 구별해."
+  },
+  {
+   "id": "flood-energy-label",
+   "q": "비가 지나치게 많이 내려 강물이 넘치고 생활이 불편해진 현상은?",
+   "a": [
+    "홍수",
+    "가뭄",
+    "폭설"
+   ],
+   "correct": 0,
+   "art": "chief",
+   "level": 0,
+   "hint": "홍수는 많은 비로 강물이 넘치는 모습이야. 가뭄은 물 부족,폭설은 많은 눈과 관련돼."
+  },
+  {
+   "id": "flood-energy-delivery-time",
+   "q": "배달 길에 통제선이 있어. 안전한 계획은?",
+   "a": [
+    "어른의 안내로 열린 우회길 확인하기",
+    "통제선을 넘어 가까운 길로 가기",
+    "물이 얕아 보이는 길을 건너가기"
+   ],
+   "correct": 0,
+   "art": "courier",
+   "level": 1,
+   "hint": "통제 구간에는 들어가지 않아. 어른의 안내와 열린 우회길을 확인해."
+  },
+  {
+   "id": "flood-energy-delivery-road",
+   "q": "홍수 때문에 배달이 멈춘 까닭은?",
+   "a": [
+    "지나친 추위로 수도관이 얼었기 때문이다",
+    "오랜 물 부족으로 우물이 말랐기 때문이다",
+    "도로가 물에 잠겨 이동이 어려워졌기 때문이다"
+   ],
+   "correct": 2,
+   "art": "courier",
+   "level": 1,
+   "hint": "홍수는 도로와 교통을 막아 물품을 옮기는 활동도 어렵게 해."
+  },
+  {
+   "id": "flood-energy-delivery-farm",
+   "q": "물에 잠긴 밭의 농작물이 상했어. 어떤 영향일까?",
+   "a": [
+    "옷차림만 달라진 영향",
+    "먹을거리 생산과 재산에 생긴 피해",
+    "추위로 난방 사용이 늘어난 영향"
+   ],
+   "correct": 1,
+   "art": "floodGauge",
+   "level": 1,
+   "hint": "밭이 잠기면 농작물과 농사에 피해가 생기고 먹을거리 생산에도 영향을 줘."
+  },
+  {
+   "id": "flood-energy-water",
+   "q": "대피소에 마실 물을 준비하려고 해. 알맞은 것은?",
+   "a": [
+    "봉인이 온전한 깨끗한 물 준비하기",
+    "넘친 강물을 그대로 물통에 담기",
+    "맑아 보이는 고인 물을 마시기"
+   ],
+   "correct": 0,
+   "art": "floodWater",
+   "level": 2,
+   "hint": "겉으로 맑아 보여도 안전한 물이라고 할 수 없어. 어른이 확인한 깨끗한 물을 준비해."
+  },
+  {
+   "id": "flood-energy-blanket",
+   "q": "비에 젖은 이웃에게 담요를 전하려고 해. 알맞은 행동은?",
+   "a": [
+    "물에 잠긴 집으로 혼자 데리러 가기",
+    "대피 안내보다 담요를 먼저 찾으러 가기",
+    "안전한 대피소에서 어른과 마른 담요 전하기"
+   ],
+   "correct": 2,
+   "art": "floodBlanket",
+   "level": 2,
+   "hint": "젖은 몸은 추워질 수 있어. 안전한 곳에서 어른과 함께 도와."
+  },
+  {
+   "id": "flood-energy-bag",
+   "q": "대피한 뒤 집에 비상 가방을 두고 온 걸 알았어. 어떻게 할까?",
+   "a": [
+    "혼자 집에 돌아가 챙겨 오기",
+    "위험한 곳에 돌아가지 않고 어른에게 알리기",
+    "통제된 길로 가서 빨리 찾아오기"
+   ],
+   "correct": 1,
+   "art": "floodBag",
+   "level": 2,
+   "hint": "물건보다 안전이 먼저야. 비상 물품은 미리 준비하고 위험한 곳에는 돌아가지 않아."
+  },
+  {
+   "id": "flood-energy-damage",
+   "q": "집과 밭이 잠기고 도로가 막혔어. 두 기록이 알려 주는 것은?",
+   "a": [
+    "홍수는 집 안에만 영향을 준다",
+    "홍수는 재산과 이동 활동에 함께 피해를 준다",
+    "홍수는 농작물에만 영향을 준다"
+   ],
+   "correct": 1,
+   "art": "floodGauge",
+   "level": 3,
+   "hint": "집과 밭의 재산 피해,도로와 교통의 어려움이 함께 나타나."
+  },
+  {
+   "id": "flood-energy-records",
+   "q": "2024년 강수일수 114.5일은 평년 105.6일과 비교하면?",
+   "a": [
+    "평년보다 적다",
+    "평년과 같다",
+    "평년보다 많다"
+   ],
+   "correct": 2,
+   "art": "record",
+   "level": 3,
+   "hint": "2024년 막대의 114.5일이야. 강수량이 아니라 강수일수를 읽어."
+  },
+  {
+   "id": "flood-energy-forecast",
+   "q": "지난해 강수일수만으로 오늘 이 마을의 홍수를 알 수 있을까?",
+   "a": [
+    "오늘의 지역 예보와 대피 안내도 확인해야 한다",
+    "지난해 전국 평균만으로 오늘 홍수를 정할 수 있다",
+    "비가 온 날이 많으면 모든 지역이 물에 잠긴다"
+   ],
+   "correct": 0,
+   "art": "observer",
+   "level": 3,
+   "hint": "오랜 기록과 오늘의 위험 정보는 역할이 달라. 오늘의 예보와 지역 안내도 확인해."
+  },
+  {
+   "id": "flood-energy-response-now",
+   "q": "홍수 대피 안내가 나왔어. 알맞은 행동은?",
+   "a": [
+    "강변에 가서 물 높이 확인하기",
+    "물건을 찾으러 낮은 집에 돌아가기",
+    "어른의 안내에 따라 높은 안전한 곳으로 이동하기"
+   ],
+   "correct": 2,
+   "art": "chief",
+   "level": 4,
+   "hint": "통제 구간이나 강변에 가까이 가지 말고 어른의 대피 안내를 따라."
+  },
+  {
+   "id": "flood-energy-response-prepare",
+   "q": "많은 비가 오기 전에 준비할 일은?",
+   "a": [
+    "예보와 대피 장소를 확인하고 비상 물품 챙기기",
+    "비가 시작된 뒤 강변에서 길 찾기",
+    "물이 들어온 뒤 물건부터 옮기기"
+   ],
+   "correct": 0,
+   "art": "floodBag",
+   "level": 4,
+   "hint": "예보와 대피 장소를 미리 확인해. 필요한 물품도 위험해지기 전에 준비해."
+  },
+  {
+   "id": "flood-energy-response-long",
+   "q": "홍수 피해 대비와 기후변화 대응을 함께 이어 가려면?",
+   "a": [
+    "대피 안내 대신 생활 속 절약만 하기",
+    "피해에 대비하고 물과 에너지 낭비도 줄이기",
+    "저주가 풀린 뒤에는 준비와 실천을 마치기"
+   ],
+   "correct": 1,
+   "art": "chief",
+   "level": 4,
+   "hint": "지금의 피해에 대비하는 일과 생활 속 꾸준한 실천을 함께 이어가."
+  }
+ ],
+ "final": [
+  {
+   "id": "flood-test-concept",
+   "q": "많은 비로 강물이 넘쳐 집과 밭이 잠기는 현상은?",
+   "a": [
+    "가뭄",
+    "홍수",
+    "폭설"
+   ],
+   "correct": 1,
+   "why": "강물이 넘쳐 생활이 불편해지는 홍수야.",
+   "art": "record",
+   "task": "내용 확인하기",
+   "topic": 0
+  },
+  {
+   "id": "flood-test-impact",
+   "q": "홍수가 이동 활동에 주는 영향은?",
+   "a": [
+    "도로가 잠겨 교통과 배달이 어려워진다",
+    "수도관이 얼어 난방 사용이 늘어난다",
+    "물 부족으로 농작물에 물을 주기 어렵다"
+   ],
+   "correct": 0,
+   "why": "도로 침수는 교통과 물품 이동을 막을 수 있어.",
+   "art": "courier",
+   "task": "내용 확인하기",
+   "topic": 1
+  },
+  {
+   "id": "flood-test-supply",
+   "q": "대피소에 필요한 물을 고를 때 알맞은 것은?",
+   "a": [
+    "겉으로 맑아 보이는 고인 물 고르기",
+    "강물을 바로 물통에 담아 마시기",
+    "어른이 안전을 확인한 깨끗한 물 고르기"
+   ],
+   "correct": 2,
+   "why": "겉모습만으로 물의 안전을 판단하지 않아.",
+   "art": "floodWater",
+   "task": "내용 확인하기",
+   "topic": 2
+  },
+  {
+   "id": "flood-test-data",
+   "q": "2024년의 많은 비 일수를 평년과 비교하면?",
+   "a": [
+    "2.4일로 평년과 같다",
+    "2.4일로 평년보다 많다",
+    "2.4일로 평년보다 적다"
+   ],
+   "correct": 0,
+   "why": "이 기준으로 센 날은 2.4일로 평년과 같아. 0일이라는 뜻은 아니야.",
+   "art": "record",
+   "task": "내용 확인하기",
+   "topic": 3,
+   "diagram": {
+    "id": "floodHeavyDay",
+    "title": "하루에 80mm 이상 비가 온 날",
+    "scope": "2023·2024년 연간 · 전국 관측 지점 평균",
+    "unit": "일",
+    "labels": [
+     "2023",
+     "2024"
+    ],
+    "series": [
+     {
+      "name": "관측값",
+      "values": [
+       3.8,
+       2.4
+      ],
+      "color": "#638a98"
+     }
+    ],
+    "baseline": {
+     "value": 2.4,
+     "label": "평년 2.4일"
+    },
+    "normalPeriod": "1991~2020년",
+    "yMax": 5,
+    "tick": 1,
+    "note": "평년과 같아도 비가 많이 온 날은 있었어요. 오늘의 위험은 지역 예보와 안내도 확인해요.",
+    "source": {
+     "kind": "observed",
+     "label": "기상청 · 2024년 연 기후특성",
+     "url": "https://www.kma.go.kr/kma/flexer/html/press/2025/01/09/ATC202501090914272_ecf71522-0d6b-4881-925a-8330dd5407bb.hwp.files/Sections1.html",
+     "date": "2025-01-09",
+     "detail": "붙임 5 평년대비 기상요소 값 표: 일강수량 80mm이상일수 2023년 3.8일·2024년 2.4일·평년 2.4일"
+    }
+   }
+  },
+  {
+   "id": "flood-test-response",
+   "q": "대피 안내를 받았을 때 알맞은 행동은?",
+   "a": [
+    "강변에 가서 물이 얼마나 찼는지 보기",
+    "어른의 안내에 따라 높은 안전한 곳으로 가기",
+    "비상 가방을 찾으러 물에 잠긴 집에 돌아가기"
+   ],
+   "correct": 1,
+   "why": "통제 구간과 강변을 피하고 대피 안내를 따라.",
+   "art": "chief",
+   "task": "내용 확인하기",
+   "topic": 4
+  }
+ ],
+ "review": [
+  {
+   "id": "flood-review-concept",
+   "q": "어느 모습을 홍수와 연결할 수 있을까?",
+   "a": [
+    "오랫동안 비가 적어 우물이 마른다",
+    "많은 눈이 쌓여 길이 막힌다",
+    "많은 비로 강물이 넘쳐 집이 잠긴다"
+   ],
+   "correct": 2,
+   "why": "지나치게 많은 비와 강물 넘침을 함께 살펴.",
+   "art": "record",
+   "task": "내용 확인하기",
+   "topic": 0
+  },
+  {
+   "id": "flood-review-impact",
+   "q": "홍수로 농사가 어려워지는 예는?",
+   "a": [
+    "밭이 잠겨 농작물이 상한다",
+    "강한 추위로 수도관이 언다",
+    "비가 적어 물 보급을 기다린다"
+   ],
+   "correct": 0,
+   "why": "물에 잠긴 밭의 농작물 피해는 홍수의 영향이야.",
+   "art": "record",
+   "task": "내용 확인하기",
+   "topic": 1
+  },
+  {
+   "id": "flood-review-supply",
+   "q": "대피한 뒤 필요한 물품이 모자라. 어떻게 할까?",
+   "a": [
+    "위험한 집에 혼자 가지러 가기",
+    "안전한 곳에서 어른에게 도움 요청하기",
+    "통제선을 넘어 상자를 찾으러 가기"
+   ],
+   "correct": 1,
+   "why": "대피 후에도 위험한 곳에 돌아가지 않아.",
+   "art": "floodBag",
+   "task": "내용 확인하기",
+   "topic": 2
+  },
+  {
+   "id": "flood-review-data",
+   "q": "2024년의 1시간 30mm 이상 강수 일수를 평년과 비교하면?",
+   "a": [
+    "평년보다 0.8일 많다",
+    "평년보다 0.8일 적다",
+    "평년과 같다"
+   ],
+   "correct": 0,
+   "why": "2.7일은 평년 1.9일보다 0.8일 많아. 같은 기준으로 센 날의 수끼리 비교해.",
+   "art": "record",
+   "task": "내용 확인하기",
+   "topic": 3,
+   "diagram": {
+    "id": "floodIntenseHour",
+    "title": "1시간에 30mm 이상 비가 온 날",
+    "scope": "2023·2024년 연간 · 전국 관측 지점 평균",
+    "unit": "일",
+    "labels": [
+     "2023",
+     "2024"
+    ],
+    "series": [
+     {
+      "name": "관측값",
+      "values": [
+       2.9,
+       2.7
+      ],
+      "color": "#638a98"
+     }
+    ],
+    "baseline": {
+     "value": 1.9,
+     "label": "평년 1.9일"
+    },
+    "normalPeriod": "1991~2020년",
+    "yMax": 4,
+    "tick": 1,
+    "note": "이 기준으로 센 날의 평균이에요. 홍수 발생 일수나 특보 발표 기준과는 다른 자료예요.",
+    "source": {
+     "kind": "observed",
+     "label": "기상청 · 2024년 연 기후특성",
+     "url": "https://www.kma.go.kr/kma/flexer/html/press/2025/01/09/ATC202501090914272_ecf71522-0d6b-4881-925a-8330dd5407bb.hwp.files/Sections1.html",
+     "date": "2025-01-09",
+     "detail": "붙임 5 평년대비 기상요소 값 표: 1시간 강수량 30mm이상일수 2023년 2.9일·2024년 2.7일·평년 1.9일"
+    }
+   }
+  },
+  {
+   "id": "flood-review-response",
+   "q": "비가 오기 전에 할 준비는?",
+   "a": [
+    "위험한 곳에서 강물 살펴보기",
+    "비가 오면 바로 강변 길로 배달하기",
+    "예보와 대피 장소를 미리 확인하기"
+   ],
+   "correct": 2,
+   "why": "위험해지기 전에 안전한 장소와 안내를 확인해.",
+   "art": "chief",
+   "task": "내용 확인하기",
+   "topic": 4
+  }
+ ],
+ "research": [
+  {
+   "id": "flood-wet-days",
+   "title": "비 온 날은 얼마나 많았을까?",
+   "x": 3650,
+   "chart": "floodWetDays",
+   "offer": [
+    "이번에는 비가 온 날의 수를 읽어 보자.",
+    "물의 양을 뜻하는 강수량과 구별해 줘."
+   ],
+   "report": [
+    "두 해 모두 평년보다 강수일수가 많았구나.",
+    "이 숫자를 홍수 발생 일수라고 부르면 안 되겠네!"
+   ],
+   "questions": [
+    {
+     "id": "flood-wet-read",
+     "q": "2023년의 전국 강수일수는?",
+     "a": [
+      "105.6일",
+      "114.5일",
+      "108.2일"
+     ],
+     "correct": 2,
+     "why": "2023년 막대는 108.2일이야. 평년 선과 구별해.",
+     "art": "record",
+     "task": "내용 확인하기",
+     "topic": 3
+    },
+    {
+     "id": "flood-wet-normal",
+     "q": "두 해를 평년 105.6일과 비교하면?",
+     "a": [
+      "두 해 모두 평년보다 많다",
+      "두 해 모두 평년보다 적다",
+      "두 해 모두 평년과 같다"
+     ],
+     "correct": 0,
+     "why": "108.2일과 114.5일은 모두 105.6일보다 많아.",
+     "art": "record",
+     "task": "내용 확인하기",
+     "topic": 3
+    },
+    {
+     "id": "flood-wet-meaning",
+     "q": "강수일수가 알려 주는 것은?",
+     "a": [
+      "내린 물의 양",
+      "비나 눈 등이 관측된 날의 수",
+      "강물이 넘쳐 집이 잠긴 날의 수"
+     ],
+     "correct": 1,
+     "why": "강수일수는 날의 수야. 강수량이나 홍수 발생 일수와 구별해.",
+     "art": "record",
+     "task": "내용 확인하기",
+     "topic": 3
+    }
+   ]
+  },
+  {
+   "id": "flood-hour",
+   "title": "짧은 시간에 몰린 비 살펴보기",
+   "x": 3920,
+   "chart": "floodIntenseHour",
+   "offer": [
+    "짧은 시간에 많은 비가 온 날을 따로 세었어.",
+    "표제의 기준과 단위를 먼저 확인해 줄래?"
+   ],
+   "report": [
+    "연간 강수량만으로 비가 몰린 시간은 알 수 없구나.",
+    "오늘의 예보와 통제 안내도 꼭 확인하겠어."
+   ],
+   "questions": [
+    {
+     "id": "flood-hour-read",
+     "q": "2024년의 해당 일수는?",
+     "a": [
+      "2.7일",
+      "1.9일",
+      "2.9일"
+     ],
+     "correct": 0,
+     "why": "2024년 막대는 2.7일이야. 1.9일은평년이야.",
+     "art": "record",
+     "task": "내용 확인하기",
+     "topic": 3
+    },
+    {
+     "id": "flood-hour-normal",
+     "q": "2024년 기록을 평년과 비교하면?",
+     "a": [
+      "평년보다 적다",
+      "평년과 같다",
+      "평년보다 많다"
+     ],
+     "correct": 2,
+     "why": "2.7일은평년 1.9일보다 많아.",
+     "art": "record",
+     "task": "내용 확인하기",
+     "topic": 3
+    },
+    {
+     "id": "flood-hour-plan",
+     "q": "이 자료를 참고한 안전한 계획은?",
+     "a": [
+      "지난해 기록만 보고 오늘 위험 정하기",
+      "오늘의 예보와 지역 통제 안내도 확인하기",
+      "평년보다 적은 해에는 통제선 넘기"
+     ],
+     "correct": 1,
+     "why": "오랜 관측 자료와 오늘의 위험 정보는 함께 살펴야 해.",
+     "art": "record",
+     "task": "내용 확인하기",
+     "topic": 3
+    }
+   ]
+  },
+  {
+   "id": "flood-units",
+   "title": "비의 양과 날의 수를 나누자",
+   "x": 3730,
+   "chart": "floodRainTable",
+   "offer": [
+    "물의 양과 비 온 날을 한 표에 적었어.",
+    "서로 다른 단위를 구별해서 보고해 줘!"
+   ],
+   "report": [
+    "2024년에는 물의 양은 줄고 비 온 날은 늘었네.",
+    "서로 다른 요소의 숫자를 더하지 않고 비교했구나!"
+   ],
+   "questions": [
+    {
+     "id": "flood-units-read",
+     "q": "2024년의 연간 강수량은?",
+     "a": [
+      "114.5일",
+      "1414.6mm",
+      "1746.0mm"
+     ],
+     "correct": 1,
+     "why": "강수량 줄과 2024년 열의 1414.6mm를 읽어.",
+     "art": "record",
+     "task": "내용 확인하기",
+     "topic": 3
+    },
+    {
+     "id": "flood-units-compare",
+     "q": "2023년과 비교한 2024년 기록은?",
+     "a": [
+      "강수량과 강수일수가 모두 줄었다",
+      "강수량과 강수일수가 모두 늘었다",
+      "강수량은 줄고 강수일수는 늘었다"
+     ],
+     "correct": 2,
+     "why": "1414.6<1746.0,114.5>108.2야. 같은 요소끼리 비교해.",
+     "art": "record",
+     "task": "내용 확인하기",
+     "topic": 3
+    },
+    {
+     "id": "flood-units-add",
+     "q": "1414.6과 114.5를 더하면 안 되는 까닭은?",
+     "a": [
+      "물의 양과 날의 수로 단위가 다르기 때문이다",
+      "같은 해의 기록은 항상 더할 수 없기 때문이다",
+      "소수가 포함된 수는 더할 수 없기 때문이다"
+     ],
+     "correct": 0,
+     "why": "mm와일은 서로 다른 것을 나타내. 두 수를 더해 비의 양이나 날의 수로 부르지 않아.",
+     "art": "record",
+     "task": "내용 확인하기",
+     "topic": 3
+    }
+   ]
+  },
+  {
+   "id": "flood-heavy-day",
+   "title": "평년과 같으면 준비를 멈출까?",
+   "x": 4010,
+   "chart": "floodHeavyDay",
+   "offer": [
+    "하루에 비가 많이 온 날도 살펴보자.",
+    "평년과 같다는 말이 위험이 없다는 뜻일까?"
+   ],
+   "report": [
+    "평년과 같아도 그런 날은 있었구나.",
+    "우리는 예보와 안내에 따라 대비를 이어가자!"
+   ],
+   "questions": [
+    {
+     "id": "flood-heavy-read",
+     "q": "하루 80mm 이상 강수 일수의 두 해 비교로 알맞은 것은?",
+     "a": [
+      "2023년이 더 많다",
+      "2024년이 더 많다",
+      "두 해가 같다"
+     ],
+     "correct": 0,
+     "why": "3.8일인 2023년이 2.4일인 2024년보다 많아.",
+     "art": "record",
+     "task": "내용 확인하기",
+     "topic": 3
+    },
+    {
+     "id": "flood-heavy-normal",
+     "q": "2024년 기록을 읽은 보고는?",
+     "a": [
+      "평년과 같으므로 해당 날이 없었다",
+      "평년과 같지만 해당 날은 있었다",
+      "평년보다 적으므로 해당 날이 없었다"
+     ],
+     "correct": 1,
+     "why": "2024년과평년은 2.4일로 같아. 0일이 아니야.",
+     "art": "record",
+     "task": "내용 확인하기",
+     "topic": 3
+    },
+    {
+     "id": "flood-heavy-plan",
+     "q": "마을의 대비 계획으로 알맞은 것은?",
+     "a": [
+      "평년과 같으므로 예보 확인 멈추기",
+      "지난해 일수로 오늘의 강물 높이 정하기",
+      "물품과 대피 장소를 준비하며 예보 확인하기"
+     ],
+     "correct": 2,
+     "why": "예보와 대피 안내를 따르는 준비는 계속 필요해.",
+     "art": "record",
+     "task": "내용 확인하기",
+     "topic": 3
+    }
+   ]
+  }
+ ]
+};
+FLOOD.charts=CHARTS;FLOOD.requests=REQUESTS;RESEARCH.push(FLOOD.research);
+
 export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-export function initialState(){return {version:VERSION,chapter:0,restored:[],stones:[],reflected:[],blessings:[],journeys:[],researchAccepted:[],researchAnswers:[],researchDone:[],researchFirst:[],assessmentEdition:2,taskPhases:{},quest:0,accepted:false,completed:[],clues:[],killed:[],crates:[],supplies:[],records:[],plans:[],bossDead:false,finished:false,xp:0,hp:6,energy:100,x:230,checkpoint:230,learned:0,introSeen:false,sound:false,firstCharge:false,hair:0,color:0,styleVersion:0,appearanceReady:false,playerName:'',profileReady:false,lessonSeen:[],practiceDone:[],practiceFirst:[],testAnswers:[],testReviewed:[]};}
+export function initialState(){return {version:VERSION,chapter:0,routeCleared:false,restored:[],stones:[],reflected:[],blessings:[],journeys:[],researchAccepted:[],researchAnswers:[],researchDone:[],researchFirst:[],assessmentEdition:2,taskPhases:{},quest:0,accepted:false,completed:[],clues:[],killed:[],crates:[],supplies:[],records:[],plans:[],bossDead:false,finished:false,xp:0,hp:6,energy:100,x:230,checkpoint:230,learned:0,introSeen:false,sound:false,firstCharge:false,hair:0,color:0,styleVersion:0,appearanceReady:false,playerName:'',profileReady:false,lessonSeen:[],practiceDone:[],practiceFirst:[],testAnswers:[],testReviewed:[]};}
 export class Adventure {
- constructor(saved){this.s=initialState();if(saved&&saved.version===VERSION){for(const key of Object.keys(this.s))if(key in saved&&typeof saved[key]===typeof this.s[key])this.s[key]=saved[key];this.s.quest=clamp(Math.floor(this.s.quest)||0,0,4);this.s.hp=clamp(this.s.hp,1,6);this.s.chapter=Number.isInteger(this.s.chapter)?clamp(this.s.chapter,0,2):0;this.s.x=clamp(this.s.x,150,5100);this.s.hair=Number.isInteger(this.s.hair)&&this.s.hair>=0&&this.s.hair<4?this.s.hair:0;this.s.color=Number.isInteger(this.s.color)&&this.s.color>=0&&this.s.color<4?this.s.color:0;if(!('hair'in saved))this.s.hair=saved.avatar==='female'?3:0;this.s.playerName=Array.from(this.s.playerName.trim()).slice(0,8).join('');this.s.profileReady=!!this.s.playerName&&this.s.profileReady;for(const k of ['restored','stones','reflected','blessings','completed','clues','killed','crates','supplies','records','plans','lessonSeen','practiceDone','practiceFirst','testReviewed','researchAccepted','researchAnswers','researchDone','researchFirst'])this.s[k]=[...new Set((Array.isArray(this.s[k])?this.s[k]:[]).filter(x=>typeof x==='string'||typeof x==='number'))];for(const key of ['restored','stones','reflected','blessings'])this.s[key]=this.s[key].filter(x=>Number.isInteger(x)&&x>=0&&x<=2);this.s.journeys=Array.isArray(this.s.journeys)?this.s.journeys.filter(x=>x&&typeof x==='object'&&Number.isInteger(x.chapter)&&x.chapter>=0&&x.chapter<this.s.chapter).slice(-2):[];if(this.s.finished&&!this.s.stones.includes(this.s.chapter))this.s.stones.push(this.s.chapter);if(!('restored'in saved))this.s.restored=this.s.stones.filter(c=>c<this.s.chapter);this.s.energy=clamp(Number.isFinite(this.s.energy)?this.s.energy:100,0,this.maxEnergy());if(!('assessmentEdition'in saved)&&this.s.testAnswers?.length)this.s.assessmentEdition=1;const phases=this.s.taskPhases;this.s.taskPhases={};for(let q=0;q<5;q++){if(!this.request(q))continue;const v=phases&&!Array.isArray(phases)?phases[q]:undefined;if(Number.isInteger(v)&&v>=0&&v<=2)this.s.taskPhases[q]=v;else if(!('taskPhases'in saved)&&this.s[this.request(q).collection].length)this.s.taskPhases[q]=2;}const answers=Array.isArray(this.s.testAnswers)?this.s.testAnswers:[];this.s.testAnswers=[];for(const a of answers.slice(0,5)){if(!Number.isInteger(a)||a<0||a>2)break;this.s.testAnswers.push(a);}}}
- content(){return this.s.chapter===2?DROUGHT:this.s.chapter===1?COLD:{name:'햇살마을',stone:'녹음의 수호석',nextName:'온샘마을',deliveryId:'delivery-time',bossName:'그늘을 삼킨 덩굴',charts:CHARTS,research:RESEARCH[0],requests:REQUESTS,quests:QUESTS,lessons:LESSONS,questions:QUESTIONS,final:FINAL_TEST,review:REVIEW_TEST};}
+ constructor(saved){this.s=initialState();if(saved&&saved.version===VERSION){for(const key of Object.keys(this.s))if(key in saved&&typeof saved[key]===typeof this.s[key])this.s[key]=saved[key];this.s.quest=clamp(Math.floor(this.s.quest)||0,0,4);this.s.hp=clamp(this.s.hp,1,6);this.s.chapter=Number.isInteger(this.s.chapter)?clamp(this.s.chapter,0,3):0;this.s.x=clamp(this.s.x,150,5100);this.s.hair=Number.isInteger(this.s.hair)&&this.s.hair>=0&&this.s.hair<4?this.s.hair:0;this.s.color=Number.isInteger(this.s.color)&&this.s.color>=0&&this.s.color<4?this.s.color:0;if(!('hair'in saved))this.s.hair=saved.avatar==='female'?3:0;this.s.playerName=Array.from(this.s.playerName.trim()).slice(0,8).join('');this.s.profileReady=!!this.s.playerName&&this.s.profileReady;for(const k of ['restored','stones','reflected','blessings','completed','clues','killed','crates','supplies','records','plans','lessonSeen','practiceDone','practiceFirst','testReviewed','researchAccepted','researchAnswers','researchDone','researchFirst'])this.s[k]=[...new Set((Array.isArray(this.s[k])?this.s[k]:[]).filter(x=>typeof x==='string'||typeof x==='number'))];for(const key of ['restored','stones','reflected','blessings'])this.s[key]=this.s[key].filter(x=>Number.isInteger(x)&&x>=0&&x<=3);this.s.journeys=Array.isArray(this.s.journeys)?this.s.journeys.filter(x=>x&&typeof x==='object'&&Number.isInteger(x.chapter)&&x.chapter>=0&&x.chapter<this.s.chapter).slice(-3):[];if(this.s.finished&&!this.s.stones.includes(this.s.chapter))this.s.stones.push(this.s.chapter);if(!('restored'in saved))this.s.restored=this.s.stones.filter(c=>c<this.s.chapter);this.s.energy=clamp(Number.isFinite(this.s.energy)?this.s.energy:100,0,this.maxEnergy());if(!('assessmentEdition'in saved)&&this.s.testAnswers?.length)this.s.assessmentEdition=1;const phases=this.s.taskPhases;this.s.taskPhases={};for(let q=0;q<5;q++){if(!this.request(q))continue;const v=phases&&!Array.isArray(phases)?phases[q]:undefined;if(Number.isInteger(v)&&v>=0&&v<=2)this.s.taskPhases[q]=v;else if(!('taskPhases'in saved)&&this.s[this.request(q).collection].length)this.s.taskPhases[q]=2;}const answers=Array.isArray(this.s.testAnswers)?this.s.testAnswers:[];this.s.testAnswers=[];for(const a of answers.slice(0,5)){if(!Number.isInteger(a)||a<0||a>2)break;this.s.testAnswers.push(a);}}}
+ content(){return this.s.chapter===3?FLOOD:this.s.chapter===2?DROUGHT:this.s.chapter===1?COLD:{name:'햇살마을',stone:'녹음의 수호석',nextName:'온샘마을',deliveryId:'delivery-time',bossName:'그늘을 삼킨 덩굴',charts:CHARTS,research:RESEARCH[0],requests:REQUESTS,quests:QUESTS,lessons:LESSONS,questions:QUESTIONS,final:FINAL_TEST,review:REVIEW_TEST};}
  request(q=this.s.quest){return this.content().requests?.[q]||null;}
  taskPhase(q=this.s.quest){return this.s.taskPhases[q]||0;}
  battleReady(q=this.s.quest){const r=this.request(q);return !!r&&(r.enemy==='boss'?this.s.bossDead:this.s.killed.filter(id=>String(id).startsWith(r.enemy+'-')).length>=r.count);}
@@ -2564,16 +3725,18 @@ export class Adventure {
  reflect(){if(!this.s.finished||!this.s.stones.includes(this.s.chapter)||this.s.reflected.includes(this.s.chapter))return false;this.s.reflected.push(this.s.chapter);return true;}
  bless(){if(!this.s.finished||!this.s.reflected.includes(this.s.chapter)||this.s.blessings.includes(this.s.chapter))return false;this.s.blessings.push(this.s.chapter);this.s.energy=Math.min(this.maxEnergy(),this.s.energy+ENERGY.blessing);this.s.hp=6;return true;}
  advanceVillage(){
-  if(this.s.chapter>=2||!this.s.finished||!this.s.blessings.includes(this.s.chapter))return false;
-  const nextChapter=this.s.chapter+1,archive={chapter:this.s.chapter,assessmentEdition:this.s.assessmentEdition,taskPhases:{...this.s.taskPhases}};for(const key of ['completed','clues','killed','crates','supplies','records','plans','lessonSeen','practiceDone','practiceFirst','testAnswers','testReviewed','researchAccepted','researchAnswers','researchDone','researchFirst'])archive[key]=[...this.s[key]];
+  if(this.s.chapter>=3||!this.s.finished||!this.s.blessings.includes(this.s.chapter))return false;
+  const nextChapter=this.s.chapter+1,archive={chapter:this.s.chapter,routeCleared:this.s.routeCleared,assessmentEdition:this.s.assessmentEdition,taskPhases:{...this.s.taskPhases}};for(const key of ['completed','clues','killed','crates','supplies','records','plans','lessonSeen','practiceDone','practiceFirst','testAnswers','testReviewed','researchAccepted','researchAnswers','researchDone','researchFirst'])archive[key]=[...this.s[key]];
   this.s.journeys=[...this.s.journeys.filter(j=>j.chapter!==this.s.chapter),archive];const keep={};for(const key of ['hair','color','styleVersion','playerName','profileReady','appearanceReady','xp','energy','sound','introSeen','restored','stones','reflected','blessings','journeys'])keep[key]=this.s[key];
   Object.assign(this.s,initialState(),keep,{chapter:nextChapter});return true;
  }
  setProfile(hair,color,name){const clean=Array.from(String(name).trim().replace(/\s+/g,' ')).slice(0,8).join('');if(!clean||!Number.isInteger(hair)||!Number.isInteger(color)||hair<0||hair>=4||color<0||color>=4)return false;this.s.hair=hair;this.s.color=color;this.s.styleVersion=2;this.s.appearanceReady=true;this.s.playerName=clean;this.s.profileReady=true;return true;}
+ routeReady(){return this.s.chapter===3&&this.s.quest===1&&this.s.accepted&&this.taskPhase()===2&&this.battleReady()&&this.s.practiceDone.includes(this.content().deliveryId);}
+ finishRoute(){if(!this.routeReady()||this.s.routeCleared)return false;this.s.routeCleared=true;this.s.xp+=20;return true;}
  accept(){if(this.s.finished)return false;this.s.accepted=true;this.s.learned=Math.max(this.s.learned,this.s.quest);return true;}
- collect(type,id){if(!this.s.accepted||!['clues','crates','supplies','records','plans'].includes(type))return false;const valid={clues:0,crates:1,supplies:2,records:3,plans:4};if(this.request()?.collection===type&&(this.taskPhase()<2||!this.battleReady()))return false;if(this.s.quest!==valid[type]||this.s[type].includes(id))return false;this.s[type].push(id);return true;}
+ collect(type,id){if(!this.s.accepted||!['clues','crates','supplies','records','plans'].includes(type))return false;if(type==='crates'&&this.s.chapter===3&&!this.s.routeCleared)return false;const valid={clues:0,crates:1,supplies:2,records:3,plans:4};if(this.request()?.collection===type&&(this.taskPhase()<2||!this.battleReady()))return false;if(this.s.quest!==valid[type]||this.s[type].includes(id))return false;this.s[type].push(id);return true;}
  kill(id){if(!this.s.killed.includes(id))this.s.killed.push(id);}
- evidenceReady(){const s=this.s;if(!s.accepted||s.finished||this.request()&&(this.taskPhase()<2||!this.battleReady()))return false;return [s.clues.length>=3,s.crates.length>=2&&s.killed.filter(x=>String(x).startsWith('dust-')).length>=4,s.supplies.length>=3&&s.killed.filter(x=>String(x).startsWith('thorn-')).length>=3,s.records.length>=3,s.bossDead&&s.plans.length>=3][s.quest];}
+ evidenceReady(){const s=this.s;if(s.chapter===3&&s.quest===1&&!s.routeCleared)return false;if(!s.accepted||s.finished||this.request()&&(this.taskPhase()<2||!this.battleReady()))return false;return [s.clues.length>=3,s.crates.length>=2&&s.killed.filter(x=>String(x).startsWith('dust-')).length>=4,s.supplies.length>=3&&s.killed.filter(x=>String(x).startsWith('thorn-')).length>=3,s.records.length>=3,s.bossDead&&s.plans.length>=3][s.quest];}
  lessonComplete(q=this.s.quest){return this.content().lessons[q].practice.every(p=>this.s.practiceDone.includes(p.id));}
  recordPractice(id,correct){const topic=this.content().lessons.findIndex(l=>l.practice.some(q=>q.id===id));if(topic<0||topic>this.s.learned)return false;if(!this.s.practiceFirst.some(a=>String(a).startsWith(id+':')))this.s.practiceFirst.push(id+':'+(correct?1:0));if(correct&&!this.s.practiceDone.includes(id))this.s.practiceDone.push(id);return !!correct;}
  recordTestAnswer(index,answer){if((this.s.quest<4&&!this.s.finished)||!this.lessonComplete(4)||index!==this.s.testAnswers.length||index>=5||!Number.isInteger(answer)||answer<0||answer>2)return false;this.s.testAnswers.push(answer);return true;}
