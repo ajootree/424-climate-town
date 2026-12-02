@@ -2465,7 +2465,7 @@ RESEARCH[2].push(...[
 
 
 // Values transcribed from the two textbook table images supplied by the user.
-CHARTS.textbookHeat={"id": "textbookHeat", "presentation": "table", "layout": "yearBlocks", "title": "우리나라 ○○시 연도별 폭염 일수", "scope": "2014~2023년 · 교과서의 익명 지역 자료", "unit": "일", "columns": ["연도", "일수"], "rows": [["2014", 7.5], ["2015", 8.5], ["2016", 20.5], ["2017", 8.8], ["2018", 31.2], ["2019", 14.2], ["2020", 3.5], ["2021", 15], ["2022", 6.7], ["2023", 13]], "baseline": {"value": 8.5, "label": "평년 8.5일"}, "normalPeriod": "1991~2020년", "readGuide": ["평년은 1991~2020년 30년 동안의 평균이에요.", "표 아래의 ‘평년 8.5일’을 보면 돼요."], "note": "제공된 교과서 표 이미지의 ○○시 자료예요. 지역 이름이 공개되지 않아 전국 평균으로 해석하지 않아요.", "source": {"kind": "textbook", "label": "지학사 과학4-2 교과서 · 폭염 자료표", "detail": "사용자가 제공한 교과서 표 이미지. ○○시의 2014~2023년 값과 1991~2020년 평년값을 그대로 옮김. 실험관찰의 교과서 참조:86쪽.", "credit": "교과서에 표기된 원출처:기상청"}};
+CHARTS.textbookHeat={"id": "textbookHeat", "presentation": "table", "layout": "yearBlocks", "title": "우리나라 ○○시 연도별 폭염 일수", "scope": "2014~2023년 · 교과서의 익명 지역 자료", "unit": "일", "columns": ["연도", "일수"], "rows": [["2014", 7.5], ["2015", 8.2], ["2016", 20.5], ["2017", 8.8], ["2018", 31.2], ["2019", 14.2], ["2020", 3.5], ["2021", 15], ["2022", 6.7], ["2023", 13]], "baseline": {"value": 8.5, "label": "평년 8.5일"}, "normalPeriod": "1991~2020년", "readGuide": ["평년은 1991~2020년 30년 동안의 평균이에요.", "표 아래의 ‘평년 8.5일’을 보면 돼요."], "note": "제공된 교과서 표 이미지의 ○○시 자료예요. 지역 이름이 공개되지 않아 전국 평균으로 해석하지 않아요.", "source": {"kind": "textbook", "label": "지학사 과학4-2 교과서 · 폭염 자료표", "detail": "사용자가 제공한 교과서 표 이미지. ○○시의 2014~2023년 값과 1991~2020년 평년값을 그대로 옮김. 실험관찰의 교과서 참조:86쪽.", "credit": "교과서에 표기된 원출처:기상청"}};
 CHARTS.textbookDrought={"id": "textbookDrought", "presentation": "table", "layout": "yearBlocks", "title": "우리나라 ○○지방 연도별 가뭄 일수", "scope": "2014~2023년 · 교과서의 익명 지역 자료", "unit": "일", "columns": ["연도", "일수"], "rows": [["2014", 249], ["2015", 238], ["2016", 134], ["2017", 110], ["2018", 34], ["2019", 190], ["2020", 11], ["2021", 105], ["2022", 65], ["2023", 11]], "baseline": {"value": 58.4, "label": "평년 58.4일"}, "normalPeriod": "1991~2020년", "readGuide": ["평년은 1991~2020년 30년 동안의 평균이에요.", "표 아래의 ‘평년 58.4일’을 보면 돼요."], "note": "제공된 교과서 표 이미지의 ○○지방 자료예요. 지역 이름이 공개되지 않아 전국 평균으로 해석하지 않아요.", "source": {"kind": "textbook", "label": "지학사 과학4-2 교과서 · 가뭄 자료표", "detail": "사용자가 제공한 교과서 표 이미지. ○○지방의 2014~2023년 값과 1991~2020년 평년값을 그대로 옮김. 실험관찰의 교과서 참조:88쪽.", "credit": "교과서에 표기된 원출처:기상청"}};
 RESEARCH[0].push({
  "id": "heat-textbook",
@@ -2496,14 +2496,14 @@ RESEARCH[0].push({
   },
   {
    "id": "heat-textbook-equal",
-   "q": "평년 8.5일과 폭염 일수가 같은 해는?",
+   "q": "2015년 폭염 8.2일을 평년 8.5일과 비교하면?",
    "a": [
-    "2014년",
-    "2017년",
-    "2015년"
+    "평년보다 많다",
+    "평년과 같다",
+    "평년보다 적다"
    ],
    "correct": 2,
-   "why": "2015년은 8.5일로 평년과 같아. 2017년의 8.8일과도 구별해.",
+   "why": "2015년은 8.2일로 평년 8.5일보다 적어. 표 아래의 평년값과 비교해.",
    "topic": 3,
    "art": "record"
   },
@@ -4587,71 +4587,67 @@ SNOW.charts=CHARTS;SNOW.requests=REQUESTS;RESEARCH.push(SNOW.research);
 
 export const LINK_MISSION={
  "title": "다섯 수호석의 기억 잇기",
- "scopeNote": "관측 기록과 비슷한 상황에서 생길 수 있는 생활의 변화를 연결해요.",
+ "edition": 2,
+ "scopeNote": "한 기후씩 활동을 고르고, 생활의 변화는 낱말로 완성해요.",
  "climateNote": "기후변화는 오랜 기록과 함께 살펴요. 한 해의 재해만으로 기후변화가 원인이라고 단정하지 않아요.",
  "activities": [
   {
    "id": "outdoor",
-   "text": "한낮에 밖에서 일하기",
+   "text": "밖에서 일하거나 운동하기",
    "art": "linkActivity-0"
   },
   {
-   "id": "irrigate",
-   "text": "논밭에 물 대기",
-   "art": "linkActivity-1"
+   "id": "clothes",
+   "text": "날씨에 맞춰 옷 입기",
+   "art": "coldCoat"
+  },
+  {
+   "id": "cooling",
+   "text": "집에서 냉방하기",
+   "art": "restored-sun-caretaker"
+  },
+  {
+   "id": "heating",
+   "text": "집에서 난방하기",
+   "art": "coldIndoor"
   },
   {
    "id": "water-use",
-   "text": "집에서 물 사용하기",
+   "text": "씻거나 요리할 물 쓰기",
    "art": "linkActivity-2"
   },
   {
+   "id": "crops",
+   "text": "논밭에서 작물 키우기",
+   "art": "linkActivity-1"
+  },
+  {
+   "id": "food",
+   "text": "먹을거리 마련하기",
+   "art": "dryCrop"
+  },
+  {
    "id": "delivery",
-   "text": "도로로 물건 나르기",
+   "text": "도로로 사람과 물건 나르기",
    "art": "linkActivity-3"
   },
   {
    "id": "greenhouse",
-   "text": "비닐하우스에서 작물 키우기",
+   "text": "비닐하우스에서 농사짓기",
    "art": "linkActivity-4"
-  }
- ],
- "impacts": [
-  {
-   "id": "heat-work",
-   "text": "더위로 오래 일하기 어려움"
   },
   {
-   "id": "dry-crops",
-   "text": "물이 부족해 작물이 마름"
+   "id": "electric",
+   "text": "집에서 전기 사용하기",
+   "art": "coldIndoor"
   },
   {
-   "id": "frozen-pipe",
-   "text": "수도관이 얼어 물 사용이 어려움"
-  },
-  {
-   "id": "flood-road",
-   "text": "도로가 잠겨 배달이 늦어짐"
-  },
-  {
-   "id": "snow-roof",
-   "text": "눈의 무게로 농사 시설이 파손됨"
+   "id": "communication",
+   "text": "전화나 인터넷으로 소식 전하기",
+   "art": "record"
   }
  ],
  "cases": [
-  {
-   "id": "drought-2014",
-   "stone": 2,
-   "year": "2014년",
-   "record": "○○지방 가뭄 249일",
-   "period": "연간 · 평년 58.4일 · 교과서의 익명 지역",
-   "chart": "textbookDrought",
-   "activity": "irrigate",
-   "impact": "dry-crops",
-   "hint": "밭에 줄 물이 모자라면 작물은 어떻게 될까?",
-   "success": "쓸 물이 모자라면 농사에 어려움이 생길 수 있어.",
-   "limit": "교과서에 지역 이름이 공개되지 않은 자료예요. 이 값을 전국 가뭄 일수로 읽지 않아요."
-  },
   {
    "id": "heat-2018",
    "stone": 0,
@@ -4663,7 +4659,58 @@ export const LINK_MISSION={
    "impact": "heat-work",
    "hint": "지나친 더위 속에서 밖에서 오래 일하면 어떨까?",
    "success": "폭염 때는 밖에서 일하는 시간이 달라질 수 있어.",
-   "limit": "폭염 일수는 전국 관측 지점의 평균이에요. 모든 곳의 일수가 같은 것은 아니에요."
+   "limit": "폭염 일수는 전국 관측 지점의 평균이에요. 모든 곳의 일수가 같은 것은 아니에요.",
+   "climate": "폭염",
+   "scene": "얇은 옷을 입어도 더워요. 밖에서 일하던 주민이 더위로 아팠어요.\n집집마다 냉방기를 더 자주 켜고 있어요.",
+   "options": [
+    "outdoor",
+    "heating",
+    "clothes",
+    "greenhouse",
+    "cooling",
+    "delivery"
+   ],
+   "activityHint": "소식에 나온 옷차림, 바깥 활동, 냉방을 다시 살펴보자.",
+   "tasks": [
+    {
+     "activity": "clothes",
+     "before": "얇은 옷을 입어도 더워서 바깥 활동이 ",
+     "answer": "불편해져요",
+     "after": ".",
+     "words": [
+      "불편해져요",
+      "편해져요",
+      "달라지지 않아요"
+     ],
+     "why": "폭염에는 얇게 입어도 더워서 활동하기 불편해질 수 있어."
+    },
+    {
+     "activity": "outdoor",
+     "before": "더위 속에서 오래 활동하면 ",
+     "answer": "온열 질환",
+     "after": "에 걸릴 수 있어요.",
+     "words": [
+      "온열 질환",
+      "동상",
+      "저체온증"
+     ],
+     "why": "온열 질환은 지나친 더위 때문에 생기는 질환이야. 건강 피해에 해당해."
+    },
+    {
+     "activity": "cooling",
+     "before": "폭염에는 집에서 ",
+     "answer": "냉방기",
+     "after": " 사용이 늘어날 수 있어요.",
+     "words": [
+      "냉방기",
+      "난방기",
+      "가습기"
+     ],
+     "why": "더위를 피하려고 냉방기를 더 많이 사용하기도 해."
+    }
+   ],
+   "sourceNote": "실험관찰 48쪽(교과서 90~91쪽 연계)의 옷·음식·집·기타 영향과 마을 적용 사례",
+   "situationNote": "아래 소식은 이 관측값과 비슷한 상황을 가정한 마을 이야기예요."
   },
   {
    "id": "cold-2022",
@@ -4676,7 +4723,122 @@ export const LINK_MISSION={
    "impact": "frozen-pipe",
    "hint": "추위에 얼기 쉬운 집의 물길을 떠올려 봐.",
    "success": "한파에는 수도관을 미리 보온하면 도움이 돼.",
-   "limit": "겨울은 해를 걸칠 수 있어요. 한파 일수는 눈의 양이나 폭설 일수와 달라요."
+   "limit": "겨울은 해를 걸칠 수 있어요. 한파 일수는 눈의 양이나 폭설 일수와 달라요.",
+   "climate": "한파",
+   "scene": "두꺼운 옷을 입어도 추워요. 집에서는 난방기를 더 오래 켜요.\n얼어 버린 수도관 때문에 씻을 물이 나오지 않는 집도 있어요.",
+   "options": [
+    "clothes",
+    "cooling",
+    "water-use",
+    "crops",
+    "delivery",
+    "heating"
+   ],
+   "activityHint": "소식에 나온 옷차림, 집의 물 사용, 난방을 다시 살펴보자.",
+   "tasks": [
+    {
+     "activity": "clothes",
+     "before": "한파에는 두꺼운 옷을 입어도 바깥 활동이 ",
+     "answer": "불편해질",
+     "after": " 수 있어요.",
+     "words": [
+      "불편해질",
+      "편해질",
+      "달라지지 않을"
+     ],
+     "why": "한파에는 두껍게 입어도 추워서 활동하기 불편할 수 있어."
+    },
+    {
+     "activity": "water-use",
+     "before": "한파에는 수도관이 ",
+     "answer": "얼거나 터져",
+     "after": " 물을 쓰기 어려워질 수 있어요.",
+     "words": [
+      "얼거나 터져",
+      "물에 잠겨",
+      "눈에 눌려"
+     ],
+     "why": "한파의 추위로 수도관이 얼거나 터지는 동파 피해가 생길 수 있어."
+    },
+    {
+     "activity": "heating",
+     "before": "한파에는 집에서 ",
+     "answer": "난방기",
+     "after": " 사용이 늘어날 수 있어요.",
+     "words": [
+      "난방기",
+      "냉방기",
+      "선풍기"
+     ],
+     "why": "추위를 견디려고 난방기를 더 많이 사용하기도 해."
+    }
+   ],
+   "sourceNote": "실험관찰 48쪽(교과서 90~91쪽 연계)의 옷·음식·집·기타 영향과 마을 적용 사례",
+   "situationNote": "아래 소식은 이 관측값과 비슷한 상황을 가정한 마을 이야기예요."
+  },
+  {
+   "id": "drought-2014",
+   "stone": 2,
+   "year": "2014년",
+   "record": "○○지방 가뭄 249일",
+   "period": "연간 · 평년 58.4일 · 교과서의 익명 지역",
+   "chart": "textbookDrought",
+   "activity": "irrigate",
+   "impact": "dry-crops",
+   "hint": "밭에 줄 물이 모자라면 작물은 어떻게 될까?",
+   "success": "쓸 물이 모자라면 농사에 어려움이 생길 수 있어.",
+   "limit": "교과서에 지역 이름이 공개되지 않은 자료예요. 이 값을 전국 가뭄 일수로 읽지 않아요.",
+   "climate": "가뭄",
+   "scene": "밭에 댈 물이 모자라 작물이 말라 가요. 거둘 먹을거리도 줄었어요.\n집에서는 씻거나 요리할 물이 부족해졌어요.",
+   "options": [
+    "heating",
+    "crops",
+    "delivery",
+    "water-use",
+    "communication",
+    "food"
+   ],
+   "activityHint": "농사에 쓰는 물과 집에서 쓰는 물, 먹을거리를 떠올려 보자.",
+   "tasks": [
+    {
+     "activity": "crops",
+     "before": "농사에 쓸 물이 부족하면 작물이 ",
+     "answer": "말라 죽을",
+     "after": " 수 있어요.",
+     "words": [
+      "말라 죽을",
+      "물에 잠길",
+      "눈에 눌릴"
+     ],
+     "why": "가뭄으로 농사에 쓸 물이 모자라면 작물이 잘 자라지 못하거나 말라 죽을 수 있어."
+    },
+    {
+     "activity": "food",
+     "before": "작물을 덜 거두면 먹을거리를 마련하는 일이 ",
+     "answer": "어려워질",
+     "after": " 수 있어요.",
+     "words": [
+      "어려워질",
+      "쉬워질",
+      "달라지지 않을"
+     ],
+     "why": "농작물의 피해는 우리가 먹을 음식을 마련하는 데도 영향을 줘."
+    },
+    {
+     "activity": "water-use",
+     "before": "가뭄에는 ",
+     "answer": "생활에 쓸 물",
+     "after": "이 부족해 씻거나 요리하기 어려워질 수 있어요.",
+     "words": [
+      "생활에 쓸 물",
+      "농사에 쓸 물",
+      "발전에 쓸 물"
+     ],
+     "why": "가뭄은 농사뿐 아니라 집에서 물을 쓰는 생활에도 영향을 줘."
+    }
+   ],
+   "sourceNote": "실험관찰 48쪽(교과서 90~91쪽 연계)의 옷·음식·집·기타 영향과 마을 적용 사례",
+   "situationNote": "아래 소식은 이 관측값과 비슷한 상황을 가정한 마을 이야기예요."
   },
   {
    "id": "rain-2023",
@@ -4689,7 +4851,58 @@ export const LINK_MISSION={
    "impact": "flood-road",
    "hint": "도로가 물에 잠기면 물건은 어떻게 옮길까?",
    "success": "길이 잠기면 교통과 배달이 어려워질 수 있어.",
-   "limit": "비가 많이 왔다고 모든 곳에 홍수가 난 것은 아니에요. 침수와 교통 피해는 마을에 적용한 예예요."
+   "limit": "비가 많이 왔다고 모든 곳에 홍수가 난 것은 아니에요. 침수와 교통 피해는 마을에 적용한 예예요.",
+   "climate": "홍수",
+   "scene": "넘친 강물에 논밭과 도로가 잠겼어요. 차가 다니기 어려워요.\n집에 전기가 끊겨 불을 켜거나 전기 제품을 쓰기 어려워요.",
+   "options": [
+    "cooling",
+    "delivery",
+    "clothes",
+    "electric",
+    "crops",
+    "heating"
+   ],
+   "activityHint": "소식에 나온 논밭, 도로, 집의 전기 사용을 다시 살펴보자.",
+   "tasks": [
+    {
+     "activity": "crops",
+     "before": "홍수로 농작물이 ",
+     "answer": "물에 잠기면",
+     "after": " 먹을거리가 줄어들 수 있어요.",
+     "words": [
+      "물에 잠기면",
+      "말라 버리면",
+      "눈에 눌리면"
+     ],
+     "why": "물이 넘쳐 농작물이 잠기면 농사와 식량에 피해가 생길 수 있어."
+    },
+    {
+     "activity": "delivery",
+     "before": "도로가 물에 잠기면 ",
+     "answer": "교통",
+     "after": "이 불편해지고 배달도 어려워질 수 있어요.",
+     "words": [
+      "교통",
+      "통신",
+      "전기 사용"
+     ],
+     "why": "침수된 도로는 통행이 어려워져 사람과 물건을 나르는 데 영향을 줘."
+    },
+    {
+     "activity": "electric",
+     "before": "홍수로 ",
+     "answer": "전기가 끊기면",
+     "after": " 집에서 전기 제품을 쓰기 어려워져요.",
+     "words": [
+      "전기가 끊기면",
+      "수도관이 얼면",
+      "눈이 쌓이면"
+     ],
+     "why": "전기가 끊기면 조명이나 여러 전기 제품을 쓰지 못해 생활이 불편해져."
+    }
+   ],
+   "sourceNote": "실험관찰 48쪽(교과서 90~91쪽 연계)의 옷·음식·집·기타 영향과 마을 적용 사례",
+   "situationNote": "아래 소식은 이 관측값과 비슷한 상황을 가정한 마을 이야기예요."
   },
   {
    "id": "snow-2025",
@@ -4702,13 +4915,64 @@ export const LINK_MISSION={
    "impact": "snow-roof",
    "hint": "쌓인 눈의 무게가 지붕을 누르면 어떨까?",
    "success": "많은 눈의 무게는 농사 시설에 피해를 줄 수 있어.",
-   "limit": "수원의 관측값이며 전국 평균이 아니에요. 특정 시설의 실제 피해를 확인한 수치는 아니에요."
+   "limit": "수원의 관측값이며 전국 평균이 아니에요. 특정 시설의 실제 피해를 확인한 수치는 아니에요.",
+   "climate": "폭설",
+   "scene": "도로에 눈이 많이 쌓여 차가 다니기 어려워요.\n눈의 무게로 비닐하우스가 무너지고, 통신 시설도 손상됐어요.",
+   "options": [
+    "water-use",
+    "communication",
+    "cooling",
+    "greenhouse",
+    "delivery",
+    "clothes"
+   ],
+   "activityHint": "소식에 나온 도로, 농사 시설, 통신 시설을 다시 살펴보자.",
+   "tasks": [
+    {
+     "activity": "delivery",
+     "before": "도로에 눈이 많이 쌓이면 ",
+     "answer": "교통",
+     "after": "이 불편해질 수 있어요.",
+     "words": [
+      "교통",
+      "통신",
+      "물 사용"
+     ],
+     "why": "폭설로 길이 막히거나 미끄러워지면 교통과 배달이 어려워질 수 있어."
+    },
+    {
+     "activity": "greenhouse",
+     "before": "지붕에 쌓인 눈의 ",
+     "answer": "무게",
+     "after": "로 비닐하우스가 무너질 수 있어요.",
+     "words": [
+      "무게",
+      "차가움",
+      "미끄러움"
+     ],
+     "why": "많은 눈의 무게 때문에 농사 시설이 파손되는 재산 피해가 생길 수 있어."
+    },
+    {
+     "activity": "communication",
+     "before": "통신 시설이 손상되면 ",
+     "answer": "연락을 주고받기",
+     "after": "가 어려워질 수 있어요.",
+     "words": [
+      "연락을 주고받기",
+      "얇은 옷 입기",
+      "물 아껴 쓰기"
+     ],
+     "why": "폭설로 통신 시설이 손상되면 전화나 인터넷으로 소식을 전하기 어려워질 수 있어."
+    }
+   ],
+   "sourceNote": "실험관찰 48쪽(교과서 90~91쪽 연계)의 옷·음식·집·기타 영향과 마을 적용 사례",
+   "situationNote": "아래 소식은 이 관측값과 비슷한 상황을 가정한 마을 이야기예요."
   }
  ]
 };
 
 export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-export function initialState(){return {version:VERSION,chapter:0,routeCleared:false,blessingEdition:2,endingSeen:false,graduationSeen:false,finaleScene:0,weaveStarted:false,weaveCompleted:false,weaveActivities:{},weaveImpacts:{},weaveSolved:[],weaveActivityOrder:[],weaveImpactOrder:[],weaveFirst:[],restored:[],stones:[],reflected:[],blessings:[],journeys:[],researchAccepted:[],researchAnswers:[],researchDone:[],researchFirst:[],assessmentEdition:2,taskPhases:{},quest:0,accepted:false,completed:[],clues:[],killed:[],crates:[],supplies:[],records:[],plans:[],bossDead:false,finished:false,xp:0,hp:6,energy:100,x:230,checkpoint:230,learned:0,introSeen:false,sound:false,music:true,musicVolume:.35,effectsVolume:.65,firstCharge:false,hair:0,color:0,styleVersion:0,appearanceReady:false,playerName:'',profileReady:false,lessonSeen:[],practiceDone:[],practiceFirst:[],testAnswers:[],testReviewed:[]};}
+export function initialState(){return {version:VERSION,chapter:0,routeCleared:false,blessingEdition:2,endingSeen:false,graduationSeen:false,finaleScene:0,weaveEdition:2,weaveLegacyCompleted:false,weaveCursor:0,weavePicks:{},weaveActivityDone:[],weaveWords:{},weaveAttempts:[],weaveStarted:false,weaveCompleted:false,weaveActivities:{},weaveImpacts:{},weaveSolved:[],weaveActivityOrder:[],weaveImpactOrder:[],weaveFirst:[],restored:[],stones:[],reflected:[],blessings:[],journeys:[],researchAccepted:[],researchAnswers:[],researchDone:[],researchFirst:[],assessmentEdition:2,taskPhases:{},quest:0,accepted:false,completed:[],clues:[],killed:[],crates:[],supplies:[],records:[],plans:[],bossDead:false,finished:false,xp:0,hp:6,energy:100,x:230,checkpoint:230,learned:0,introSeen:false,sound:false,music:true,musicVolume:.35,effectsVolume:.65,firstCharge:false,hair:0,color:0,styleVersion:0,appearanceReady:false,playerName:'',profileReady:false,lessonSeen:[],practiceDone:[],practiceFirst:[],testAnswers:[],testReviewed:[]};}
 export function finalTestCheckpoint(original){
  const profile=new Adventure(original).s,state=initialState();
  for(const key of ['playerName','hair','color','sound','music','musicVolume','effectsVolume'])state[key]=profile[key];
@@ -4716,7 +4980,7 @@ export function finalTestCheckpoint(original){
  return {...state,chapter:4,quest:4,learned:4,accepted:true,finished:true,bossDead:true,introSeen:true,profileReady:true,appearanceReady:true,styleVersion:2,x:4870,checkpoint:4870,hp:8,energy:160,stones:[0,1,2,3,4],restored:[0,1,2,3,4],reflected:[0,1,2,3,4],blessings:[0,1,2,3,4],completed:[0,1,2,3,4]};
 }
 export class Adventure {
- constructor(saved){this.s=initialState();if(saved&&saved.version===VERSION){for(const key of Object.keys(this.s))if(key in saved&&typeof saved[key]===typeof this.s[key])this.s[key]=saved[key];this.s.quest=clamp(Math.floor(this.s.quest)||0,0,4);this.s.chapter=Number.isInteger(this.s.chapter)?clamp(this.s.chapter,0,4):0;this.s.x=clamp(this.s.x,150,5100);this.s.hair=Number.isInteger(this.s.hair)&&this.s.hair>=0&&this.s.hair<4?this.s.hair:0;this.s.color=Number.isInteger(this.s.color)&&this.s.color>=0&&this.s.color<4?this.s.color:0;if(!('hair'in saved))this.s.hair=saved.avatar==='female'?3:0;this.s.playerName=Array.from(this.s.playerName.trim()).slice(0,8).join('');this.s.profileReady=!!this.s.playerName&&this.s.profileReady;for(const k of ['restored','stones','reflected','blessings','completed','clues','killed','crates','supplies','records','plans','lessonSeen','practiceDone','practiceFirst','testReviewed','researchAccepted','researchAnswers','researchDone','researchFirst'])this.s[k]=[...new Set((Array.isArray(this.s[k])?this.s[k]:[]).filter(x=>typeof x==='string'||typeof x==='number'))];for(const key of ['restored','stones','reflected','blessings'])this.s[key]=this.s[key].filter(x=>Number.isInteger(x)&&x>=0&&x<=4);this.s.journeys=Array.isArray(this.s.journeys)?this.s.journeys.filter(x=>x&&typeof x==='object'&&Number.isInteger(x.chapter)&&x.chapter>=0&&x.chapter<this.s.chapter).slice(-4):[];if(this.s.finished&&!this.s.stones.includes(this.s.chapter))this.s.stones.push(this.s.chapter);if(!('restored'in saved))this.s.restored=this.s.stones.filter(c=>c<this.s.chapter);this.s.energy=clamp(Number.isFinite(this.s.energy)?this.s.energy:100,0,this.maxEnergy());if(saved.blessingEdition!==2)this.s.hp+=this.maxHp()-6;this.s.hp=clamp(Number.isFinite(this.s.hp)?Math.floor(this.s.hp):6,1,this.maxHp());this.s.blessingEdition=2;if(!('assessmentEdition'in saved)&&this.s.testAnswers?.length)this.s.assessmentEdition=1;const phases=this.s.taskPhases;this.s.taskPhases={};for(let q=0;q<5;q++){if(!this.request(q))continue;const v=phases&&!Array.isArray(phases)?phases[q]:undefined;if(Number.isInteger(v)&&v>=0&&v<=2)this.s.taskPhases[q]=v;else if(!('taskPhases'in saved)&&this.s[this.request(q).collection].length)this.s.taskPhases[q]=2;}const answers=Array.isArray(this.s.testAnswers)?this.s.testAnswers:[];this.s.testAnswers=[];for(const a of answers.slice(0,5)){if(!Number.isInteger(a)||a<0||a>2)break;this.s.testAnswers.push(a);}}for(const key of ['musicVolume','effectsVolume'])this.s[key]=clamp(Number.isFinite(this.s[key])?this.s[key]:(key==='musicVolume'?.35:.65),0,1);this.normalizeWeave();}
+ constructor(saved){this.s=initialState();if(saved&&saved.version===VERSION){for(const key of Object.keys(this.s))if(key in saved&&typeof saved[key]===typeof this.s[key])this.s[key]=saved[key];this.s.quest=clamp(Math.floor(this.s.quest)||0,0,4);this.s.chapter=Number.isInteger(this.s.chapter)?clamp(this.s.chapter,0,4):0;this.s.x=clamp(this.s.x,150,5100);this.s.hair=Number.isInteger(this.s.hair)&&this.s.hair>=0&&this.s.hair<4?this.s.hair:0;this.s.color=Number.isInteger(this.s.color)&&this.s.color>=0&&this.s.color<4?this.s.color:0;if(!('hair'in saved))this.s.hair=saved.avatar==='female'?3:0;this.s.playerName=Array.from(this.s.playerName.trim()).slice(0,8).join('');this.s.profileReady=!!this.s.playerName&&this.s.profileReady;for(const k of ['restored','stones','reflected','blessings','completed','clues','killed','crates','supplies','records','plans','lessonSeen','practiceDone','practiceFirst','testReviewed','researchAccepted','researchAnswers','researchDone','researchFirst'])this.s[k]=[...new Set((Array.isArray(this.s[k])?this.s[k]:[]).filter(x=>typeof x==='string'||typeof x==='number'))];for(const key of ['restored','stones','reflected','blessings'])this.s[key]=this.s[key].filter(x=>Number.isInteger(x)&&x>=0&&x<=4);this.s.journeys=Array.isArray(this.s.journeys)?this.s.journeys.filter(x=>x&&typeof x==='object'&&Number.isInteger(x.chapter)&&x.chapter>=0&&x.chapter<this.s.chapter).slice(-4):[];if(this.s.finished&&!this.s.stones.includes(this.s.chapter))this.s.stones.push(this.s.chapter);if(!('restored'in saved))this.s.restored=this.s.stones.filter(c=>c<this.s.chapter);this.s.energy=clamp(Number.isFinite(this.s.energy)?this.s.energy:100,0,this.maxEnergy());if(saved.blessingEdition!==2)this.s.hp+=this.maxHp()-6;this.s.hp=clamp(Number.isFinite(this.s.hp)?Math.floor(this.s.hp):6,1,this.maxHp());this.s.blessingEdition=2;if(!('assessmentEdition'in saved)&&this.s.testAnswers?.length)this.s.assessmentEdition=1;const phases=this.s.taskPhases;this.s.taskPhases={};for(let q=0;q<5;q++){if(!this.request(q))continue;const v=phases&&!Array.isArray(phases)?phases[q]:undefined;if(Number.isInteger(v)&&v>=0&&v<=2)this.s.taskPhases[q]=v;else if(!('taskPhases'in saved)&&this.s[this.request(q).collection].length)this.s.taskPhases[q]=2;}const answers=Array.isArray(this.s.testAnswers)?this.s.testAnswers:[];this.s.testAnswers=[];for(const a of answers.slice(0,5)){if(!Number.isInteger(a)||a<0||a>2)break;this.s.testAnswers.push(a);}}for(const key of ['musicVolume','effectsVolume'])this.s[key]=clamp(Number.isFinite(this.s[key])?this.s[key]:(key==='musicVolume'?.35:.65),0,1);this.normalizeWeave(saved);}
  content(){return this.s.chapter===4?SNOW:this.s.chapter===3?FLOOD:this.s.chapter===2?DROUGHT:this.s.chapter===1?COLD:{name:'햇살마을',stone:'녹음의 수호석',nextName:'온샘마을',deliveryId:'delivery-time',bossName:'그늘을 삼킨 덩굴',charts:CHARTS,research:RESEARCH[0],requests:REQUESTS,quests:QUESTS,lessons:LESSONS,questions:QUESTIONS,final:FINAL_TEST,review:REVIEW_TEST};}
  request(q=this.s.quest){return this.content().requests?.[q]||null;}
  taskPhase(q=this.s.quest){return this.s.taskPhases[q]||0;}
@@ -4741,23 +5005,31 @@ export class Adventure {
   this.s.journeys=[...this.s.journeys.filter(j=>j.chapter!==this.s.chapter),archive];const keep={};for(const key of ['hair','color','styleVersion','playerName','profileReady','appearanceReady','xp','energy','sound','music','musicVolume','effectsVolume','introSeen','restored','stones','reflected','blessings','journeys'])keep[key]=this.s[key];
   Object.assign(this.s,initialState(),keep,{chapter:nextChapter});this.s.hp=this.maxHp();return true;
  }
- normalizeWeave(){
-  const s=this.s,cases=new Set(LINK_MISSION.cases.map(c=>c.id)),activities=new Set(LINK_MISSION.activities.map(a=>a.id)),impacts=new Set(LINK_MISSION.impacts.map(a=>a.id));
-  const cleanMap=(value,allowed)=>{const out={},used=new Set();if(value&&typeof value==='object'&&!Array.isArray(value))for(const c of LINK_MISSION.cases){const id=value[c.id];if(allowed.has(id)&&!used.has(id)){out[c.id]=id;used.add(id);}}return out;};
-  s.weaveActivities=cleanMap(s.weaveActivities,activities);s.weaveImpacts=cleanMap(s.weaveImpacts,impacts);
-  for(const c of LINK_MISSION.cases)if(!s.weaveActivities[c.id])delete s.weaveImpacts[c.id];
-  s.weaveSolved=LINK_MISSION.cases.filter(c=>s.weaveActivities[c.id]===c.activity&&s.weaveImpacts[c.id]===c.impact).map(c=>c.id);s.weaveCompleted=s.weaveSolved.length===LINK_MISSION.cases.length;
-  const cleanOrder=(value,allowed)=>{const ids=Array.isArray(value)?value.filter(id=>allowed.has(id)):[];return ids.length===allowed.size&&new Set(ids).size===allowed.size?ids:[...allowed];};
-  s.weaveActivityOrder=cleanOrder(s.weaveActivityOrder,activities);s.weaveImpactOrder=cleanOrder(s.weaveImpactOrder,impacts);
-  const seen=new Set();s.weaveFirst=(Array.isArray(s.weaveFirst)?s.weaveFirst:[]).filter(v=>{if(typeof v!=='string')return false;const [c,a,i,...extra]=v.split('|');if(extra.length||!cases.has(c)||!activities.has(a)||!impacts.has(i)||seen.has(c))return false;seen.add(c);return true;});
+ normalizeWeave(saved){
+  const s=this.s,cs=LINK_MISSION.cases,isMap=v=>v&&typeof v==='object'&&!Array.isArray(v);
+  // Only a verified, already awarded old certificate keeps access to its ending.
+  if(saved&&saved.weaveEdition!==2){s.weaveLegacyCompleted=!!saved.graduationSeen&&!!saved.endingSeen&&cs.every(c=>saved.weaveActivities?.[c.id]===c.activity&&saved.weaveImpacts?.[c.id]===c.impact);s.weavePicks={};s.weaveWords={};s.weaveActivityDone=[];s.weaveAttempts=[];s.weaveCursor=0;}
+  s.weaveEdition=2;const picks={},words={},done=[];let unlocked=true;
+  for(const c of cs){if(!unlocked)break;const p=isMap(s.weavePicks)&&Array.isArray(s.weavePicks[c.id])?[...new Set(s.weavePicks[c.id].filter(id=>c.options.includes(id)))]:[];picks[c.id]=p;
+   const correct=c.tasks.map(t=>t.activity),valid=p.length===correct.length&&correct.every(id=>p.includes(id));
+   if(valid&&Array.isArray(s.weaveActivityDone)&&s.weaveActivityDone.includes(c.id)){done.push(c.id);words[c.id]=[];const input=isMap(s.weaveWords)&&Array.isArray(s.weaveWords[c.id])?s.weaveWords[c.id]:[];for(const [i,t]of c.tasks.entries()){if(input[i]!==t.answer)break;words[c.id].push(t.answer);}}
+   unlocked=words[c.id]?.length===c.tasks.length;
+  }
+  s.weavePicks=picks;s.weaveWords=words;s.weaveActivityDone=done;s.weaveSolved=cs.filter(c=>words[c.id]?.length===c.tasks.length).map(c=>c.id);s.weaveCompleted=s.weaveSolved.length===cs.length||s.weaveLegacyCompleted;
+  s.weaveCursor=clamp(Number.isInteger(s.weaveCursor)?s.weaveCursor:0,0,Math.min(s.weaveSolved.length,cs.length-1));
+  const seen=new Set();s.weaveAttempts=(Array.isArray(s.weaveAttempts)?s.weaveAttempts:[]).filter(v=>{const c=cs.find(c=>c.id===v?.caseId);if(!c||seen.has(v.key))return false;const valid=v.key===c.id+':activities'?Array.isArray(v.value)&&v.value.every(id=>c.options.includes(id)):c.tasks.some((t,i)=>v.key===c.id+':word:'+i&&t.words.includes(v.value));if(!valid)return false;seen.add(v.key);return true;}).map(v=>({key:v.key,caseId:v.caseId,value:Array.isArray(v.value)?[...v.value]:v.value}));
   s.finaleScene=Number.isInteger(s.finaleScene)?clamp(s.finaleScene,0,8):0;s.graduationSeen=!!s.graduationSeen&&s.weaveCompleted&&s.endingSeen;
  }
  weaveReady(){return this.s.chapter===4&&this.s.finished&&this.s.restored.includes(4)&&this.s.blessings.includes(4)&&this.s.stones.length===5;}
- beginWeave(activityOrder,impactOrder){if(!this.weaveReady())return false;if(!this.s.weaveStarted){this.s.weaveStarted=true;if(activityOrder)this.s.weaveActivityOrder=activityOrder;if(impactOrder)this.s.weaveImpactOrder=impactOrder;this.normalizeWeave();}return true;}
- weaveStatus(id){const c=LINK_MISSION.cases.find(c=>c.id===id);if(!c||!this.s.weaveActivities[id]||!this.s.weaveImpacts[id])return 'pending';return this.s.weaveActivities[id]===c.activity&&this.s.weaveImpacts[id]===c.impact?'solved':'retry';}
- evaluateWeave(id){const s=this.s;if(s.weaveActivities[id]&&s.weaveImpacts[id]&&!s.weaveFirst.some(v=>v.startsWith(id+'|')))s.weaveFirst.push([id,s.weaveActivities[id],s.weaveImpacts[id]].join('|'));s.weaveSolved=LINK_MISSION.cases.filter(c=>this.weaveStatus(c.id)==='solved').map(c=>c.id);s.weaveCompleted=s.weaveSolved.length===LINK_MISSION.cases.length;return this.weaveStatus(id);}
- placeWeaveActivity(id,activity){const s=this.s;if(!this.weaveReady()||!s.weaveStarted||s.weaveCompleted||s.weaveSolved.includes(id)||!LINK_MISSION.cases.some(c=>c.id===id)||!LINK_MISSION.activities.some(a=>a.id===activity))return false;const old=LINK_MISSION.cases.find(c=>s.weaveActivities[c.id]===activity);if(old&&old.id!==id){if(s.weaveSolved.includes(old.id))return false;delete s.weaveActivities[old.id];delete s.weaveImpacts[old.id];}s.weaveActivities[id]=activity;this.evaluateWeave(id);return true;}
- linkWeaveImpact(id,impact){const s=this.s;if(!this.weaveReady()||!s.weaveStarted||s.weaveCompleted||s.weaveSolved.includes(id)||!s.weaveActivities[id]||!LINK_MISSION.cases.some(c=>c.id===id)||!LINK_MISSION.impacts.some(i=>i.id===impact))return false;const old=LINK_MISSION.cases.find(c=>s.weaveImpacts[c.id]===impact);if(old&&old.id!==id){if(s.weaveSolved.includes(old.id))return false;delete s.weaveImpacts[old.id];}s.weaveImpacts[id]=impact;this.evaluateWeave(id);return true;}
+ beginWeave(){if(!this.weaveReady())return false;this.s.weaveStarted=true;return true;}
+ weaveCase(){return LINK_MISSION.cases[this.s.weaveCursor];}
+ weaveStatus(id){return this.s.weaveSolved.includes(id)?'solved':this.s.weaveActivityDone.includes(id)?'words':'activities';}
+ weaveEditable(id){return this.weaveReady()&&this.s.weaveStarted&&!this.s.weaveCompleted&&this.weaveCase().id===id;}
+ rememberWeave(caseId,part,value){const key=caseId+':'+part;if(!this.s.weaveAttempts.some(v=>v.key===key))this.s.weaveAttempts.push({key,caseId,value:Array.isArray(value)?[...value]:value});}
+ toggleWeaveActivity(id,activity){if(!this.weaveEditable(id)||this.s.weaveActivityDone.includes(id)||!this.weaveCase().options.includes(activity))return false;const p=this.s.weavePicks[id]??=[];const i=p.indexOf(activity);if(i<0)p.push(activity);else p.splice(i,1);return true;}
+ checkWeaveActivities(id){if(!this.weaveEditable(id)||this.s.weaveActivityDone.includes(id))return false;const c=this.weaveCase(),p=this.s.weavePicks[id]||[];if(!p.length)return false;this.rememberWeave(id,'activities',p);if(p.length!==c.tasks.length||!c.tasks.every(t=>p.includes(t.activity)))return false;this.s.weaveActivityDone.push(id);this.s.weaveWords[id]=[];return true;}
+ answerWeaveWord(id,index,word){if(!this.weaveEditable(id)||!this.s.weaveActivityDone.includes(id))return false;const c=this.weaveCase(),t=c.tasks[index],answers=this.s.weaveWords[id]??=[];if(!t||index!==answers.length||!t.words.includes(word))return false;this.rememberWeave(id,'word:'+index,word);if(word!==t.answer)return false;answers.push(word);if(answers.length===c.tasks.length){this.s.weaveSolved.push(id);this.s.weaveCompleted=this.s.weaveSolved.length===LINK_MISSION.cases.length;}return true;}
+ nextWeaveCase(){const s=this.s;if(!this.weaveReady()||!s.weaveSolved.includes(this.weaveCase().id)||s.weaveCursor>=LINK_MISSION.cases.length-1)return false;s.weaveCursor++;return true;}
  finaleReady(){return this.weaveReady()&&this.s.weaveCompleted;}
  finishAdventure(){if(!this.finaleReady()||this.s.graduationSeen)return false;this.s.endingSeen=true;this.s.graduationSeen=true;this.s.finaleScene=8;return true;}
  setProfile(hair,color,name){const clean=Array.from(String(name).trim().replace(/\s+/g,' ')).slice(0,8).join('');if(!clean||!Number.isInteger(hair)||!Number.isInteger(color)||hair<0||hair>=4||color<0||color>=4)return false;this.s.hair=hair;this.s.color=color;this.s.styleVersion=2;this.s.appearanceReady=true;this.s.playerName=clean;this.s.profileReady=true;return true;}
