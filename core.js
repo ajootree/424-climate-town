@@ -4585,10 +4585,132 @@ export const SNOW={
 };
 SNOW.charts=CHARTS;SNOW.requests=REQUESTS;RESEARCH.push(SNOW.research);
 
+export const LINK_MISSION={
+ "title": "다섯 수호석의 기억 잇기",
+ "scopeNote": "관측 기록과 비슷한 상황에서 생길 수 있는 생활의 변화를 연결해요.",
+ "climateNote": "기후변화는 오랜 기록과 함께 살펴요. 한 해의 재해만으로 기후변화가 원인이라고 단정하지 않아요.",
+ "activities": [
+  {
+   "id": "outdoor",
+   "text": "한낮에 밖에서 일하기",
+   "art": "linkActivity-0"
+  },
+  {
+   "id": "irrigate",
+   "text": "논밭에 물 대기",
+   "art": "linkActivity-1"
+  },
+  {
+   "id": "water-use",
+   "text": "집에서 물 사용하기",
+   "art": "linkActivity-2"
+  },
+  {
+   "id": "delivery",
+   "text": "도로로 물건 나르기",
+   "art": "linkActivity-3"
+  },
+  {
+   "id": "greenhouse",
+   "text": "비닐하우스에서 작물 키우기",
+   "art": "linkActivity-4"
+  }
+ ],
+ "impacts": [
+  {
+   "id": "heat-work",
+   "text": "더위로 오래 일하기 어려움"
+  },
+  {
+   "id": "dry-crops",
+   "text": "물이 부족해 작물이 마름"
+  },
+  {
+   "id": "frozen-pipe",
+   "text": "수도관이 얼어 물 사용이 어려움"
+  },
+  {
+   "id": "flood-road",
+   "text": "도로가 잠겨 배달이 늦어짐"
+  },
+  {
+   "id": "snow-roof",
+   "text": "눈의 무게로 농사 시설이 파손됨"
+  }
+ ],
+ "cases": [
+  {
+   "id": "drought-2014",
+   "stone": 2,
+   "year": "2014년",
+   "record": "○○지방 가뭄 249일",
+   "period": "연간 · 평년 58.4일 · 교과서의 익명 지역",
+   "chart": "textbookDrought",
+   "activity": "irrigate",
+   "impact": "dry-crops",
+   "hint": "밭에 줄 물이 모자라면 작물은 어떻게 될까?",
+   "success": "쓸 물이 모자라면 농사에 어려움이 생길 수 있어.",
+   "limit": "교과서에 지역 이름이 공개되지 않은 자료예요. 이 값을 전국 가뭄 일수로 읽지 않아요."
+  },
+  {
+   "id": "heat-2018",
+   "stone": 0,
+   "year": "2018년",
+   "record": "전국 폭염 31.0일",
+   "period": "연간 · 평년 11.0일",
+   "chart": "heatAnnual",
+   "activity": "outdoor",
+   "impact": "heat-work",
+   "hint": "지나친 더위 속에서 밖에서 오래 일하면 어떨까?",
+   "success": "폭염 때는 밖에서 일하는 시간이 달라질 수 있어.",
+   "limit": "폭염 일수는 전국 관측 지점의 평균이에요. 모든 곳의 일수가 같은 것은 아니에요."
+  },
+  {
+   "id": "cold-2022",
+   "stone": 1,
+   "year": "2022~2023년 겨울",
+   "record": "전국 한파 7.0일",
+   "period": "2022년 12월~2023년 2월 · 평년 6.4일",
+   "chart": "coldWinter",
+   "activity": "water-use",
+   "impact": "frozen-pipe",
+   "hint": "추위에 얼기 쉬운 집의 물길을 떠올려 봐.",
+   "success": "한파에는 수도관을 미리 보온하면 도움이 돼.",
+   "limit": "겨울은 해를 걸칠 수 있어요. 한파 일수는 눈의 양이나 폭설 일수와 달라요."
+  },
+  {
+   "id": "rain-2023",
+   "stone": 3,
+   "year": "2023년",
+   "record": "전국 강수량 1746.0 mm",
+   "period": "연간 · 평년 1331.7 mm",
+   "chart": "rainAnnual",
+   "activity": "delivery",
+   "impact": "flood-road",
+   "hint": "도로가 물에 잠기면 물건은 어떻게 옮길까?",
+   "success": "길이 잠기면 교통과 배달이 어려워질 수 있어.",
+   "limit": "비가 많이 왔다고 모든 곳에 홍수가 난 것은 아니에요. 침수와 교통 피해는 마을에 적용한 예예요."
+  },
+  {
+   "id": "snow-2025",
+   "stone": 4,
+   "year": "2025년 1월 28일",
+   "record": "수원 새 눈 최고 13.2 cm",
+   "period": "그날 새로 쌓인 눈의 최고 높이",
+   "chart": "snowStations",
+   "activity": "greenhouse",
+   "impact": "snow-roof",
+   "hint": "쌓인 눈의 무게가 지붕을 누르면 어떨까?",
+   "success": "많은 눈의 무게는 농사 시설에 피해를 줄 수 있어.",
+   "limit": "수원의 관측값이며 전국 평균이 아니에요. 특정 시설의 실제 피해를 확인한 수치는 아니에요."
+  }
+ ]
+};
+
 export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-export function initialState(){return {version:VERSION,chapter:0,routeCleared:false,blessingEdition:2,endingSeen:false,restored:[],stones:[],reflected:[],blessings:[],journeys:[],researchAccepted:[],researchAnswers:[],researchDone:[],researchFirst:[],assessmentEdition:2,taskPhases:{},quest:0,accepted:false,completed:[],clues:[],killed:[],crates:[],supplies:[],records:[],plans:[],bossDead:false,finished:false,xp:0,hp:6,energy:100,x:230,checkpoint:230,learned:0,introSeen:false,sound:false,firstCharge:false,hair:0,color:0,styleVersion:0,appearanceReady:false,playerName:'',profileReady:false,lessonSeen:[],practiceDone:[],practiceFirst:[],testAnswers:[],testReviewed:[]};}
+export function initialState(){return {version:VERSION,chapter:0,routeCleared:false,blessingEdition:2,endingSeen:false,graduationSeen:false,finaleScene:0,weaveStarted:false,weaveCompleted:false,weaveActivities:{},weaveImpacts:{},weaveSolved:[],weaveActivityOrder:[],weaveImpactOrder:[],weaveFirst:[],restored:[],stones:[],reflected:[],blessings:[],journeys:[],researchAccepted:[],researchAnswers:[],researchDone:[],researchFirst:[],assessmentEdition:2,taskPhases:{},quest:0,accepted:false,completed:[],clues:[],killed:[],crates:[],supplies:[],records:[],plans:[],bossDead:false,finished:false,xp:0,hp:6,energy:100,x:230,checkpoint:230,learned:0,introSeen:false,sound:false,firstCharge:false,hair:0,color:0,styleVersion:0,appearanceReady:false,playerName:'',profileReady:false,lessonSeen:[],practiceDone:[],practiceFirst:[],testAnswers:[],testReviewed:[]};}
 export class Adventure {
- constructor(saved){this.s=initialState();if(saved&&saved.version===VERSION){for(const key of Object.keys(this.s))if(key in saved&&typeof saved[key]===typeof this.s[key])this.s[key]=saved[key];this.s.quest=clamp(Math.floor(this.s.quest)||0,0,4);this.s.chapter=Number.isInteger(this.s.chapter)?clamp(this.s.chapter,0,4):0;this.s.x=clamp(this.s.x,150,5100);this.s.hair=Number.isInteger(this.s.hair)&&this.s.hair>=0&&this.s.hair<4?this.s.hair:0;this.s.color=Number.isInteger(this.s.color)&&this.s.color>=0&&this.s.color<4?this.s.color:0;if(!('hair'in saved))this.s.hair=saved.avatar==='female'?3:0;this.s.playerName=Array.from(this.s.playerName.trim()).slice(0,8).join('');this.s.profileReady=!!this.s.playerName&&this.s.profileReady;for(const k of ['restored','stones','reflected','blessings','completed','clues','killed','crates','supplies','records','plans','lessonSeen','practiceDone','practiceFirst','testReviewed','researchAccepted','researchAnswers','researchDone','researchFirst'])this.s[k]=[...new Set((Array.isArray(this.s[k])?this.s[k]:[]).filter(x=>typeof x==='string'||typeof x==='number'))];for(const key of ['restored','stones','reflected','blessings'])this.s[key]=this.s[key].filter(x=>Number.isInteger(x)&&x>=0&&x<=4);this.s.journeys=Array.isArray(this.s.journeys)?this.s.journeys.filter(x=>x&&typeof x==='object'&&Number.isInteger(x.chapter)&&x.chapter>=0&&x.chapter<this.s.chapter).slice(-4):[];if(this.s.finished&&!this.s.stones.includes(this.s.chapter))this.s.stones.push(this.s.chapter);if(!('restored'in saved))this.s.restored=this.s.stones.filter(c=>c<this.s.chapter);this.s.energy=clamp(Number.isFinite(this.s.energy)?this.s.energy:100,0,this.maxEnergy());if(saved.blessingEdition!==2)this.s.hp+=this.maxHp()-6;this.s.hp=clamp(Number.isFinite(this.s.hp)?Math.floor(this.s.hp):6,1,this.maxHp());this.s.blessingEdition=2;if(!('assessmentEdition'in saved)&&this.s.testAnswers?.length)this.s.assessmentEdition=1;const phases=this.s.taskPhases;this.s.taskPhases={};for(let q=0;q<5;q++){if(!this.request(q))continue;const v=phases&&!Array.isArray(phases)?phases[q]:undefined;if(Number.isInteger(v)&&v>=0&&v<=2)this.s.taskPhases[q]=v;else if(!('taskPhases'in saved)&&this.s[this.request(q).collection].length)this.s.taskPhases[q]=2;}const answers=Array.isArray(this.s.testAnswers)?this.s.testAnswers:[];this.s.testAnswers=[];for(const a of answers.slice(0,5)){if(!Number.isInteger(a)||a<0||a>2)break;this.s.testAnswers.push(a);}}}
+ constructor(saved){this.s=initialState();if(saved&&saved.version===VERSION){for(const key of Object.keys(this.s))if(key in saved&&typeof saved[key]===typeof this.s[key])this.s[key]=saved[key];this.s.quest=clamp(Math.floor(this.s.quest)||0,0,4);this.s.chapter=Number.isInteger(this.s.chapter)?clamp(this.s.chapter,0,4):0;this.s.x=clamp(this.s.x,150,5100);this.s.hair=Number.isInteger(this.s.hair)&&this.s.hair>=0&&this.s.hair<4?this.s.hair:0;this.s.color=Number.isInteger(this.s.color)&&this.s.color>=0&&this.s.color<4?this.s.color:0;if(!('hair'in saved))this.s.hair=saved.avatar==='female'?3:0;this.s.playerName=Array.from(this.s.playerName.trim()).slice(0,8).join('');this.s.profileReady=!!this.s.playerName&&this.s.profileReady;for(const k of ['restored','stones','reflected','blessings','completed','clues','killed','crates','supplies','records','plans','lessonSeen','practiceDone','practiceFirst','testReviewed','researchAccepted','researchAnswers','researchDone','researchFirst'])this.s[k]=[...new Set((Array.isArray(this.s[k])?this.s[k]:[]).filter(x=>typeof x==='string'||typeof x==='number'))];for(const key of ['restored','stones','reflected','blessings'])this.s[key]=this.s[key].filter(x=>Number.isInteger(x)&&x>=0&&x<=4);this.s.journeys=Array.isArray(this.s.journeys)?this.s.journeys.filter(x=>x&&typeof x==='object'&&Number.isInteger(x.chapter)&&x.chapter>=0&&x.chapter<this.s.chapter).slice(-4):[];if(this.s.finished&&!this.s.stones.includes(this.s.chapter))this.s.stones.push(this.s.chapter);if(!('restored'in saved))this.s.restored=this.s.stones.filter(c=>c<this.s.chapter);this.s.energy=clamp(Number.isFinite(this.s.energy)?this.s.energy:100,0,this.maxEnergy());if(saved.blessingEdition!==2)this.s.hp+=this.maxHp()-6;this.s.hp=clamp(Number.isFinite(this.s.hp)?Math.floor(this.s.hp):6,1,this.maxHp());this.s.blessingEdition=2;if(!('assessmentEdition'in saved)&&this.s.testAnswers?.length)this.s.assessmentEdition=1;const phases=this.s.taskPhases;this.s.taskPhases={};for(let q=0;q<5;q++){if(!this.request(q))continue;const v=phases&&!Array.isArray(phases)?phases[q]:undefined;if(Number.isInteger(v)&&v>=0&&v<=2)this.s.taskPhases[q]=v;else if(!('taskPhases'in saved)&&this.s[this.request(q).collection].length)this.s.taskPhases[q]=2;}const answers=Array.isArray(this.s.testAnswers)?this.s.testAnswers:[];this.s.testAnswers=[];for(const a of answers.slice(0,5)){if(!Number.isInteger(a)||a<0||a>2)break;this.s.testAnswers.push(a);}}this.normalizeWeave();}
  content(){return this.s.chapter===4?SNOW:this.s.chapter===3?FLOOD:this.s.chapter===2?DROUGHT:this.s.chapter===1?COLD:{name:'햇살마을',stone:'녹음의 수호석',nextName:'온샘마을',deliveryId:'delivery-time',bossName:'그늘을 삼킨 덩굴',charts:CHARTS,research:RESEARCH[0],requests:REQUESTS,quests:QUESTS,lessons:LESSONS,questions:QUESTIONS,final:FINAL_TEST,review:REVIEW_TEST};}
  request(q=this.s.quest){return this.content().requests?.[q]||null;}
  taskPhase(q=this.s.quest){return this.s.taskPhases[q]||0;}
@@ -4613,8 +4735,25 @@ export class Adventure {
   this.s.journeys=[...this.s.journeys.filter(j=>j.chapter!==this.s.chapter),archive];const keep={};for(const key of ['hair','color','styleVersion','playerName','profileReady','appearanceReady','xp','energy','sound','introSeen','restored','stones','reflected','blessings','journeys'])keep[key]=this.s[key];
   Object.assign(this.s,initialState(),keep,{chapter:nextChapter});this.s.hp=this.maxHp();return true;
  }
- finaleReady(){return this.s.chapter===4&&this.s.finished&&this.s.restored.includes(4)&&this.s.blessings.includes(4)&&this.s.stones.length===5;}
- finishAdventure(){if(!this.finaleReady()||this.s.endingSeen)return false;this.s.endingSeen=true;return true;}
+ normalizeWeave(){
+  const s=this.s,cases=new Set(LINK_MISSION.cases.map(c=>c.id)),activities=new Set(LINK_MISSION.activities.map(a=>a.id)),impacts=new Set(LINK_MISSION.impacts.map(a=>a.id));
+  const cleanMap=(value,allowed)=>{const out={},used=new Set();if(value&&typeof value==='object'&&!Array.isArray(value))for(const c of LINK_MISSION.cases){const id=value[c.id];if(allowed.has(id)&&!used.has(id)){out[c.id]=id;used.add(id);}}return out;};
+  s.weaveActivities=cleanMap(s.weaveActivities,activities);s.weaveImpacts=cleanMap(s.weaveImpacts,impacts);
+  for(const c of LINK_MISSION.cases)if(!s.weaveActivities[c.id])delete s.weaveImpacts[c.id];
+  s.weaveSolved=LINK_MISSION.cases.filter(c=>s.weaveActivities[c.id]===c.activity&&s.weaveImpacts[c.id]===c.impact).map(c=>c.id);s.weaveCompleted=s.weaveSolved.length===LINK_MISSION.cases.length;
+  const cleanOrder=(value,allowed)=>{const ids=Array.isArray(value)?value.filter(id=>allowed.has(id)):[];return ids.length===allowed.size&&new Set(ids).size===allowed.size?ids:[...allowed];};
+  s.weaveActivityOrder=cleanOrder(s.weaveActivityOrder,activities);s.weaveImpactOrder=cleanOrder(s.weaveImpactOrder,impacts);
+  const seen=new Set();s.weaveFirst=(Array.isArray(s.weaveFirst)?s.weaveFirst:[]).filter(v=>{if(typeof v!=='string')return false;const [c,a,i,...extra]=v.split('|');if(extra.length||!cases.has(c)||!activities.has(a)||!impacts.has(i)||seen.has(c))return false;seen.add(c);return true;});
+  s.finaleScene=Number.isInteger(s.finaleScene)?clamp(s.finaleScene,0,8):0;s.graduationSeen=!!s.graduationSeen&&s.weaveCompleted&&s.endingSeen;
+ }
+ weaveReady(){return this.s.chapter===4&&this.s.finished&&this.s.restored.includes(4)&&this.s.blessings.includes(4)&&this.s.stones.length===5;}
+ beginWeave(activityOrder,impactOrder){if(!this.weaveReady())return false;if(!this.s.weaveStarted){this.s.weaveStarted=true;if(activityOrder)this.s.weaveActivityOrder=activityOrder;if(impactOrder)this.s.weaveImpactOrder=impactOrder;this.normalizeWeave();}return true;}
+ weaveStatus(id){const c=LINK_MISSION.cases.find(c=>c.id===id);if(!c||!this.s.weaveActivities[id]||!this.s.weaveImpacts[id])return 'pending';return this.s.weaveActivities[id]===c.activity&&this.s.weaveImpacts[id]===c.impact?'solved':'retry';}
+ evaluateWeave(id){const s=this.s;if(s.weaveActivities[id]&&s.weaveImpacts[id]&&!s.weaveFirst.some(v=>v.startsWith(id+'|')))s.weaveFirst.push([id,s.weaveActivities[id],s.weaveImpacts[id]].join('|'));s.weaveSolved=LINK_MISSION.cases.filter(c=>this.weaveStatus(c.id)==='solved').map(c=>c.id);s.weaveCompleted=s.weaveSolved.length===LINK_MISSION.cases.length;return this.weaveStatus(id);}
+ placeWeaveActivity(id,activity){const s=this.s;if(!this.weaveReady()||!s.weaveStarted||s.weaveCompleted||s.weaveSolved.includes(id)||!LINK_MISSION.cases.some(c=>c.id===id)||!LINK_MISSION.activities.some(a=>a.id===activity))return false;const old=LINK_MISSION.cases.find(c=>s.weaveActivities[c.id]===activity);if(old&&old.id!==id){if(s.weaveSolved.includes(old.id))return false;delete s.weaveActivities[old.id];delete s.weaveImpacts[old.id];}s.weaveActivities[id]=activity;this.evaluateWeave(id);return true;}
+ linkWeaveImpact(id,impact){const s=this.s;if(!this.weaveReady()||!s.weaveStarted||s.weaveCompleted||s.weaveSolved.includes(id)||!s.weaveActivities[id]||!LINK_MISSION.cases.some(c=>c.id===id)||!LINK_MISSION.impacts.some(i=>i.id===impact))return false;const old=LINK_MISSION.cases.find(c=>s.weaveImpacts[c.id]===impact);if(old&&old.id!==id){if(s.weaveSolved.includes(old.id))return false;delete s.weaveImpacts[old.id];}s.weaveImpacts[id]=impact;this.evaluateWeave(id);return true;}
+ finaleReady(){return this.weaveReady()&&this.s.weaveCompleted;}
+ finishAdventure(){if(!this.finaleReady()||this.s.graduationSeen)return false;this.s.endingSeen=true;this.s.graduationSeen=true;this.s.finaleScene=8;return true;}
  setProfile(hair,color,name){const clean=Array.from(String(name).trim().replace(/\s+/g,' ')).slice(0,8).join('');if(!clean||!Number.isInteger(hair)||!Number.isInteger(color)||hair<0||hair>=4||color<0||color>=4)return false;this.s.hair=hair;this.s.color=color;this.s.styleVersion=2;this.s.appearanceReady=true;this.s.playerName=clean;this.s.profileReady=true;return true;}
  routeReady(){return this.s.chapter===3&&this.s.quest===1&&this.s.accepted&&this.taskPhase()===2&&this.battleReady()&&this.s.practiceDone.includes(this.content().deliveryId);}
  finishRoute(){if(!this.routeReady()||this.s.routeCleared)return false;this.s.routeCleared=true;this.s.xp+=20;return true;}
