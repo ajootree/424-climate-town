@@ -1,6 +1,6 @@
 # 다섯 마을 수호대
 
-초등 과학4-2 기후변화 단원을 바탕으로 만든 2D 횡스크롤 RPG입니다. [GitHub Pages에서 플레이](https://ajootree.github.io/424-climate-town/?v=climate-actions-30)할 수 있습니다. 빌드 없이 `index.html`을 제공하는 정적 사이트이며, GitHub Pages의 `main / (root)` 배포를 사용합니다.
+초등 과학4-2 기후변화 단원을 바탕으로 만든 2D 횡스크롤 RPG입니다. [GitHub Pages에서 플레이](https://ajootree.github.io/424-climate-town/?v=stones-checkpoint-31)할 수 있습니다. 빌드 없이 `index.html`을 제공하는 정적 사이트이며, GitHub Pages의 `main / (root)` 배포를 사용합니다.
 
 ## 플레이 구간
 
@@ -73,7 +73,7 @@
 음악 편성·원본 악보·SoundFont 출처·라이선스: [assets/music/README.md](assets/music/README.md).
 
 
-## 경량 배포본 · climate-actions-30
+## 경량 배포본 · stones-checkpoint-31
 
 배포에 쓰는 파일을 약215.8MB에서20.17MB로 줄였습니다(약90.7% 감소). 원본 PNG·전체 길이 MP3·원본 WOFF와 편집용 SoundFont는 보존하며, 플레이어가 받는 리소스 및 `dist` 빌드에는 포함하지 않습니다. 저장 데이터 형식과 `five-villages-sun-v1` 키는 유지합니다.
 
@@ -96,4 +96,6 @@ npm run build
 원본 그림 크기나 스프라이트 구성이 바뀌면 `asset-data.js`의 대응 영역·접합 기준점도 함께 갱신해야 합니다. 이미지 압축은 원본과 좌표를 바꾸지 않은 경우에만 그대로 재실행합니다.
 
 
-마지막 단계만 확인하려면 `?v=climate-actions-30&test=final`로 엽니다. 원래 저장을 백업하고 별도의 테스트 저장칸에서 다섯 수호석 연결 미션을 자동 시작합니다. 기존 이름·헤어·색·소리 설정을 가져오며 원래 모험 저장은 덮어쓰지 않습니다. 테스트 진행도 새로고침 후 이어집니다. 메뉴의 ‘원래 진행으로 돌아가기’로 테스트 주소를 나가면 원래 저장을 이어할 수 있습니다.
+마지막 단계만 확인하려면 `?v=stones-checkpoint-31&test=final`로 엽니다. 원래 저장을 백업하고 별도의 테스트 저장칸에서 다섯 수호석 연결 미션을 자동 시작합니다. 기존 이름·헤어·색·소리 설정을 가져오며 원래 모험 저장은 덮어쓰지 않습니다. 테스트 진행도 새로고침 후 이어집니다. 메뉴의 ‘원래 진행으로 돌아가기’로 테스트 주소를 나가면 원래 저장을 이어할 수 있습니다.
+
+수호석5개와 마지막 가호를 받은 직후의 촌장님 보상 화면부터 시작하려면 `?v=stones-checkpoint-31&test=stones5`로 엽니다. 이름·외형을 유지하며 별도의 `-stones5-test` 저장칸을 사용해 원래 모험과 `-final-test` 진행을 덮어쓰지 않습니다. 연결 미션을 시작한 뒤에는 이 저장칸에서도 중간 진행을 이어갑니다.

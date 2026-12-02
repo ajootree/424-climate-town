@@ -1,15 +1,17 @@
-import {Adventure, QUESTS, QUESTIONS, HAIRSTYLES, HAIR_COLORS, LESSONS, FINAL_TEST, REVIEW_TEST, ENERGY, LINK_MISSION, finalTestCheckpoint, clamp} from './core.js?v=climate-actions-30';
-import {MusicPlayer,musicFor} from './music.js?v=climate-actions-30';
-import {IMAGE_FILES,SPRITE_DATA} from './asset-data.js?v=climate-actions-30';
+import {Adventure, QUESTS, QUESTIONS, HAIRSTYLES, HAIR_COLORS, LESSONS, FINAL_TEST, REVIEW_TEST, ENERGY, LINK_MISSION, finalTestCheckpoint, clamp} from './core.js?v=stones-checkpoint-31';
+import {MusicPlayer,musicFor} from './music.js?v=stones-checkpoint-31';
+import {IMAGE_FILES,SPRITE_DATA} from './asset-data.js?v=stones-checkpoint-31';
 
 const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d',{alpha:false});
 const ORIGINAL_SAVE_KEY='five-villages-sun-v1';
-const FINAL_TEST_MODE=typeof location!=='undefined'&&new URLSearchParams(location.search).get('test')==='final';
-const SAVE_KEY=FINAL_TEST_MODE?ORIGINAL_SAVE_KEY+'-final-test':ORIGINAL_SAVE_KEY;
+const TEST_CHECKPOINT=typeof location!=='undefined'?new URLSearchParams(location.search).get('test'):null;
+const STONES_TEST_MODE=TEST_CHECKPOINT==='stones5';
+const FINAL_TEST_MODE=STONES_TEST_MODE||TEST_CHECKPOINT==='final';
+const SAVE_KEY=STONES_TEST_MODE?ORIGINAL_SAVE_KEY+'-stones5-test':FINAL_TEST_MODE?ORIGINAL_SAVE_KEY+'-final-test':ORIGINAL_SAVE_KEY;
 const FONT_HEADING='"NEXON Lv1 Gothic","Malgun Gothic",sans-serif';
 const FONT_BODY='"NEXON Lv2 Gothic","Malgun Gothic",sans-serif';
 let saved=null;try{saved=JSON.parse(localStorage.getItem(SAVE_KEY));}catch{}
-if(FINAL_TEST_MODE&&!saved){let original=null;try{const raw=localStorage.getItem(ORIGINAL_SAVE_KEY);if(raw){original=JSON.parse(raw);localStorage.setItem(ORIGINAL_SAVE_KEY+'-before-final-test',raw);}}catch{}saved=finalTestCheckpoint(original);try{localStorage.setItem(SAVE_KEY,JSON.stringify(saved));}catch{}}
+if(FINAL_TEST_MODE&&!saved){let original=null;try{const raw=localStorage.getItem(ORIGINAL_SAVE_KEY);if(raw){original=JSON.parse(raw);localStorage.setItem(ORIGINAL_SAVE_KEY+'-before-final-test',raw);}}catch{}saved=finalTestCheckpoint(original);if(STONES_TEST_MODE)saved.x=saved.checkpoint=4270;try{localStorage.setItem(SAVE_KEY,JSON.stringify(saved));}catch{}}
 let model=new Adventure(saved),s=model.s;
 function returnToOriginalGame(){save();const url=new URL(location.href);url.searchParams.delete('test');location.assign(url.href);}
 function content(){return model.content();}
@@ -434,7 +436,7 @@ function start(newGame=false){
   if(!s.playerName)s.playerName='수호대원';s.profileReady=true;s.appearanceReady=true;
   const started=s.introSeen||s.chapter>0||s.quest>0||s.accepted||s.finished;if(started)s.introSeen=true;mode=started?'play':'intro';scene=0;sceneTime=0;nameInput.blur();nameInput.hidden=true;
  }
- releaseOtherVillages();player={x:s.x,y:ground,vx:0,vy:0,dir:1,onGround:true,attack:0,cooldown:0,invincible:0};resetEnemies();tone();clearInput();syncCamera();if(!newGame){save();if(s.finished&&!s.restored.includes(s.chapter))beginRestoration();if(FINAL_TEST_MODE&&!modal){if(s.graduationSeen)openCertificate();else openFinale();}}
+ releaseOtherVillages();player={x:s.x,y:ground,vx:0,vy:0,dir:1,onGround:true,attack:0,cooldown:0,invincible:0};resetEnemies();tone();clearInput();syncCamera();if(!newGame){save();if(s.finished&&!s.restored.includes(s.chapter))beginRestoration();if(FINAL_TEST_MODE&&!modal){if(STONES_TEST_MODE&&!s.weaveStarted)modal={type:'blessing',elapsed:0,cheerful:true};else if(s.graduationSeen)openCertificate();else openFinale();}}
 }
 function finishIntro(){if(!s.profileReady){mode='create';return;}mode='play';s.introSeen=true;player.x=230;player.y=ground;s.x=230;syncCamera();save();}
 function nextScene(){if(intro[scene].blackout)return;const elapsed=Math.max(0,sceneTime-introDelay());if(!typingDone(introText(),elapsed)){sceneTime=(Array.from(introText()).length+1)/TYPE_SPEED+introDelay();return;}advanceScene();}
@@ -775,5 +777,5 @@ function buildSharedAtlases(){buildAtlas(images.ribbon,1,1,['ribbon']);buildAtla
 }
 async function load(){const fontReady=document.fonts?Promise.all([
  document.fonts.load('700 28px "NEXON Lv1 Gothic"','가나다 ABC 123'),document.fonts.load('400 28px "NEXON Lv2 Gothic"','가나다 ABC 123'),document.fonts.load('700 28px "NEXON Lv2 Gothic"','가나다 ABC 123')
-]).catch(error=>console.warn('Using fallback fonts:',error)):Promise.resolve();await Promise.all([loadImages(BOOT_KEYS),fontReady]);buildAtlas(images.ribbon,1,1,['ribbon']);resize();document.querySelector('#loading').remove();mode='title';requestAnimationFrame(frame);if(FINAL_TEST_MODE){document.title='마지막 단계 테스트 · 다섯 마을 수호대';start(false);}}
+]).catch(error=>console.warn('Using fallback fonts:',error)):Promise.resolve();await Promise.all([loadImages(BOOT_KEYS),fontReady]);buildAtlas(images.ribbon,1,1,['ribbon']);resize();document.querySelector('#loading').remove();mode='title';requestAnimationFrame(frame);if(FINAL_TEST_MODE){document.title=STONES_TEST_MODE?'수호석 5개 획득 직후 · 다섯 마을 수호대':'마지막 단계 테스트 · 다섯 마을 수호대';start(false);}}
 load().catch(e=>{document.querySelector('#loading span').textContent='그림을 불러오지 못했어요. 새로고침해 주세요.';console.error('Asset load failed:',e);});
