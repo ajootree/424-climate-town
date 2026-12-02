@@ -1,4 +1,4 @@
-import {Adventure, QUESTS, QUESTIONS, HAIRSTYLES, HAIR_COLORS, LESSONS, FINAL_TEST, REVIEW_TEST, ENERGY, clamp} from './core.js?v=finale-22';
+import {Adventure, QUESTS, QUESTIONS, HAIRSTYLES, HAIR_COLORS, LESSONS, FINAL_TEST, REVIEW_TEST, ENERGY, clamp} from './core.js?v=spacing-23';
 
 const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d',{alpha:false});
 const SAVE_KEY='five-villages-sun-v1';
@@ -217,7 +217,7 @@ resetEnemies();
 function needsStoneThought(){return s.finished&&!s.reflected.includes(s.chapter);}
 function thoughtTarget(){return !encounter&&(needsStoneThought()||s.finished&&s.blessings.includes(s.chapter))?{id:'thought',kind:'thought',x:player.x,y:player.y,art:needsStoneThought()?'thoughtQuestion':'thoughtSmile',name:'다음 할 일 생각하기'}:null;}
 function drawThought(){const target=thoughtTarget();if(!target||modal)return;const x=player.x-cam,y=player.y-132+Math.sin(time*2)*2;sprite(target.art,x,y,65);hits.push({x:x-46,y:y-78,w:92,h:88,fn:openThought,label:needsStoneThought()?'수호석 생각하기':s.finished?'마친 모험 돌아보기':'다음 할 일 생각하기'});}
-function requestTitle(q=s.quest){if(q===3&&model.researchReady()&&model.nextResearch())return model.nextResearch().title;const r=model.request(q);if(!r)return content().quests[q].title;return model.taskPhase(q)<1||!model.battleReady(q)?(snow()?({1:'배달길의 눈더미 몬스터',2:'산장 앞 눈솔 가시',4:content().bossName})[q]:flood()?({1:'배달 길의 진흙 몬스터',2:'대피소 앞 가시나무',4:content().bossName})[q]:drought()?({1:'물 보급 길의 흙 몬스터',2:'밭 앞의 씨앗 가시',4:content().bossName})[q]:cold()?r.coldBattleTitle:r.battleTitle):r.followTitle;}
+function requestTitle(q=s.quest){if(q===3&&model.researchReady()&&model.nextResearch())return model.nextResearch().title;const r=model.request(q);if(!r)return content().quests[q].title;return model.taskPhase(q)<1||!model.battleReady(q)?(snow()?({1:'배달 길의 눈더미 몬스터',2:'산장 앞 눈솔 가시',4:content().bossName})[q]:flood()?({1:'배달 길의 진흙 몬스터',2:'대피소 앞 가시나무',4:content().bossName})[q]:drought()?({1:'물 보급 길의 흙 몬스터',2:'밭 앞의 씨앗 가시',4:content().bossName})[q]:cold()?r.coldBattleTitle:r.battleTitle):r.followTitle;}
 function requestNumber(){let n=1;for(let q=0;q<s.quest;q++)n+=model.request(q)?2:1;if(s.quest>=4)n+=content().research.length;else if(s.quest===3&&model.researchReady())n+=Math.min(content().research.length,1+s.researchDone.length);return n+(model.request()&&model.taskPhase()>0&&model.battleReady()?1:0);}
 function requestTotal(){return content().quests.reduce((n,_,q)=>n+(model.request(q)?2:1),content().research.length);}
 function nextTask(){
@@ -287,16 +287,16 @@ function talkSnow(n){
  const q=s.quest,owner=['chief','courier','caretaker','observer','chief'][q];
  if(s.accepted&&n.id===owner&&model.evidenceReady()){if(q===1||q===2)maybeComplete();else completeQuest();return;}
  if(s.accepted&&q===1&&model.taskPhase()===2&&n.id==='courier'&&!s.practiceDone.includes(content().deliveryId)){startPractice(1,[0],()=>notify(nextTask().text),'열린 길의 상자 찾기');return;}
- if(s.finished){say(n.role,n.art,({courier:'발자국이 하나,둘… 배달 다시 출발! 오늘도 예보부터 확인할래.',caretaker:'산장이 다시 북적이네. 네 몫의 따뜻한 자리도 있단다.',observer:'다섯 마을 기록 완료! 숫자와 단위를 끝까지 잘 살폈어.'})[n.id]||'다섯 마을의 친구들이 너를 기억할 거란다.');return;}
+ if(s.finished){say(n.role,n.art,({courier:'발자국이 하나, 둘… 배달 다시 출발! 오늘도 예보부터 확인할래.',caretaker:'산장이 다시 북적이네. 네 몫의 따뜻한 자리도 있단다.',observer:'다섯 마을 기록 완료! 숫자와 단위를 끝까지 잘 살폈어.'})[n.id]||'다섯 마을의 친구들이 너를 기억할 거란다.');return;}
  if(!s.accepted&&n.id===owner){const lines=[
- [`어서 오너라, ${s.playerName}. 산장길은 안전하게 정리해 두었단다.`,'산길과 비닐하우스에 무슨 일이 생겼는지 걱정이구나.','눈 눈금과 안내판,주민의 이야기를 살펴봐 주겠니?'],
+ [`어서 오너라, ${s.playerName}. 산장 길은 안전하게 정리해 두었단다.`,'산길과 비닐하우스에 무슨 일이 생겼는지 걱정이구나.','눈 눈금과 안내판, 주민의 이야기를 살펴봐 주겠니?'],
  ['배달 시간이 한참 지났네… 이번엔 서두르지 말아야지.','눈더미 몬스터 네 마리를 옆 포탈에서 물리쳐 줄래?'],
  ['눈솔 가시가 준비 물품 길을 막았구나.','옆 포탈에서 세 마리를 물리치고 돌아오렴.'],
- ['앗,날의 수와 눈 높이가 뒤섞였네!','교통·농사 피해와 눈의 관측 기록을 모아 줄래?'],
- ['마지막 수호석을 눈산 괴수가 감추었구나.','포탈에서 괴수를 물리치고 돌아오렴.']][q];say(n.role,n.art,lines,()=>{model.accept();s.checkpoint=player.x;save();if(MISSIONS[q])notify(`${n.role} 옆에 포탈이 열렸어!`,3);},['안전한 산장길 단서 찾기','눈더미 몬스터 처치 부탁받기','눈솔 가시 처치 부탁받기','눈과 생활 피해 기록 찾기','눈산 괴수 처치 부탁받기'][q]);return;}
+ ['앗, 날의 수와 눈 높이가 뒤섞였네!','교통·농사 피해와 눈의 관측 기록을 모아 줄래?'],
+ ['마지막 수호석을 눈산 괴수가 감추었구나.','포탈에서 괴수를 물리치고 돌아오렴.']][q];say(n.role,n.art,lines,()=>{model.accept();s.checkpoint=player.x;save();if(MISSIONS[q])notify(`${n.role} 옆에 포탈이 열렸어!`,3);},['안전한 산장 길 단서 찾기','눈더미 몬스터 처치 부탁받기','눈솔 가시 처치 부탁받기','눈과 생활 피해 기록 찾기','눈산 괴수 처치 부탁받기'][q]);return;}
  if(s.accepted&&model.request()?.npc===n.id){say(n.role,n.art,nextTask().lines);return;}
  if(n.id==='caretaker'){s.hp=model.maxHp();s.checkpoint=player.x;save();say(n.role,n.art,['산장에서는 편하게 쉬렴. 체력이 돌아왔구나.','쌓인 눈 아래의 지붕이나 통제된 길은 피하는 거야.']);return;}
- say(n.role,n.art,({chief:'서두르지 않아도 괜찮다. 안전이 먼저지.',courier:'넘어져서 상자를 놓치면 안 되니까,작은 보폭으로!',observer:'일? cm? 단위를 먼저 보면 기록의 뜻이 보인단다.'})[n.id]||'안전한 곳에서 어른과 함께 마을을 도와보자.');
+ say(n.role,n.art,({chief:'서두르지 않아도 괜찮다. 안전이 먼저지.',courier:'넘어져서 상자를 놓치면 안 되니까, 작은 보폭으로!',observer:'일? cm? 단위를 먼저 보면 기록의 뜻이 보인단다.'})[n.id]||'안전한 곳에서 어른과 함께 마을을 도와보자.');
 }
 
 function talkFlood(n){
@@ -444,7 +444,7 @@ function start(newGame=false){
 }
 function finishIntro(){if(!s.profileReady){mode='create';return;}mode='play';s.introSeen=true;player.x=230;player.y=ground;s.x=230;syncCamera();save();}
 function nextScene(){if(intro[scene].blackout)return;const elapsed=Math.max(0,sceneTime-introDelay());if(!typingDone(introText(),elapsed)){sceneTime=(Array.from(introText()).length+1)/TYPE_SPEED+introDelay();return;}advanceScene();}
-function goalForZone(x){const zone=x<1200?0:x<2400?1:x<3400?2:x<4250?3:4;if(snow())return (s.restored.includes(4)?['별고개 산장 광장','열린 산길','따뜻한 산장 쉼터','눈 기록 관측소','다섯 빛의 고개']:['눈 덮인 산장길','눈더미 배달길','산장 준비길','눈 기록 관측소','닫힌 고갯길'])[zone];if(flood())return (s.restored.includes(3)?['물빛 나루터','열린 배달길','높은 대피소','물길 관측소','평온한 수문']:['높은 둑길 광장','우회 배달길','대피소 준비길','물길 관측소','뒤틀린 수문'])[zone];if(s.restored.includes(s.chapter)&&s.chapter>0)return (cold()?['온샘 장터','보급 오솔길','따뜻한 쉼터','기록 언덕','온기 나무 숲']:['푸른들 우물 광장','물 보급길','푸른 밭 쉼터','강수 기록 언덕','푸른 버드나무'])[zone];if(drought())return ['메마른 우물 광장','물 보급길','마른 밭 쉼터','강수 기록 언덕','메마른 버드나무'][zone];if(cold())return ['얼어붙은 장터','보급 오솔길','온기 쉼터','기록 언덕','서리 덩굴 숲'][zone];return ['햇살 광장','그늘 오솔길','쉼터 창고길','관측 언덕','큰 나무 숲'][zone];}
+function goalForZone(x){const zone=x<1200?0:x<2400?1:x<3400?2:x<4250?3:4;if(snow())return (s.restored.includes(4)?['별고개 산장 광장','열린 산길','따뜻한 산장 쉼터','눈 기록 관측소','다섯 빛의 고개']:['눈 덮인 산장 길','눈더미 배달 길','산장 준비 길','눈 기록 관측소','닫힌 고갯길'])[zone];if(flood())return (s.restored.includes(3)?['물빛 나루터','열린 배달 길','높은 대피소','물길 관측소','평온한 수문']:['높은 둑길 광장','우회 배달 길','대피소 준비길','물길 관측소','뒤틀린 수문'])[zone];if(s.restored.includes(s.chapter)&&s.chapter>0)return (cold()?['온샘 장터','보급 오솔길','따뜻한 쉼터','기록 언덕','온기 나무 숲']:['푸른들 우물 광장','물 보급길','푸른 밭 쉼터','강수 기록 언덕','푸른 버드나무'])[zone];if(drought())return ['메마른 우물 광장','물 보급길','마른 밭 쉼터','강수 기록 언덕','메마른 버드나무'][zone];if(cold())return ['얼어붙은 장터','보급 오솔길','온기 쉼터','기록 언덕','서리 덩굴 숲'][zone];return ['햇살 광장','그늘 오솔길','쉼터 창고길','관측 언덕','큰 나무 숲'][zone];}
 
 function update(dt){emotion.t=Math.max(0,emotion.t-dt);time+=dt;autoSaveTime+=dt;if(toast){toast.t-=dt;toast.elapsed+=dt;if(toast.t<=0)toast=null;}floaters.forEach(f=>{f.t-=dt;f.y-=dt*35;});floaters=floaters.filter(f=>f.t>0);effects.forEach(e=>e.t-=dt);effects=effects.filter(e=>e.t>0);pickups.forEach(p=>p.elapsed+=dt);pickups=pickups.filter(p=>p.elapsed<p.duration);
  if(modal){modal.elapsed=(modal.elapsed||0)+dt;modal.feedbackElapsed=(modal.feedbackElapsed||0)+dt;}
