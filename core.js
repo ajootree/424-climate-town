@@ -252,7 +252,7 @@ export const LESSONS=[
  {"title":"사람의 활동에 주는 영향","role":"배달원","art":"courier","source":"배달 시간표와 보급 상자","summary":["폭염에는 야외에서 일하기 힘들어요.","활동하는 시간과 장소를 조정해요."],"cards":[["courier","야외 활동이 힘듦"],["crate","활동 계획 바꾸기"]],"practice":[{"id":"delivery-time","task":"배달 시간 정하기","q":"더위에 야외 일을 줄이려는 배달 계획은?","a":["한낮에 일을 몰아서 마친 뒤 쉬기","덜 더운 시간에 나누고 중간에 쉬기","배달 시간은 두고 옷만 얇게 바꾸기"],"correct":1,"art":"courier","why":"옷만 바꾸기보다 더운 시간의 작업을 줄이고 나누어 쉬는 계획이 알맞아."},{"id":"delivery-impact","task":"일터의 어려움 확인하기","q":"배달원이 얇은 옷을 입어도 힘든 까닭은?","a":["지나친 더위로 야외 활동이 어렵기 때문이다","배달 시간을 이른 아침으로 옮겼기 때문이다","야외 작업을 줄이고 실내 작업을 늘렸기 때문이다"],"correct":0,"art":"crate","why":"기후변화 현상은 옷차림뿐 아니라 일하는 시간과 장소에도 영향을 줘."},{"id":"delivery-transfer","task":"집에서의 변화 확인하기","q":"폭염이 이어져 냉방 사용이 늘면 예상할 일은?","a":["난방에 쓰는 전기만 늘어난다","냉방에 쓰는 전기 사용량이 늘어난다","옷이 얇아져 냉방 전기 사용량은 줄어든다"],"correct":1,"art":"crate","why":"냉방 사용이 늘면 전력 수요도 커질 수 있어. 집 생활에도 영향이 생겨."}]},
  {"title":"건강 피해와 쉼터","role":"쉼터 선생님","art":"caretaker","source":"물·컵·쉼터 천을 쓰는 까닭","summary":["지나친 더위는 건강에도 피해를 줘요.","쉬고 물을 마시며, 힘들면 도움받아요."],"cards":[["water","물 마시기"],["shadeAction","그늘에서 쉬기"],["helpAction","어른에게 도움"]],"practice":[{"id":"shelter-water","task":"물 놓을 곳 고르기","q":"물을 마시며 더위를 피할 쉼터 자리는?","a":["그늘에 물과 컵을 함께 둔 자리","그늘은 있지만 물은 배달 뒤 나눠 주는 자리","물은 있지만 햇볕 아래에 오래 서는 자리"],"correct":0,"art":"water","why":"물을 마실 수 있고 더위를 피하며 쉴 수 있는 곳이 필요해."},{"id":"shelter-help","task":"친구 도울 방법 고르기","q":"컵을 나르던 친구가 어지럽대. 먼저 할 일은?","a":["물 한 컵을 마신 뒤 바로 운반하기","배달을 모두 마친 뒤 한꺼번에 쉬기","운반을 멈추고 시원한 곳에서 어른에게 알리기"],"correct":2,"art":"caretaker","why":"더위로 건강 피해가 생길 수 있으니 활동을 멈추고 어른의 도움을 받아."},{"id":"shelter-shade","task":"천으로 그늘 만들기","q":"햇볕을 가리면서 바람도 통하게 하려면?","a":["천으로 위쪽을 가려 그늘 만들기","천으로 옆면까지 막아 바람 막기","천을 몸에 여러 겹 둘러 햇볕 막기"],"correct":0,"art":"clothShade","why":"그늘을 만들되 바람이 통하게 해. 천으로 사방을 막거나 몸을 감싸면 더울 수 있어.","choiceArts":["clothShade","clothClosed","clothLayers"]}]},
  {"title":"평년과 여러 해의 기록","role":"관측소 선생님","art":"observer","source":"평가지 자료로 관측 연습","summary":["평년은 30년 정도의 자료로 구한 평균이에요.","최근 여러 해를 평년과 비교해요.","해마다 늘어야만 변화가 있는 것은 아니에요."],"cards":[["record","오늘의 날씨"],["observer","오랜 기간의 기후"]],"practice":[{"id":"records-period","task":"관측 기간 고르기","q":"평년 폭염 일수는 어떤 값일까?","a":["가장 더웠던 한 해의 폭염 일수","같은 지역의 30년 정도 자료로 구한 평균","올해 지나간 달의 폭염 일수를 합한 값"],"correct":1,"art":"record","why":"평년은 오랜 기간의 평균이야. 올해나 가장 더운 한 해와 구별해."},{"id":"records-compare","task":"관측 그래프 비교하기","q":"평년 8.5일보다 모두 많은 해의 묶음은?","a":["2014·2018·2020년","2016·2018·2021년","2015·2020·2022년"],"correct":1,"art":"record","why":"20.5·31.2·15.0일은 모두 8.5일보다 많아. 2015년은 평년과 같아.","diagram":{"id":"assessment","title":"○○시의 폭염 일수","labels":["2014","2015","2016","2017","2018","2019","2020","2021","2022","2023"],"series":[{"name":"연습 자료","values":[7.5,8.5,20.5,8.8,31.2,14.2,3.5,15,6.7,13],"color":"#bf694b"}],"unit":"일","yMax":35,"tick":5,"scope":"2014~2023년 · 평가지 연습 자료","source":{"label":"제공된 단원평가지 15~16번","kind":"exercise","detail":"지역명이 없는 학습 자료이며 기상청 실측으로 확인한 자료가 아님"},"baseline":{"value":8.5,"label":"평년 8.5일"},"normalPeriod":"1991~2020년","note":"일수의 소수도 그대로 비교해요."}},{"id":"records-transfer","task":"날씨와 기후 구분하기","q":"자료에서 일수가 줄어든 해도 있어. 알맞은 해석은?","a":["해마다 다르므로 평년과 여러 해를 함께 본다","한 해 줄었으므로 최근의 변화도 없다고 본다","가장 큰 값 하나만으로 다음 해를 정한다"],"correct":0,"art":"observer","why":"여러 해의 변화와 평년을 함께 비교해야 해. 한 해만으로 긴 변화를 정하지 않아."}]},
- {"title":"지금의 대비와 꾸준한 실천","role":"촌장님","art":"chief","source":"수호석 앞에서 고른 마을 대응","summary":["쉼터와 물은 지금의 피해에 대비해요.","자원과 에너지를 아끼는 실천도 이어가요."],"cards":[["shadeAction","지금 피해 줄이기"],["recycleBadge","자원·에너지 아끼기"]],"practice":[{"id":"response-now","task":"쉼터의 도움 확인하기","q":"그늘 쉼터와 개인 컵 사용의 역할은?","a":["쉼터는 더위 피해 대비, 개인 컵은 일회용품 줄이기","쉼터는 일회용품 줄이기, 개인 컵은 기온 낮추기","쉼터와 개인 컵 모두 그날의 기온 낮추기"],"correct":0,"art":"shadeAction","why":"지금의 피해에 대비하는 행동과 자원 사용을 줄이는 실천을 함께 해."},{"id":"response-long","task":"꾸준한 실천 고르기","q":"물건을 다시 쓰는 실천이 도움 되는 까닭은?","a":["새 물건에 드는 자원과 에너지를 아낄 수 있기 때문이다","쓸 수 있는 물건도 더 자주 버리게 되기 때문이다","새 물건을 만드는 데 자원이 더 필요해지기 때문이다"],"correct":0,"art":"recycleBadge","why":"재사용은 새 물건 생산과 버리는 양을 줄이는 데 도움을 줘."},{"id":"response-transfer","task":"게임과 현실 구분하기","q":"기후변화 대응 계획을 바르게 고친 것은?","a":["가까운 거리 걷기 → 짧은 거리도 자동차 타기","종이컵을 자주 쓰기 → 개인 컵을 씻어 다시 쓰기","분리배출하기 → 모든 쓰레기를 한 봉지에 담기"],"correct":1,"art":"stone","why":"생활 속에서 자원을 아끼고 일회용품 사용을 줄이는 실천을 이어가자."}]}
+ {"title":"지금의 대비와 꾸준한 실천","role":"촌장님","art":"chief","source":"수호석 앞에서 고른 마을 대응","summary":["쉼터와 물은 지금의 피해에 대비해요.","자원과 에너지를 아끼는 실천도 이어가요."],"cards":[["shadeAction","지금 피해 줄이기"],["recycleBadge","자원·에너지 아끼기"]],"practice":[]}
 ];
 export const FINAL_TEST=[
  {"id":"test-heat","topic":0,"q":"날씨와 기후변화를 구별한 설명은?","a":["기후변화는 오늘 오전과 오후의 기온이 다른 것","기후변화는 일반적인 기후와 다른 상태가 오랫동안 나타나는 것","기후변화는 여름과 겨울이 정해진 순서로 바뀌는 것"],"correct":1,"art":"hero","why":"하루의 변화나 계절의 되풀이와 오랜 기후의 변화를 구별해."},
@@ -636,47 +636,7 @@ export const COLD={
      "꾸준한 절약"
     ]
    ],
-   "practice": [
-    {
-     "id": "cold-response-now",
-     "q": "수도관 보온과 난방 온도 조절의 역할은?",
-     "a": [
-      "추위 피해에 대비하고 에너지 낭비를 줄인다",
-      "시설만 보호하면 실내 휴식은 생략해도 된다",
-      "옷차림만 바꾸면 시설 보호는 생략해도 된다"
-     ],
-     "correct": 0,
-     "why": "지금의 피해 대비와 에너지 절약을 함께 하되 필요한 난방은 해.",
-     "art": "coldCrop",
-     "task": "지금의 대비 확인하기"
-    },
-    {
-     "id": "cold-response-long",
-     "q": "따뜻한 교실에서 에너지 낭비를 줄이는 방법은?",
-     "a": [
-      "창문을 연 채 난방 온도를 더 높이기",
-      "창문을 닫고 필요한 만큼 난방하기",
-      "빈 교실도 같은 온도로 계속 난방하기"
-     ],
-     "correct": 1,
-     "why": "건강을 지키며 적정 온도로 난방하고 불필요한 에너지 사용을 줄여.",
-     "art": "coldIndoor",
-     "task": "안전한 절약 고르기"
-    },
-    {
-     "id": "cold-response-transfer",
-     "q": "기후변화 대응을 꾸준히 이어 가는 계획은?",
-     "a": [
-      "피해가 생긴 날에만 대응하고 멈춘다",
-      "한 번 실천한 뒤에는 대응을 마친다",
-      "생활 속에서 대비와 실천을 이어 간다"
-     ],
-     "correct": 2,
-     "why": "기후변화 대응은 한 번으로 끝나지 않아. 피해에 대비하고 생활 속 실천을 꾸준히 이어가.",
-     "art": "stone",
-     "task": "꾸준한 대응 계획 고르기"
-    }
-   ]
+   "practice": []
   }
  ],
  "final": [
@@ -1618,47 +1578,7 @@ export const DROUGHT={
      "낭비 줄이기"
     ]
    ],
-   "practice": [
-    {
-     "id": "drought-response-now",
-     "q": "가뭄 피해에 대비하는 마을의 준비는?",
-     "a": [
-      "필요한 물을 확보하고 물이 새는 곳 점검하기",
-      "모든 물을 밭에 먼저 보내고 생활용수는 미루기",
-      "한 번 비가 오면 물 사정 확인을 멈추기"
-     ],
-     "correct": 0,
-     "why": "필요한 생활용수와 농업용수를 살피고 물 낭비를 줄여야 해.",
-     "art": "dryWater",
-     "task": "내용 확인하기"
-    },
-    {
-     "id": "drought-response-long",
-     "q": "모은 빗물을 안전하게 활용하는 방법은?",
-     "a": [
-      "따로 확인하지 않고 바로 마시기",
-      "어른과 함께 화단에 물 주는 데 쓰기",
-      "모았으므로 처리 없이 음식 만들기에 쓰기"
-     ],
-     "correct": 1,
-     "why": "모은 빗물을 곧바로 마시거나 음식에 쓰면 안 돼. 용도에 맞게 안전을 확인해.",
-     "art": "dryWater",
-     "task": "내용 확인하기"
-    },
-    {
-     "id": "drought-response-transfer",
-     "q": "기후변화에 대응하는 꾸준한 실천은?",
-     "a": [
-      "피해가 있을 때만 잠깐 물을 아끼기",
-      "비가 온 뒤에는 절약 계획을 마치기",
-      "물과 에너지 낭비를 생활 속에서 줄이기"
-     ],
-     "correct": 2,
-     "why": "피해에 대비하는 일과 기후변화를 줄이는 실천을 함께 이어가.",
-     "art": "chief",
-     "task": "내용 확인하기"
-    }
-   ]
+   "practice": []
   }
  ],
  "questions": [
@@ -3013,47 +2933,7 @@ export const FLOOD={
      "꾸준한 실천"
     ]
    ],
-   "practice": [
-    {
-     "id": "flood-response-now",
-     "q": "홍수 대피 안내가 나왔어. 알맞은 행동은?",
-     "a": [
-      "강변에 가서 물 높이 확인하기",
-      "물건을 찾으러 낮은 집에 돌아가기",
-      "어른의 안내에 따라 높은 안전한 곳으로 이동하기"
-     ],
-     "correct": 2,
-     "why": "통제 구간이나 강변에 가까이 가지 말고 어른의 대피 안내를 따라.",
-     "art": "chief",
-     "task": "내용 확인하기"
-    },
-    {
-     "id": "flood-response-prepare",
-     "q": "많은 비가 오기 전에 준비할 일은?",
-     "a": [
-      "예보와 대피 장소를 확인하고 비상 물품 챙기기",
-      "비가 시작된 뒤 강변에서 길 찾기",
-      "물이 들어온 뒤 물건부터 옮기기"
-     ],
-     "correct": 0,
-     "why": "예보와 대피 장소를 미리 확인해. 필요한 물품도 위험해지기 전에 준비해.",
-     "art": "floodBag",
-     "task": "내용 확인하기"
-    },
-    {
-     "id": "flood-response-long",
-     "q": "홍수 피해 대비와 기후변화 대응을 함께 이어 가려면?",
-     "a": [
-      "대피 안내 대신 생활 속 절약만 하기",
-      "피해에 대비하고 물과 에너지 낭비도 줄이기",
-      "저주가 풀린 뒤에는 준비와 실천을 마치기"
-     ],
-     "correct": 1,
-     "why": "지금의 피해에 대비하는 일과 생활 속 꾸준한 실천을 함께 이어가.",
-     "art": "chief",
-     "task": "내용 확인하기"
-    }
-   ]
+   "practice": []
   }
  ],
  "questions": [
@@ -3704,11 +3584,1012 @@ export const FLOOD={
 };
 FLOOD.charts=CHARTS;FLOOD.requests=REQUESTS;RESEARCH.push(FLOOD.research);
 
+
+CHARTS.snowWinter={"id":"snowWinter","title":"겨울철 눈이 온 날의 수","scope":"전국 목측13지점 평균 · 겨울은12월~다음 해2월","unit":"일","labels":["2023/24","2024/25"],"series":[{"name":"관측값","values":[16.1,21.9],"color":"#638a98"}],"baseline":{"value":15.9,"label":"평년 15.9일"},"normalPeriod":"1991~2020년","yMax":25,"tick":5,"note":"목측13개 지점의 평균이에요. 눈이 온 날의 수이며 폭설 일수나 눈 높이는 아니에요.","source":{"kind":"observed","label":"기상청 · 2024/25년 겨울철 기후특성","url":"https://www.kma.go.kr/kma/flexer/html/press/2025/03/05/ATC202503051608232_efdb598c-48f5-47f3-aeb8-8f021da046b5.hwp.files/Sections1.html","date":"2025-03-06","detail":"붙임10 평년대비 표: 겨울철 눈일수2023/24년16.1일,2024/25년21.9일,평년15.9일. 본문에서 목측13개 지점 평균임을 확인."}};
+CHARTS.snowFebruary={"id":"snowFebruary","title":"2월에 눈이 온 날의 수","scope":"전국 목측13지점 평균 · 2월만 비교","unit":"일","labels":["2024","2025"],"series":[{"name":"관측값","values":[5.2,6.1],"color":"#638a98"}],"baseline":{"value":4.4,"label":"평년 4.4일"},"normalPeriod":"1991~2020년","yMax":8,"tick":2,"note":"목측13개 지점의 평균이에요. 눈이 온 날의 수이며 폭설 일수나 눈 높이는 아니에요.","source":{"kind":"observed","label":"기상청 · 2024/25년 겨울철 기후특성","url":"https://www.kma.go.kr/kma/flexer/html/press/2025/03/05/ATC202503051608232_efdb598c-48f5-47f3-aeb8-8f021da046b5.hwp.files/Sections1.html","date":"2025-03-06","detail":"붙임11 평년대비 표: 2월 눈일수2024년5.2일,2025년6.1일,2월 평년4.4일."}};
+CHARTS.snowAmountTable={"id":"snowAmountTable","presentation":"table","title":"눈이 온 날과 새로 내린 눈의 양","scope":"2024/25년 겨울 · 전국 목측13지점 평균","unit":"행 이름에 표시","columns":["요소","관측값","평년"],"normalColumn":2,"rows":[["눈일수(일)",21.9,15.9],["새눈 합계(cm)",27.4,25.9]],"normalPeriod":"1991~2020년","readGuide":["평년은1991~2020년30년 동안의 평균이에요.","표의 ‘평년’ 열을 보고, 같은 줄의 값끼리 비교해요."],"note":"새눈 합계는3시간마다 새로 내린 눈 높이를 겨울 동안 더한 값이에요. 지금 땅에 쌓인 눈의 높이와는 달라요.","source":{"kind":"observed","label":"기상청 · 2024/25년 겨울철 기후특성","url":"https://www.kma.go.kr/kma/flexer/html/press/2025/03/05/ATC202503051608232_efdb598c-48f5-47f3-aeb8-8f021da046b5.hwp.files/Sections1.html","date":"2025-03-06","detail":"본문2쪽: 겨울철 눈일수21.9일/평년15.9일과 신적설 합계27.4cm/평년25.9cm. 신적설은3시간마다 관측한 새눈 높이의 세 달 합계."}};
+CHARTS.snowStations={"id":"snowStations","title":"1월 중 하루에 새로 쌓인 눈의 최고 높이","scope":"2025년1월 · 세 지점의 월별 최고 기록","unit":"cm","labels":["서울","수원","전주"],"axisLabel":"관측 지점","series":[{"name":"각 지점 최고 기록","values":[6.4,13.2,14.2],"color":"#638a98"}],"decimals":1,"yMax":16,"tick":4,"readGuide":["각 지점의1월 중 최고 기록을 읽어요.","같은 날의 기록이나 전국 평균은 아니에요."],"note":"서울1월5일6.4cm,수원1월28일13.2cm,전주1월28일14.2cm. 일최심신적설은 그날 새로 쌓인 눈을 관측한 최고 높이예요.","source":{"kind":"observed","label":"기상청 · 2024/25년 겨울철 기후특성","url":"https://www.kma.go.kr/kma/flexer/html/press/2025/03/05/ATC202503051608232_efdb598c-48f5-47f3-aeb8-8f021da046b5.hwp.files/Sections1.html","date":"2025-03-06","detail":"붙임2 표2의2025년1월 지점별 일최심신적설: 서울6.4cm(5일),수원13.2cm(28일),전주14.2cm(28일). 지점별 최고 날짜는 다를 수 있음."}};
+export const SNOW={
+ "name": "별고개마을",
+ "stone": "눈꽃의 수호석",
+ "nextName": "다섯 마을",
+ "deliveryId": "snow-delivery-time",
+ "bossName": "고갯길을 가린 눈산 괴수",
+ "quests": [
+  {
+   "title": "발자국이 사라진 산길",
+   "goal": "안전한 산장길에서 단서3곳 찾기",
+   "fact": "폭설은 많은 눈으로 생활이 불편해지는 현상이에요.",
+   "reward": 30
+  },
+  {
+   "title": "배달원의 멈춘 발걸음",
+   "goal": "몬스터를 처치한 뒤 열린 길로 배달하기",
+   "fact": "쌓인 눈은 교통과 농사에도 피해를 줘요.",
+   "reward": 50
+  },
+  {
+   "title": "산장에 필요한 겨울 도구",
+   "goal": "미끄럼 방지 신발·제설 도구·비상 물품 모으기",
+   "fact": "안전한 곳에서 어른과 함께 도와요.",
+   "reward": 60
+  },
+  {
+   "title": "눈이 남긴 관측 기록",
+   "goal": "눈일수와 눈 높이 자료를 해석하기",
+   "fact": "날의 수와 눈의 양은 서로 다른 자료예요.",
+   "reward": 60
+  },
+  {
+   "title": "마지막 눈꽃의 수호석",
+   "goal": "괴수를 이기고 대응 방법과 마지막5문항 확인하기",
+   "fact": "다섯 마을을 회복해도 대비와 실천은 이어가요.",
+   "reward": 100
+  }
+ ],
+ "lessons": [
+  {
+   "title": "눈에 덮인 산길의 단서",
+   "role": "촌장님",
+   "art": "chief",
+   "source": "별고개마을의 현장과 기상청 관측 자료",
+   "summary": [
+    "폭설은 지나치게 많은 눈으로 생활이 불편해지는 현상이에요.",
+    "지나친 추위인 한파와 구별해요."
+   ],
+   "cards": [
+    [
+     "snowGauge",
+     "많이 쌓인 눈"
+    ],
+    [
+     "record",
+     "막힌 길과 시설 피해"
+    ]
+   ],
+   "practice": [
+    {
+     "id": "snow-clues",
+     "q": "닫힌 산길과 눈에 눌린 비닐하우스의 공통 원인은?",
+     "a": [
+      "눈이 지나치게 많이 쌓였다",
+      "비가 적어 물이 부족해졌다",
+      "기온만 낮아지고 눈은 내리지 않았다"
+     ],
+     "correct": 0,
+     "why": "두 곳 모두 많은 눈이 쌓여 생활에 피해가 생겼어.",
+     "topic": 0,
+     "art": "snowGauge",
+     "task": "폭설의 단서 비교하기"
+    },
+    {
+     "id": "snow-contrast",
+     "q": "한파보다 폭설을 알아볼 직접적인 단서는?",
+     "a": [
+      "얼어붙은 수도관의 모습",
+      "눈이 높게 쌓여 막힌 도로의 모습",
+      "바람을 피해 외투를 입은 모습"
+     ],
+     "correct": 1,
+     "why": "지나친 추위와 지나치게 많이 내린 눈을 구별해. 함께 나타날 수도 있지만 같은 현상은 아니야.",
+     "topic": 0,
+     "art": "snowGauge",
+     "task": "한파와 폭설 구분하기"
+    },
+    {
+     "id": "snow-name",
+     "q": "눈이 지나치게 많이 내려 생활이 불편해진 현상은?",
+     "a": [
+      "한파",
+      "홍수",
+      "폭설"
+     ],
+     "correct": 2,
+     "why": "폭설은 지나치게 많은 눈 때문에 생활이 불편해지는 현상이야.",
+     "topic": 0,
+     "art": "chief",
+     "task": "현상 이름 고르기"
+    },
+    {
+     "id": "snow-ordinary",
+     "q": "눈이 조금 날린다는 말만으로 폭설일까?",
+     "a": [
+      "쌓인 눈의 양과 생활의 불편도 살펴야 한다",
+      "달력에서 겨울이면 언제나 폭설이라고 한다",
+      "눈이 보이면 양과 관계없이 폭설이라고 한다"
+     ],
+     "correct": 0,
+     "why": "눈이 온다는 사실만으로 폭설은 아니야. 지나치게 많은 눈과 생활의 피해를 함께 살펴.",
+     "topic": 0,
+     "art": "hero",
+     "task": "눈과 생활 피해 구분하기"
+    }
+   ]
+  },
+  {
+   "title": "눈이 막은 이동과 농사",
+   "role": "배달원",
+   "art": "courier",
+   "source": "별고개마을의 현장과 기상청 관측 자료",
+   "summary": [
+    "도로의 눈은 교통과 배달을 어렵게 해요.",
+    "많은 눈의 무게는 농사 시설에도 피해를 줘요."
+   ],
+   "cards": [
+    [
+     "courier",
+     "열린 길로 이동"
+    ],
+    [
+     "observer",
+     "농사 시설 피해"
+    ]
+   ],
+   "practice": [
+    {
+     "id": "snow-delivery-time",
+     "q": "눈 때문에 배달 길이 닫혔어. 출발 계획은?",
+     "a": [
+      "가까운 통제 길을 뛰어넘어 가기",
+      "예보와 통제 안내를 보고 어른과 열린 길로 가기",
+      "눈이 깊어도 평소 지름길로 가기"
+     ],
+     "correct": 1,
+     "why": "제설이 끝나 안전이 확인된 열린 길을 이용해. 통제선은 넘지 않아.",
+     "topic": 1,
+     "art": "courier",
+     "task": "안전한 배달 길 정하기"
+    },
+    {
+     "id": "snow-transport",
+     "q": "폭설로 버스와 배달이 멈춘 까닭은?",
+     "a": [
+      "도로에 눈이 쌓여 이동이 어려워졌기 때문이다",
+      "우물의 물이 말라 줄었기 때문이다",
+      "더위 때문에 그늘이 부족해졌기 때문이다"
+     ],
+     "correct": 0,
+     "why": "도로에 많은 눈이 쌓이면 교통과 물건 운반이 어려워져.",
+     "topic": 1,
+     "art": "courier",
+     "task": "교통 피해 확인하기"
+    },
+    {
+     "id": "snow-farm",
+     "q": "비닐하우스 지붕이 많은 눈의 무게를 못 견뎠어. 어떤 피해일까?",
+     "a": [
+      "난방 사용이 줄어든 변화",
+      "햇빛이 강해 옷차림이 바뀐 변화",
+      "시설과 농작물에 생긴 재산 피해"
+     ],
+     "correct": 2,
+     "why": "많은 눈의 무게로 시설이 무너지고 농작물도 피해를 입을 수 있어.",
+     "topic": 1,
+     "art": "observer",
+     "task": "농사와 시설 피해 확인하기"
+    }
+   ]
+  },
+  {
+   "title": "눈길에서 안전하게 돕기",
+   "role": "쉼터 선생님",
+   "art": "caretaker",
+   "source": "별고개마을의 현장과 기상청 관측 자료",
+   "summary": [
+    "눈길은 작은 보폭으로 천천히 걸어요.",
+    "제설은 어른과 안전한 곳에서 함께 해요."
+   ],
+   "cards": [
+    [
+     "snowBoots",
+     "미끄럼 방지 신발"
+    ],
+    [
+     "snowShovel",
+     "안전한 제설 도움"
+    ],
+    [
+     "snowBag",
+     "미리 챙긴 비상 물품"
+    ]
+   ],
+   "practice": [
+    {
+     "id": "snow-boots",
+     "q": "미끄럼 방지 신발을 신은 뒤에도 필요한 행동은?",
+     "a": [
+      "보폭을 크게 하고 빨리 뛰기",
+      "안전한 길에서 보폭을 작게 하여 천천히 걷기",
+      "눈이 쌓인 통제 길로 곧장 들어가기"
+     ],
+     "correct": 1,
+     "why": "신발만으로 모든 위험이 없어지지는 않아. 열린 안전한 길에서 조심해서 걸어.",
+     "topic": 2,
+     "art": "snowBoots",
+     "task": "신발의 쓰임 고르기"
+    },
+    {
+     "id": "snow-shovel",
+     "q": "제설 도구를 안전하게 쓸 장소와 방법은?",
+     "a": [
+      "어른과 안전을 확인한 평평한 마당의 눈 치우기",
+      "혼자 지붕에 올라가 쌓인 눈 떨어뜨리기",
+      "차가 다니는 도로 한가운데서 눈 치우기"
+     ],
+     "correct": 0,
+     "why": "아이 혼자 지붕이나 차도로 가지 않아. 어른이 안전을 확인한 곳에서 함께 도와.",
+     "topic": 2,
+     "art": "snowShovel",
+     "task": "제설 도구 안전하게 쓰기"
+    },
+    {
+     "id": "snow-bag",
+     "q": "눈 때문에 이동이 어려워지기 전에 챙길 것은?",
+     "a": [
+      "길이 막힌 뒤 먼 가게에서 구할 물건",
+      "쌓인 눈을 바로 먹을 수 있는 그릇",
+      "깨끗한 물과 필요한 비상 물품"
+     ],
+     "correct": 2,
+     "why": "예보를 보고 미리 필요한 물과 비상 물품을 준비하면 이동이 어려울 때 도움이 돼.",
+     "topic": 2,
+     "art": "snowBag",
+     "task": "비상 물품의 쓰임 고르기"
+    }
+   ]
+  },
+  {
+   "title": "눈이 온 날과 눈의 높이",
+   "role": "관측소 선생님",
+   "art": "observer",
+   "source": "별고개마을의 현장과 기상청 관측 자료",
+   "summary": [
+    "눈일수는 날의 수,눈의 높이는cm예요.",
+    "지난 기록과 오늘의 예보를 함께 살펴요."
+   ],
+   "cards": [
+    [
+     "record",
+     "날의 수는일"
+    ],
+    [
+     "snowGauge",
+     "눈의 높이는cm"
+    ]
+   ],
+   "practice": [
+    {
+     "id": "snow-records",
+     "q": "눈일수와 눈의 높이는 각각 무엇일까?",
+     "a": [
+      "날의 수와 쌓인 눈의 깊이이다",
+      "모두 눈이 온 날의 수이다",
+      "모두 쌓인 눈의 깊이이다"
+     ],
+     "correct": 0,
+     "why": "날의 수는일,눈의 높이는cm로 나타내. 같은 자료가 아니야.",
+     "topic": 3,
+     "art": "record",
+     "task": "눈 자료의 단위 구분하기"
+    },
+    {
+     "id": "snow-records-read",
+     "q": "2024/25년 겨울의 눈일수는?",
+     "a": [
+      "15.9일",
+      "21.9일",
+      "16.1일"
+     ],
+     "correct": 1,
+     "why": "2024/25년 관측값21.9일을 읽어. 평년15.9일과 구별해.",
+     "topic": 3,
+     "art": "record",
+     "task": "겨울 눈일수 읽기",
+     "diagram": {
+      "id": "snowWinter",
+      "title": "겨울철 눈이 온 날의 수",
+      "scope": "전국 목측13지점 평균 · 겨울은12월~다음 해2월",
+      "unit": "일",
+      "labels": [
+       "2023/24",
+       "2024/25"
+      ],
+      "series": [
+       {
+        "name": "관측값",
+        "values": [
+         16.1,
+         21.9
+        ],
+        "color": "#638a98"
+       }
+      ],
+      "baseline": {
+       "value": 15.9,
+       "label": "평년 15.9일"
+      },
+      "normalPeriod": "1991~2020년",
+      "yMax": 25,
+      "tick": 5,
+      "note": "목측13개 지점의 평균이에요. 눈이 온 날의 수이며 폭설 일수나 눈 높이는 아니에요.",
+      "source": {
+       "kind": "observed",
+       "label": "기상청 · 2024/25년 겨울철 기후특성",
+       "url": "https://www.kma.go.kr/kma/flexer/html/press/2025/03/05/ATC202503051608232_efdb598c-48f5-47f3-aeb8-8f021da046b5.hwp.files/Sections1.html",
+       "date": "2025-03-06",
+       "detail": "붙임10 평년대비 표: 겨울철 눈일수2023/24년16.1일,2024/25년21.9일,평년15.9일. 본문에서 목측13개 지점 평균임을 확인."
+      }
+     }
+    },
+    {
+     "id": "snow-forecast",
+     "q": "지난 겨울 전국 눈일수만으로 오늘 산길의 안전을 정할 수 있을까?",
+     "a": [
+      "전국 평균이 크면 모든 산길을 통과할 수 있다",
+      "지난 겨울 기록만으로 오늘 쌓인 눈을 알 수 있다",
+      "오늘의 지역 예보와 통제 안내도 확인해야 한다"
+     ],
+     "correct": 2,
+     "why": "과거의 전국 평균과 오늘 이 산길의 상태는 달라. 최근 예보와 안내도 필요해.",
+     "topic": 3,
+     "art": "observer",
+     "task": "지난 기록과 오늘 안내 구분하기"
+    }
+   ]
+  },
+  {
+   "title": "폭설 대비와 계속할 실천",
+   "role": "촌장님",
+   "art": "chief",
+   "source": "별고개마을의 현장과 기상청 관측 자료",
+   "summary": [
+    "예보와 통제 안내를 따르고 비상 물품을 미리 챙겨요.",
+    "저주가 풀린 뒤에도 에너지 낭비를 줄이는 실천을 이어가요."
+   ],
+   "cards": [
+    [
+     "snowBag",
+     "미리 대비하기"
+    ],
+    [
+     "hero",
+     "실천 이어가기"
+    ]
+   ],
+   "practice": []
+  }
+ ],
+ "questions": [
+  {
+   "id": "snow-energy-name",
+   "q": "폭설을 구별하는 핵심 단서는?",
+   "a": [
+    "지나친 추위로 얼어붙은 수도관",
+    "지나치게 많은 눈과 생활의 불편",
+    "오랜 물 부족으로 마른 우물"
+   ],
+   "correct": 1,
+   "art": "record",
+   "level": 0,
+   "hint": "많은 눈으로 생기는 불편을 살펴봐."
+  },
+  {
+   "id": "snow-energy-cold",
+   "q": "한파와 폭설의 구별이 맞는 것은?",
+   "a": [
+    "한파는 지나친 추위,폭설은 지나치게 많은 눈이다",
+    "한파와 폭설은 모두 눈의 높이를 뜻한다",
+    "한파는 지나친 더위,폭설은 오랜 물 부족이다"
+   ],
+   "correct": 0,
+   "art": "record",
+   "level": 0,
+   "hint": "기온과 눈의 양은 서로 다른 단서야."
+  },
+  {
+   "id": "snow-energy-ordinary",
+   "q": "약하게 눈이 날리고 길은 안전해. 더 확인할 것은?",
+   "a": [
+    "달력에서 겨울인지 확인하기",
+    "주민이 밖에 몇 명인지 세기",
+    "쌓인 눈의 양과 생활의 피해 살피기"
+   ],
+   "correct": 2,
+   "art": "record",
+   "level": 0,
+   "hint": "눈이 왔다는 사실만으로 폭설이라고 하지는 않아."
+  },
+  {
+   "id": "snow-energy-traffic",
+   "q": "폭설의 교통 피해에 해당하는 것은?",
+   "a": [
+    "물이 부족해 밭에 물을 못 준다",
+    "많은 눈으로 도로가 막혀 버스가 멈춘다",
+    "지나친 더위로 한낮 운동을 줄인다"
+   ],
+   "correct": 1,
+   "art": "record",
+   "level": 1,
+   "hint": "도로에 쌓인 눈은 교통과 배달을 어렵게 해."
+  },
+  {
+   "id": "snow-energy-greenhouse",
+   "q": "폭설에 비닐하우스가 무너질 수 있는 까닭은?",
+   "a": [
+    "많은 눈의 무게가 지붕을 누르기 때문이다",
+    "마을에서 마실 물을 아꼈기 때문이다",
+    "운동 시간을 한낮으로 바꿨기 때문이다"
+   ],
+   "correct": 0,
+   "art": "record",
+   "level": 1,
+   "hint": "많은 눈의 무게는 시설과 농작물에 피해를 줄 수 있어."
+  },
+  {
+   "id": "snow-energy-route",
+   "q": "눈 때문에 길을 통제했어. 알맞은 행동은?",
+   "a": [
+    "통제선을 넘어 가장 짧은 길로 가기",
+    "눈이 깊어도 평소 길을 그대로 걷기",
+    "어른과 안전이 확인된 열린 길로 가기"
+   ],
+   "correct": 2,
+   "art": "record",
+   "level": 1,
+   "hint": "통제된 길에는 들어가지 않아."
+  },
+  {
+   "id": "snow-energy-walk",
+   "q": "안전이 확인된 눈길을 걸을 때는?",
+   "a": [
+    "미끄럼 방지 신발을 신고 천천히 걷기",
+    "미끄러지기 전에 빠르게 뛰기",
+    "주머니에 두 손을 넣고 크게 걷기"
+   ],
+   "correct": 0,
+   "art": "record",
+   "level": 2,
+   "hint": "보폭을 작게 하고 천천히 걸어."
+  },
+  {
+   "id": "snow-energy-tools",
+   "q": "제설을 도울 때 알맞은 행동은?",
+   "a": [
+    "혼자 비닐하우스 지붕에 올라가기",
+    "어른과 안전한 평평한 곳에서 함께 돕기",
+    "통제된 차도에서 혼자 작업하기"
+   ],
+   "correct": 1,
+   "art": "record",
+   "level": 2,
+   "hint": "높은 곳이나 차도는 피하고 어른의 안전 확인을 따라."
+  },
+  {
+   "id": "snow-energy-supply",
+   "q": "이동이 막히기 전에 필요한 준비는?",
+   "a": [
+    "눈이 쌓인 뒤 먼 가게로 출발하기",
+    "마실 물 대신 쌓인 눈만 준비하기",
+    "예보를 보고 필요한 비상 물품 챙기기"
+   ],
+   "correct": 2,
+   "art": "record",
+   "level": 2,
+   "hint": "미리 대비하면 이동이 어려워졌을 때 도움이 돼."
+  },
+  {
+   "id": "snow-energy-unit",
+   "q": "눈의 높이를 나타내는 단위는?",
+   "a": [
+    "cm",
+    "일",
+    "℃"
+   ],
+   "correct": 0,
+   "art": "record",
+   "level": 3,
+   "hint": "날의 수는일,눈의 높이는cm야."
+  },
+  {
+   "id": "snow-energy-period",
+   "q": "2024/25년 겨울은 어느 기간일까?",
+   "a": [
+    "2024년1월부터12월까지",
+    "2024년12월부터2025년2월까지",
+    "2025년2월 하루 동안"
+   ],
+   "correct": 1,
+   "art": "record",
+   "level": 3,
+   "hint": "겨울 세 달은 해를 걸칠 수 있어."
+  },
+  {
+   "id": "snow-energy-mean",
+   "q": "평년과 특정 한 해를 비교할 때는?",
+   "a": [
+    "하루의 값과30년 합계를 같은 것으로 보기",
+    "서로 다른 단위를 더해 비교하기",
+    "같은 기간과 요소의 평균값끼리 비교하기"
+   ],
+   "correct": 2,
+   "art": "record",
+   "level": 3,
+   "hint": "기간과 기상 요소를 맞춰서 비교해."
+  },
+  {
+   "id": "snow-energy-roof",
+   "q": "눈이 많이 쌓인 지붕에 금이 갔어. 어떻게 할까?",
+   "a": [
+    "가까이 가지 않고 안전한 곳에서 어른에게 알리기",
+    "지붕 아래에서 눈이 떨어지는지 살피기",
+    "혼자 올라가 눈을 밀어 떨어뜨리기"
+   ],
+   "correct": 0,
+   "art": "record",
+   "level": 4,
+   "hint": "무너질 위험이 있는 곳은 피하고 도움을 요청해."
+  },
+  {
+   "id": "snow-energy-prepare",
+   "q": "많은 눈이 예상될 때 할 일은?",
+   "a": [
+    "눈이 깊어져도 통제된 길로 출발하기",
+    "지역 예보와 비상 물품을 미리 확인하기",
+    "쌓인 눈이 저절로 사라질 때까지 안내를 무시하기"
+   ],
+   "correct": 1,
+   "art": "record",
+   "level": 4,
+   "hint": "예보와 안내를 살피며 미리 대비해."
+  },
+  {
+   "id": "snow-energy-action",
+   "q": "마을이 회복된 뒤에도 이어갈 실천은?",
+   "a": [
+    "추위와 관계없이 난방을 모두 끄기",
+    "저주가 풀렸으니 대비와 절약을 마치기",
+    "필요한 난방은 쓰고 문을 닫아 에너지 낭비 줄이기"
+   ],
+   "correct": 2,
+   "art": "record",
+   "level": 4,
+   "hint": "건강을 지키면서 에너지가 헛되이 새는 것을 줄여."
+  }
+ ],
+ "final": [
+  {
+   "id": "snow-final-name",
+   "q": "많은 눈이 도로와 마을을 덮어 생활이 불편한 현상은?",
+   "a": [
+    "가뭄",
+    "한파",
+    "폭설"
+   ],
+   "correct": 2,
+   "why": "폭설은 눈의 양이 지나치게 많아 생기는 생활의 불편과 연결해.",
+   "topic": 0,
+   "art": "chief"
+  },
+  {
+   "id": "snow-final-impact",
+   "q": "폭설이 농사에 주는 피해는?",
+   "a": [
+    "비닐하우스가 눈의 무게로 무너져 작물이 상한다",
+    "오랜 물 부족으로 논바닥이 마른다",
+    "강물이 넘쳐 밭이 물에 잠긴다"
+   ],
+   "correct": 0,
+   "why": "눈이 많이 쌓이면 시설과 농작물이 피해를 입을 수 있어.",
+   "topic": 1,
+   "art": "observer"
+  },
+  {
+   "id": "snow-final-safety",
+   "q": "눈길에서 이웃을 도우려 해. 안전한 계획은?",
+   "a": [
+    "혼자 지붕에 올라가 눈 치우기",
+    "어른과 안전한 평평한 곳에서 함께 제설 돕기",
+    "통제된 도로에서 먼저 길 내기"
+   ],
+   "correct": 1,
+   "why": "지붕과 차도 같은 위험한 곳은 피하고 어른의 안내를 따라.",
+   "topic": 2,
+   "art": "snowShovel"
+  },
+  {
+   "id": "snow-final-data",
+   "q": "2025년2월의 눈일수를 평년과 비교하면?",
+   "a": [
+    "6.1일로 평년보다 적다",
+    "6.1일로 평년과 같다",
+    "6.1일로 평년보다 많다"
+   ],
+   "correct": 2,
+   "why": "2월 관측값6.1일은2월 평년4.4일보다 많아. 겨울 전체와 섞지 않아.",
+   "topic": 3,
+   "art": "record",
+   "diagram": {
+    "id": "snowFebruary",
+    "title": "2월에 눈이 온 날의 수",
+    "scope": "전국 목측13지점 평균 · 2월만 비교",
+    "unit": "일",
+    "labels": [
+     "2024",
+     "2025"
+    ],
+    "series": [
+     {
+      "name": "관측값",
+      "values": [
+       5.2,
+       6.1
+      ],
+      "color": "#638a98"
+     }
+    ],
+    "baseline": {
+     "value": 4.4,
+     "label": "평년 4.4일"
+    },
+    "normalPeriod": "1991~2020년",
+    "yMax": 8,
+    "tick": 2,
+    "note": "목측13개 지점의 평균이에요. 눈이 온 날의 수이며 폭설 일수나 눈 높이는 아니에요.",
+    "source": {
+     "kind": "observed",
+     "label": "기상청 · 2024/25년 겨울철 기후특성",
+     "url": "https://www.kma.go.kr/kma/flexer/html/press/2025/03/05/ATC202503051608232_efdb598c-48f5-47f3-aeb8-8f021da046b5.hwp.files/Sections1.html",
+     "date": "2025-03-06",
+     "detail": "붙임11 평년대비 표: 2월 눈일수2024년5.2일,2025년6.1일,2월 평년4.4일."
+    }
+   }
+  },
+  {
+   "id": "snow-final-response",
+   "q": "폭설 대비와 에너지 절약을 함께 실천하는 것은?",
+   "a": [
+    "예보와 비상 물품을 확인하고 문틈의 낭비도 줄이기",
+    "절약을 위해 필요한 난방도 모두 끄기",
+    "저주가 풀렸으니 예보와 준비를 그만두기"
+   ],
+   "correct": 0,
+   "why": "안전을 위한 대비와 건강을 지키는 에너지 절약을 함께 이어가.",
+   "topic": 4,
+   "art": "hero"
+  }
+ ],
+ "review": [
+  {
+   "id": "snow-review-name",
+   "q": "폭설의 단서가 가장 뚜렷한 모습은?",
+   "a": [
+    "두꺼운 외투를 입고 있는 모습",
+    "많은 눈으로 버스길이 막힌 모습",
+    "우물의 물이 줄어든 모습"
+   ],
+   "correct": 1,
+   "why": "지나치게 많은 눈과 생활의 불편을 함께 살펴봐.",
+   "topic": 0,
+   "art": "chief"
+  },
+  {
+   "id": "snow-review-impact",
+   "q": "폭설의 재산 피해에 해당하는 것은?",
+   "a": [
+    "눈이 날려 풍경이 하얘진다",
+    "찬바람 때문에 장갑을 낀다",
+    "쌓인 눈의 무게로 농사 시설이 무너진다"
+   ],
+   "correct": 2,
+   "why": "시설과 농작물이 상하면 재산 피해와 연결돼.",
+   "topic": 1,
+   "art": "observer"
+  },
+  {
+   "id": "snow-review-safety",
+   "q": "눈이 쌓인 시설이 기울어졌어. 알맞은 행동은?",
+   "a": [
+    "가까이 가지 않고 어른에게 위험 알리기",
+    "안으로 들어가 작물부터 옮기기",
+    "혼자 지붕에 올라 눈 치우기"
+   ],
+   "correct": 0,
+   "why": "시설이 무너질 수 있으니 안전한 곳에서 도움을 요청해.",
+   "topic": 2,
+   "art": "caretaker"
+  },
+  {
+   "id": "snow-review-data",
+   "q": "2024/25년 겨울 눈일수를 평년과 비교하면?",
+   "a": [
+    "평년보다 적다",
+    "평년보다 많다",
+    "평년과 같다"
+   ],
+   "correct": 1,
+   "why": "21.9일은 겨울철 평년15.9일보다 많아.",
+   "topic": 3,
+   "art": "record",
+   "diagram": {
+    "id": "snowWinter",
+    "title": "겨울철 눈이 온 날의 수",
+    "scope": "전국 목측13지점 평균 · 겨울은12월~다음 해2월",
+    "unit": "일",
+    "labels": [
+     "2023/24",
+     "2024/25"
+    ],
+    "series": [
+     {
+      "name": "관측값",
+      "values": [
+       16.1,
+       21.9
+      ],
+      "color": "#638a98"
+     }
+    ],
+    "baseline": {
+     "value": 15.9,
+     "label": "평년 15.9일"
+    },
+    "normalPeriod": "1991~2020년",
+    "yMax": 25,
+    "tick": 5,
+    "note": "목측13개 지점의 평균이에요. 눈이 온 날의 수이며 폭설 일수나 눈 높이는 아니에요.",
+    "source": {
+     "kind": "observed",
+     "label": "기상청 · 2024/25년 겨울철 기후특성",
+     "url": "https://www.kma.go.kr/kma/flexer/html/press/2025/03/05/ATC202503051608232_efdb598c-48f5-47f3-aeb8-8f021da046b5.hwp.files/Sections1.html",
+     "date": "2025-03-06",
+     "detail": "붙임10 평년대비 표: 겨울철 눈일수2023/24년16.1일,2024/25년21.9일,평년15.9일. 본문에서 목측13개 지점 평균임을 확인."
+    }
+   }
+  },
+  {
+   "id": "snow-review-response",
+   "q": "마을이 회복된 뒤의 약속으로 알맞은 것은?",
+   "a": [
+    "눈이 오면 안내보다 빨리 출발하기",
+    "기후변화를 막으려고 필요한 난방도 참기",
+    "예보를 살피고 필요한 난방의 낭비 줄이기"
+   ],
+   "correct": 2,
+   "why": "현실의 날씨 대비와 생활 속 실천은 계속해.",
+   "topic": 4,
+   "art": "hero"
+  }
+ ],
+ "research": [
+  {
+   "id": "snow-winter",
+   "title": "눈이 온 날은 얼마나 달랐을까?",
+   "x": 3650,
+   "chart": "snowWinter",
+   "offer": [
+    "눈이 쌓인 높이 말고,눈이 온 날의 수도 보자.",
+    "두 겨울과 평년을 같은 기준으로 읽어 줄래?"
+   ],
+   "report": [
+    "두 겨울 모두 평년보다 눈이 온 날이 많구나.",
+    "눈일수가 곧 폭설 일수인 것은 아니라는 점도 짚었네!"
+   ],
+   "questions": [
+    {
+     "id": "snow-winter-read",
+     "q": "2023/24년 겨울의 눈일수는?",
+     "a": [
+      "15.9일",
+      "16.1일",
+      "21.9일"
+     ],
+     "correct": 1,
+     "why": "2023/24년 막대 위16.1일을 읽어.",
+     "topic": 3,
+     "art": "record"
+    },
+    {
+     "id": "snow-winter-normal",
+     "q": "두 겨울을 평년15.9일과 비교하면?",
+     "a": [
+      "두 겨울 모두 평년보다 많다",
+      "두 겨울 모두 평년보다 적다",
+      "두 겨울 모두 평년과 같다"
+     ],
+     "correct": 0,
+     "why": "16.1일과21.9일은 모두15.9일보다 많아.",
+     "topic": 3,
+     "art": "record"
+    },
+    {
+     "id": "snow-winter-limit",
+     "q": "눈일수21.9일이 직접 알려 주는 것은?",
+     "a": [
+      "눈이 쌓인 높이",
+      "폭설 피해가 생긴 날의 수",
+      "눈이 관측된 날의 평균"
+     ],
+     "correct": 2,
+     "why": "눈일수는 눈이 관측된 날의 수야. 눈 높이나 폭설 발생 일수로 바꾸어 읽지 않아.",
+     "topic": 3,
+     "art": "record"
+    }
+   ]
+  },
+  {
+   "id": "snow-february",
+   "title": "2월의 눈 기록으로 준비하기",
+   "x": 3920,
+   "chart": "snowFebruary",
+   "offer": [
+    "겨울 전체와2월만의 기록을 나눠 보자.",
+    "같은2월 평년과 비교해야 해."
+   ],
+   "report": [
+    "2월도 두 해 모두 평년보다 눈일수가 많았구나.",
+    "지난 기록을 참고하고,오늘 예보도 살펴 준비하자."
+   ],
+   "questions": [
+    {
+     "id": "snow-february-read",
+     "q": "2025년2월에 눈이 온 날의 평균은?",
+     "a": [
+      "4.4일",
+      "5.2일",
+      "6.1일"
+     ],
+     "correct": 2,
+     "why": "2025년 막대의6.1일을 읽어. 단위는일이야.",
+     "topic": 3,
+     "art": "record"
+    },
+    {
+     "id": "snow-february-period",
+     "q": "이 그래프가 비교하는 기간은?",
+     "a": [
+      "각 해의2월",
+      "각 해의 겨울 세 달",
+      "각 해의1월부터12월"
+     ],
+     "correct": 0,
+     "why": "표제와 범위에2월만 비교한다고 적혀 있어.",
+     "topic": 3,
+     "art": "record"
+    },
+    {
+     "id": "snow-february-plan",
+     "q": "2월의 이동 계획을 세울 때는?",
+     "a": [
+      "지난 눈일수가 적으면 통제선 넘기",
+      "지난 기록을 참고하고 지역 예보도 확인하기",
+      "전국 평균만으로 오늘 산길이 안전하다고 정하기"
+     ],
+     "correct": 1,
+     "why": "과거 자료는 준비에 참고하고,실제 이동은 최근 예보와 안전 안내를 따라.",
+     "topic": 3,
+     "art": "record"
+    }
+   ]
+  },
+  {
+   "id": "snow-amount-table",
+   "title": "날의 수와 눈의 양을 나누기",
+   "x": 3730,
+   "chart": "snowAmountTable",
+   "offer": [
+    "일과cm가 같은 표에 있네.",
+    "같은 줄의 관측값과 평년을 읽어 주겠니?"
+   ],
+   "report": [
+    "눈일수와 새눈의 양은 서로 다른 자료구나.",
+    "서로 더하지 않고 같은 요소끼리 평년과 비교했네."
+   ],
+   "questions": [
+    {
+     "id": "snow-table-read",
+     "q": "겨울에 새로 내린 눈 높이의 합계는?",
+     "a": [
+      "27.4cm",
+      "21.9일",
+      "25.9cm"
+     ],
+     "correct": 0,
+     "why": "관측값 열의 새눈 합계 줄에서27.4cm를 읽어.",
+     "topic": 3,
+     "art": "record"
+    },
+    {
+     "id": "snow-table-normal",
+     "q": "새눈 합계의 평년값은?",
+     "a": [
+      "15.9일",
+      "25.9cm",
+      "27.4cm"
+     ],
+     "correct": 1,
+     "why": "새눈 합계 줄과 평년 열이 만나는25.9cm를 읽어.",
+     "topic": 3,
+     "art": "record"
+    },
+    {
+     "id": "snow-table-compare",
+     "q": "표를 비교하는 방법으로 알맞은 것은?",
+     "a": [
+      "일과cm의 값을 더해 총 눈일수 정하기",
+      "날의 수가 같으면 눈의 양도 같다고 정하기",
+      "같은 요소와 같은 단위의 관측값과 평년 비교하기"
+     ],
+     "correct": 2,
+     "why": "날의 수와 눈의 양은 다르니 각각의 줄에서 같은 단위끼리 비교해.",
+     "topic": 3,
+     "art": "record"
+    }
+   ]
+  },
+  {
+   "id": "snow-stations",
+   "title": "지역마다 다른 눈의 높이",
+   "x": 4010,
+   "chart": "snowStations",
+   "offer": [
+    "이번에는 지점마다 새로 쌓인 눈의 최고 높이야.",
+    "전국 평균이 아니라 세 지점의 기록이란다."
+   ],
+   "report": [
+    "같은1월에도 지점별 기록은 다르구나.",
+    "이 기록만으로 오늘의 길 상태를 정하지 않기로 하자."
+   ],
+   "questions": [
+    {
+     "id": "snow-stations-read",
+     "q": "세 지점 중1월의 최고 기록이 가장 큰 곳은?",
+     "a": [
+      "서울",
+      "전주",
+      "수원"
+     ],
+     "correct": 1,
+     "why": "전주14.2cm가 수원13.2cm와 서울6.4cm보다 높아.",
+     "topic": 3,
+     "art": "record"
+    },
+    {
+     "id": "snow-stations-value",
+     "q": "수원의1월 최고 기록은?",
+     "a": [
+      "6.4cm",
+      "14.2cm",
+      "13.2cm"
+     ],
+     "correct": 2,
+     "why": "수원 막대의13.2cm를 읽어. 전주의 값과 구별해.",
+     "topic": 3,
+     "art": "record"
+    },
+    {
+     "id": "snow-stations-limit",
+     "q": "이 자료를 읽은 설명으로 알맞은 것은?",
+     "a": [
+      "지점마다1월 중 기록한 최고값이며 오늘 예보는 따로 살펴야 한다",
+      "세 지점은 모두 같은 날에 이만큼의 눈을 기록했다",
+      "서울의 기록이 작으므로 오늘 모든 산길이 안전하다"
+     ],
+     "correct": 0,
+     "why": "지점의 최고 날짜는 다를 수 있어. 오늘의 위험은 현재 지역 안내를 확인해.",
+     "topic": 3,
+     "art": "record"
+    }
+   ]
+  }
+ ]
+};
+SNOW.charts=CHARTS;SNOW.requests=REQUESTS;RESEARCH.push(SNOW.research);
+
 export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-export function initialState(){return {version:VERSION,chapter:0,routeCleared:false,blessingEdition:2,restored:[],stones:[],reflected:[],blessings:[],journeys:[],researchAccepted:[],researchAnswers:[],researchDone:[],researchFirst:[],assessmentEdition:2,taskPhases:{},quest:0,accepted:false,completed:[],clues:[],killed:[],crates:[],supplies:[],records:[],plans:[],bossDead:false,finished:false,xp:0,hp:6,energy:100,x:230,checkpoint:230,learned:0,introSeen:false,sound:false,firstCharge:false,hair:0,color:0,styleVersion:0,appearanceReady:false,playerName:'',profileReady:false,lessonSeen:[],practiceDone:[],practiceFirst:[],testAnswers:[],testReviewed:[]};}
+export function initialState(){return {version:VERSION,chapter:0,routeCleared:false,blessingEdition:2,endingSeen:false,restored:[],stones:[],reflected:[],blessings:[],journeys:[],researchAccepted:[],researchAnswers:[],researchDone:[],researchFirst:[],assessmentEdition:2,taskPhases:{},quest:0,accepted:false,completed:[],clues:[],killed:[],crates:[],supplies:[],records:[],plans:[],bossDead:false,finished:false,xp:0,hp:6,energy:100,x:230,checkpoint:230,learned:0,introSeen:false,sound:false,firstCharge:false,hair:0,color:0,styleVersion:0,appearanceReady:false,playerName:'',profileReady:false,lessonSeen:[],practiceDone:[],practiceFirst:[],testAnswers:[],testReviewed:[]};}
 export class Adventure {
- constructor(saved){this.s=initialState();if(saved&&saved.version===VERSION){for(const key of Object.keys(this.s))if(key in saved&&typeof saved[key]===typeof this.s[key])this.s[key]=saved[key];this.s.quest=clamp(Math.floor(this.s.quest)||0,0,4);this.s.chapter=Number.isInteger(this.s.chapter)?clamp(this.s.chapter,0,3):0;this.s.x=clamp(this.s.x,150,5100);this.s.hair=Number.isInteger(this.s.hair)&&this.s.hair>=0&&this.s.hair<4?this.s.hair:0;this.s.color=Number.isInteger(this.s.color)&&this.s.color>=0&&this.s.color<4?this.s.color:0;if(!('hair'in saved))this.s.hair=saved.avatar==='female'?3:0;this.s.playerName=Array.from(this.s.playerName.trim()).slice(0,8).join('');this.s.profileReady=!!this.s.playerName&&this.s.profileReady;for(const k of ['restored','stones','reflected','blessings','completed','clues','killed','crates','supplies','records','plans','lessonSeen','practiceDone','practiceFirst','testReviewed','researchAccepted','researchAnswers','researchDone','researchFirst'])this.s[k]=[...new Set((Array.isArray(this.s[k])?this.s[k]:[]).filter(x=>typeof x==='string'||typeof x==='number'))];for(const key of ['restored','stones','reflected','blessings'])this.s[key]=this.s[key].filter(x=>Number.isInteger(x)&&x>=0&&x<=3);this.s.journeys=Array.isArray(this.s.journeys)?this.s.journeys.filter(x=>x&&typeof x==='object'&&Number.isInteger(x.chapter)&&x.chapter>=0&&x.chapter<this.s.chapter).slice(-3):[];if(this.s.finished&&!this.s.stones.includes(this.s.chapter))this.s.stones.push(this.s.chapter);if(!('restored'in saved))this.s.restored=this.s.stones.filter(c=>c<this.s.chapter);this.s.energy=clamp(Number.isFinite(this.s.energy)?this.s.energy:100,0,this.maxEnergy());if(saved.blessingEdition!==2)this.s.hp+=this.maxHp()-6;this.s.hp=clamp(Number.isFinite(this.s.hp)?Math.floor(this.s.hp):6,1,this.maxHp());this.s.blessingEdition=2;if(!('assessmentEdition'in saved)&&this.s.testAnswers?.length)this.s.assessmentEdition=1;const phases=this.s.taskPhases;this.s.taskPhases={};for(let q=0;q<5;q++){if(!this.request(q))continue;const v=phases&&!Array.isArray(phases)?phases[q]:undefined;if(Number.isInteger(v)&&v>=0&&v<=2)this.s.taskPhases[q]=v;else if(!('taskPhases'in saved)&&this.s[this.request(q).collection].length)this.s.taskPhases[q]=2;}const answers=Array.isArray(this.s.testAnswers)?this.s.testAnswers:[];this.s.testAnswers=[];for(const a of answers.slice(0,5)){if(!Number.isInteger(a)||a<0||a>2)break;this.s.testAnswers.push(a);}}}
- content(){return this.s.chapter===3?FLOOD:this.s.chapter===2?DROUGHT:this.s.chapter===1?COLD:{name:'햇살마을',stone:'녹음의 수호석',nextName:'온샘마을',deliveryId:'delivery-time',bossName:'그늘을 삼킨 덩굴',charts:CHARTS,research:RESEARCH[0],requests:REQUESTS,quests:QUESTS,lessons:LESSONS,questions:QUESTIONS,final:FINAL_TEST,review:REVIEW_TEST};}
+ constructor(saved){this.s=initialState();if(saved&&saved.version===VERSION){for(const key of Object.keys(this.s))if(key in saved&&typeof saved[key]===typeof this.s[key])this.s[key]=saved[key];this.s.quest=clamp(Math.floor(this.s.quest)||0,0,4);this.s.chapter=Number.isInteger(this.s.chapter)?clamp(this.s.chapter,0,4):0;this.s.x=clamp(this.s.x,150,5100);this.s.hair=Number.isInteger(this.s.hair)&&this.s.hair>=0&&this.s.hair<4?this.s.hair:0;this.s.color=Number.isInteger(this.s.color)&&this.s.color>=0&&this.s.color<4?this.s.color:0;if(!('hair'in saved))this.s.hair=saved.avatar==='female'?3:0;this.s.playerName=Array.from(this.s.playerName.trim()).slice(0,8).join('');this.s.profileReady=!!this.s.playerName&&this.s.profileReady;for(const k of ['restored','stones','reflected','blessings','completed','clues','killed','crates','supplies','records','plans','lessonSeen','practiceDone','practiceFirst','testReviewed','researchAccepted','researchAnswers','researchDone','researchFirst'])this.s[k]=[...new Set((Array.isArray(this.s[k])?this.s[k]:[]).filter(x=>typeof x==='string'||typeof x==='number'))];for(const key of ['restored','stones','reflected','blessings'])this.s[key]=this.s[key].filter(x=>Number.isInteger(x)&&x>=0&&x<=4);this.s.journeys=Array.isArray(this.s.journeys)?this.s.journeys.filter(x=>x&&typeof x==='object'&&Number.isInteger(x.chapter)&&x.chapter>=0&&x.chapter<this.s.chapter).slice(-4):[];if(this.s.finished&&!this.s.stones.includes(this.s.chapter))this.s.stones.push(this.s.chapter);if(!('restored'in saved))this.s.restored=this.s.stones.filter(c=>c<this.s.chapter);this.s.energy=clamp(Number.isFinite(this.s.energy)?this.s.energy:100,0,this.maxEnergy());if(saved.blessingEdition!==2)this.s.hp+=this.maxHp()-6;this.s.hp=clamp(Number.isFinite(this.s.hp)?Math.floor(this.s.hp):6,1,this.maxHp());this.s.blessingEdition=2;if(!('assessmentEdition'in saved)&&this.s.testAnswers?.length)this.s.assessmentEdition=1;const phases=this.s.taskPhases;this.s.taskPhases={};for(let q=0;q<5;q++){if(!this.request(q))continue;const v=phases&&!Array.isArray(phases)?phases[q]:undefined;if(Number.isInteger(v)&&v>=0&&v<=2)this.s.taskPhases[q]=v;else if(!('taskPhases'in saved)&&this.s[this.request(q).collection].length)this.s.taskPhases[q]=2;}const answers=Array.isArray(this.s.testAnswers)?this.s.testAnswers:[];this.s.testAnswers=[];for(const a of answers.slice(0,5)){if(!Number.isInteger(a)||a<0||a>2)break;this.s.testAnswers.push(a);}}}
+ content(){return this.s.chapter===4?SNOW:this.s.chapter===3?FLOOD:this.s.chapter===2?DROUGHT:this.s.chapter===1?COLD:{name:'햇살마을',stone:'녹음의 수호석',nextName:'온샘마을',deliveryId:'delivery-time',bossName:'그늘을 삼킨 덩굴',charts:CHARTS,research:RESEARCH[0],requests:REQUESTS,quests:QUESTS,lessons:LESSONS,questions:QUESTIONS,final:FINAL_TEST,review:REVIEW_TEST};}
  request(q=this.s.quest){return this.content().requests?.[q]||null;}
  taskPhase(q=this.s.quest){return this.s.taskPhases[q]||0;}
  battleReady(q=this.s.quest){const r=this.request(q);return !!r&&(r.enemy==='boss'?this.s.bossDead:this.s.killed.filter(id=>String(id).startsWith(r.enemy+'-')).length>=r.count);}
@@ -3727,11 +4608,13 @@ export class Adventure {
  reflect(){if(!this.s.finished||!this.s.stones.includes(this.s.chapter)||this.s.reflected.includes(this.s.chapter))return false;this.s.reflected.push(this.s.chapter);return true;}
  bless(){if(!this.s.finished||!this.s.reflected.includes(this.s.chapter)||this.s.blessings.includes(this.s.chapter))return false;this.s.blessings.push(this.s.chapter);if(this.blessing().kind==='energy')this.s.energy=Math.min(this.maxEnergy(),this.s.energy+ENERGY.blessing);this.s.hp=this.maxHp();return true;}
  advanceVillage(){
-  if(this.s.chapter>=3||!this.s.finished||!this.s.blessings.includes(this.s.chapter))return false;
+  if(this.s.chapter>=4||!this.s.finished||!this.s.blessings.includes(this.s.chapter))return false;
   const nextChapter=this.s.chapter+1,archive={chapter:this.s.chapter,routeCleared:this.s.routeCleared,assessmentEdition:this.s.assessmentEdition,taskPhases:{...this.s.taskPhases}};for(const key of ['completed','clues','killed','crates','supplies','records','plans','lessonSeen','practiceDone','practiceFirst','testAnswers','testReviewed','researchAccepted','researchAnswers','researchDone','researchFirst'])archive[key]=[...this.s[key]];
   this.s.journeys=[...this.s.journeys.filter(j=>j.chapter!==this.s.chapter),archive];const keep={};for(const key of ['hair','color','styleVersion','playerName','profileReady','appearanceReady','xp','energy','sound','introSeen','restored','stones','reflected','blessings','journeys'])keep[key]=this.s[key];
   Object.assign(this.s,initialState(),keep,{chapter:nextChapter});this.s.hp=this.maxHp();return true;
  }
+ finaleReady(){return this.s.chapter===4&&this.s.finished&&this.s.restored.includes(4)&&this.s.blessings.includes(4)&&this.s.stones.length===5;}
+ finishAdventure(){if(!this.finaleReady()||this.s.endingSeen)return false;this.s.endingSeen=true;return true;}
  setProfile(hair,color,name){const clean=Array.from(String(name).trim().replace(/\s+/g,' ')).slice(0,8).join('');if(!clean||!Number.isInteger(hair)||!Number.isInteger(color)||hair<0||hair>=4||color<0||color>=4)return false;this.s.hair=hair;this.s.color=color;this.s.styleVersion=2;this.s.appearanceReady=true;this.s.playerName=clean;this.s.profileReady=true;return true;}
  routeReady(){return this.s.chapter===3&&this.s.quest===1&&this.s.accepted&&this.taskPhase()===2&&this.battleReady()&&this.s.practiceDone.includes(this.content().deliveryId);}
  finishRoute(){if(!this.routeReady()||this.s.routeCleared)return false;this.s.routeCleared=true;this.s.xp+=20;return true;}
@@ -3741,7 +4624,8 @@ export class Adventure {
  evidenceReady(){const s=this.s;if(s.chapter===3&&s.quest===1&&!s.routeCleared)return false;if(!s.accepted||s.finished||this.request()&&(this.taskPhase()<2||!this.battleReady()))return false;return [s.clues.length>=3,s.crates.length>=2&&s.killed.filter(x=>String(x).startsWith('dust-')).length>=4,s.supplies.length>=3&&s.killed.filter(x=>String(x).startsWith('thorn-')).length>=3,s.records.length>=3,s.bossDead&&s.plans.length>=3][s.quest];}
  lessonComplete(q=this.s.quest){return this.content().lessons[q].practice.every(p=>this.s.practiceDone.includes(p.id));}
  recordPractice(id,correct){const topic=this.content().lessons.findIndex(l=>l.practice.some(q=>q.id===id));if(topic<0||topic>this.s.learned)return false;if(!this.s.practiceFirst.some(a=>String(a).startsWith(id+':')))this.s.practiceFirst.push(id+':'+(correct?1:0));if(correct&&!this.s.practiceDone.includes(id))this.s.practiceDone.push(id);return !!correct;}
- recordTestAnswer(index,answer){if((this.s.quest<4&&!this.s.finished)||!this.lessonComplete(4)||index!==this.s.testAnswers.length||index>=5||!Number.isInteger(answer)||answer<0||answer>2)return false;this.s.testAnswers.push(answer);return true;}
+ finalReady(){return this.s.finished||this.s.quest===4&&this.evidenceReady();}
+ recordTestAnswer(index,answer){if(!this.finalReady()||index!==this.s.testAnswers.length||index>=5||!Number.isInteger(answer)||answer<0||answer>2)return false;this.s.testAnswers.push(answer);return true;}
  testScore(){return this.s.testAnswers.filter((a,i)=>a===this.content().final[i]?.correct).length;}
  recordReview(topic,correct){if(this.s.testAnswers.length!==5||!this.testGaps().includes(topic)||!correct)return false;if(!this.s.testReviewed.includes(topic))this.s.testReviewed.push(topic);return true;}
  testGaps(){return this.s.testAnswers.length===5?this.content().final.filter((q,i)=>this.s.testAnswers[i]!==q.correct).map(q=>q.topic):[];}
