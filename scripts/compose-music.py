@@ -4,19 +4,20 @@ libfluidsynth, ffmpeg and TimGM6mb.sf2; no hosted music-generation API.
 The handwritten motifs and arrangement below are the editable source score.
 """
 from pathlib import Path
-import ctypes as C,json,math,subprocess,hashlib
+import ctypes as C,json,math,subprocess,hashlib,argparse
 import numpy as np
 from scipy.io.wavfile import write
 ROOT=Path(__file__).resolve().parent.parent
-OUT=ROOT/'assets/music';OUT.mkdir(exist_ok=True)
+parser=argparse.ArgumentParser();parser.add_argument('--compact',action='store_true');args=parser.parse_args();COMPACT=args.compact
+OUT=ROOT/('assets/audio' if COMPACT else 'assets/music');OUT.mkdir(exist_ok=True)
 TMP=Path('/tmp/climate-town-music');TMP.mkdir(exist_ok=True)
-SR=32000;BARS=32
+SR=32000;BARS=16 if COMPACT else 32
 lib=C.CDLL('libfluidsynth.so.3')
 def bind(name,args,result=C.c_int):
  fn=getattr(lib,name);fn.argtypes=args;fn.restype=result;return fn
 ptr=C.c_void_p;I=C.c_int;F=C.c_float
 settings_new=bind('new_fluid_settings',[],ptr);num=bind('fluid_settings_setnum',[ptr,C.c_char_p,C.c_double]);integer=bind('fluid_settings_setint',[ptr,C.c_char_p,I]);new=bind('new_fluid_synth',[ptr],ptr);load=bind('fluid_synth_sfload',[ptr,C.c_char_p,I]);program=bind('fluid_synth_program_change',[ptr,I,I]);cc=bind('fluid_synth_cc',[ptr,I,I,I]);on=bind('fluid_synth_noteon',[ptr,I,I,I]);off=bind('fluid_synth_noteoff',[ptr,I,I]);render=bind('fluid_synth_write_float',[ptr,I,ptr,I,I,ptr,I,I]);delete=bind('delete_fluid_synth',[ptr],None);delsettings=bind('delete_fluid_settings',[ptr],None)
-SF=OUT/'source/TimGM6mb.sf2'
+SF=ROOT/'assets/music/source/TimGM6mb.sf2'
 if not SF.exists():SF=Path('/usr/share/sounds/sf2/TimGM6mb.sf2')
 # Scale degrees span two octaves. Every theme has its own eight-bar phrase.
 THEMES={
@@ -79,7 +80,7 @@ def make_events(t):
   phrase=THEMES[t['theme']][bar%8]
   # Third phrase is a contrasting answer; final phrase returns to the opening.
   phrase=list(phrase)
-  if 16<=bar<24:phrase=[d+2 if d<6 else d-2 for d in phrase]
+  if (8<=bar<16 if COMPACT else 16<=bar<24):phrase=[d+2 if d<6 else d-2 for d in phrase]
   if bar%8==7:phrase[-1]=0 if bar%16==15 else 1
   n=len(phrase);rhythms={1:[0],2:[0,2.25],3:[0,1.5,2.5],4:[0,1,2,3],5:[0,.75,1.5,2.5,3.25],6:[0,.5,1.25,2,2.75,3.25]};positions=rhythms[n]
   for j,d in enumerate(phrase):
@@ -89,7 +90,7 @@ def make_events(t):
    velocity=(62 if fast else 57)+(5 if t['bright'] else 0)+int(rng.integers(-4,5))
    note(0,degree(d),beat+start+.015,(end-start)*gate,velocity)
    # Sparse answering flute/horn, only in the last two phrases.
-   if bar>=16 and j==n-1 and t['rhythm'] not in ('study',):note(4,degree(d-2),beat+start+.04,(end-start)*.78,35)
+   if bar>=(8 if COMPACT else 16) and j==n-1 and t['rhythm'] not in ('study',):note(4,degree(d-2),beat+start+.04,(end-start)*.78,35)
   if fast or t['rhythm']=='finale' or t['bright']:
    for pos in (0,2):note(9,36,beat+pos,.12,38 if fast else 22)
    if fast:
@@ -126,8 +127,8 @@ def perform(t):
  seam=96;ramp=np.linspace(0,1,seam);head=clip[:seam].copy();tail=clip[-seam:].copy();common=(head+tail)/2
  clip[:seam]=head*ramp[:,None]+common*(1-ramp[:,None]);clip[-seam:]=tail*(1-ramp[:,None])+common*ramp[:,None]
  wav=TMP/(t['id']+'.wav');write(wav,SR,np.int16(np.clip(clip,-1,1)*32767))
- output=OUT/(t['id']+'.mp3');subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(wav),'-codec:a','libmp3lame','-q:a','4','-metadata','title='+t['title'],'-metadata','artist=Five Villages Guardians Original Score','-metadata','comment=Original handwritten score; rendered with TimGM6mb instruments',str(output)],check=True)
- report={**t,'file':t['id']+'.mp3','duration':length/SR,'bars':BARS,'sampleRate':SR,'peak':float(np.max(np.abs(clip))),'rms':float(np.sqrt(np.mean(clip**2))),'bytes':output.stat().st_size}
+ extension='.m4a' if COMPACT else '.mp3';output=OUT/(t['id']+extension);codec=['-codec:a','aac','-b:a','64k','-movflags','+faststart'] if COMPACT else ['-codec:a','libmp3lame','-q:a','4'];subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(wav),*codec,'-metadata','title='+t['title'],'-metadata','artist=Five Villages Guardians Original Score','-metadata','comment=Original handwritten score; rendered with TimGM6mb instruments',str(output)],check=True)
+ report={**t,'file':t['id']+extension,'duration':length/SR,'bars':BARS,'sampleRate':SR,'peak':float(np.max(np.abs(clip))),'rms':float(np.sqrt(np.mean(clip**2))),'bytes':output.stat().st_size}
  print(json.dumps({k:report[k] for k in ['id','duration','peak','rms','bytes']},ensure_ascii=False),flush=True);return report
 if __name__=='__main__':
  reports=[perform(t) for t in TRACKS];(OUT/'score.json').write_text(json.dumps(reports,ensure_ascii=False,indent=2)+'\n')

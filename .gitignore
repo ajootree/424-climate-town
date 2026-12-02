@@ -4,3 +4,5 @@ standalone.html
 *.zip
 .openai/
 .env*
+
+dist/

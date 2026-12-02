@@ -1,89 +1,89 @@
 // Original recorded instrument loops; scores and rendering source live in scripts/compose-music.py.
 export const MUSIC_TRACKS={
  "title": {
-  "file": "title.mp3",
+  "file": "title.m4a",
   "title": "다섯 마을의 약속",
-  "duration": 91.4285625
+  "duration": 45.71428125
  },
  "sun": {
-  "file": "sun.mp3",
+  "file": "sun.m4a",
   "title": "그늘을 찾아 걷는 길",
-  "duration": 85.33334375
+  "duration": 42.66665625
  },
  "sun-restored": {
-  "file": "sun-restored.mp3",
+  "file": "sun-restored.m4a",
   "title": "햇살이 머무는 광장",
-  "duration": 80.0
+  "duration": 40.0
  },
  "cold": {
-  "file": "cold.mp3",
+  "file": "cold.m4a",
   "title": "얼어붙은 장터",
-  "duration": 101.052625
+  "duration": 50.5263125
  },
  "cold-restored": {
-  "file": "cold-restored.mp3",
+  "file": "cold-restored.m4a",
   "title": "온기를 되찾은 장터",
-  "duration": 93.65853125
+  "duration": 46.82928125
  },
  "drought": {
-  "file": "drought.mp3",
+  "file": "drought.m4a",
   "title": "메마른 우물 곁에서",
-  "duration": 96.0
+  "duration": 48.0
  },
  "drought-restored": {
-  "file": "drought-restored.mp3",
+  "file": "drought-restored.m4a",
   "title": "다시 흐르는 물길",
-  "duration": 89.3023125
+  "duration": 44.65115625
  },
  "flood": {
-  "file": "flood.mp3",
+  "file": "flood.m4a",
   "title": "높은 둑길을 따라서",
-  "duration": 81.702125
+  "duration": 40.8510625
  },
  "flood-restored": {
-  "file": "flood-restored.mp3",
+  "file": "flood-restored.m4a",
   "title": "제자리로 돌아온 강",
-  "duration": 76.8
+  "duration": 38.4
  },
  "snow": {
-  "file": "snow.mp3",
+  "file": "snow.m4a",
   "title": "눈 속의 작은 등불",
-  "duration": 103.78378125
+  "duration": 51.89190625
  },
  "snow-restored": {
-  "file": "snow-restored.mp3",
+  "file": "snow-restored.m4a",
   "title": "다시 이어진 발자국",
-  "duration": 96.0
+  "duration": 48.0
  },
  "battle": {
-  "file": "battle.mp3",
+  "file": "battle.m4a",
   "title": "포탈 너머의 모험",
-  "duration": 68.5714375
+  "duration": 34.28571875
  },
  "boss": {
-  "file": "boss.mp3",
+  "file": "boss.m4a",
   "title": "수호석을 되찾는 용기",
-  "duration": 64.0
+  "duration": 32.0
  },
  "study": {
-  "file": "study.mp3",
+  "file": "study.m4a",
   "title": "기록을 읽는 작은 서재",
-  "duration": 106.66665625
+  "duration": 53.33334375
  },
  "curse": {
-  "file": "curse.mp3",
+  "file": "curse.m4a",
   "title": "별빛을 가린 저주",
-  "duration": 112.9411875
+  "duration": 56.47059375
  },
  "runner": {
-  "file": "runner.mp3",
+  "file": "runner.m4a",
   "title": "안전한 길을 찾아서",
-  "duration": 64.0
+  "duration": 32.0
  },
  "finale": {
-  "file": "finale.mp3",
+  "file": "finale.m4a",
   "title": "이어지는 빛과 우리의 내일",
-  "duration": 85.33334375
+  "duration": 42.66665625
  }
 };
 const VILLAGE_MUSIC=['sun','cold','drought','flood','snow'];
@@ -101,7 +101,7 @@ export function musicFor(view){
  return {id,duck:modalType==='dialog'||modalType==='travel'?.42:['menu','journal','collection','portal','restart'].includes(modalType)?.5:.8};
 }
 const bound=(n,a,b)=>Math.max(a,Math.min(b,n));
-// Feather the decoded loop edges, including MP3 boundary/filtering artifacts.
+// Feather the decoded loop edges, including codec boundary/filtering artifacts.
 export function softenLoop(buffer,duration){
  if(typeof buffer.getChannelData!=='function')return buffer;
  const end=Math.min(buffer.length-1,Math.round(Math.min(buffer.duration,duration)*buffer.sampleRate)-1),fade=Math.min(Math.round(buffer.sampleRate*.003),Math.floor(end/2));
@@ -130,7 +130,7 @@ export class MusicPlayer{
   if(this.cache.has(id)){const b=this.cache.get(id);this.cache.delete(id);this.cache.set(id,b);return b;}
   if(this.pending.has(id))return this.pending.get(id);
   const track=this.tracks[id];if(!track)throw new Error('Unknown music cue: '+id);
-  const job=(async()=>{const url=typeof EMBEDDED_MUSIC!=='undefined'?EMBEDDED_MUSIC[track.file]:`assets/music/${track.file}?v=music-26`;const response=await this.fetcher(url);if(!response.ok)throw new Error('Music unavailable: '+id);const buffer=await this.context.decodeAudioData(await response.arrayBuffer());softenLoop(buffer,track.duration);this.cache.set(id,buffer);while(this.cache.size>2)this.cache.delete(this.cache.keys().next().value);return buffer;})();
+  const job=(async()=>{const url=typeof EMBEDDED_MUSIC!=='undefined'?EMBEDDED_MUSIC[track.file]:`assets/audio/${track.file}?v=compact-27`;const response=await this.fetcher(url);if(!response.ok)throw new Error('Music unavailable: '+id);const buffer=await this.context.decodeAudioData(await response.arrayBuffer());softenLoop(buffer,track.duration);this.cache.set(id,buffer);while(this.cache.size>2)this.cache.delete(this.cache.keys().next().value);return buffer;})();
   this.pending.set(id,job);try{return await job;}finally{this.pending.delete(id);}
  }
  async switchTo(id,generation){
