@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {MusicPlayer,musicFor,MUSIC_TRACKS} from '../music.js';
+import {MusicPlayer,musicFor,MUSIC_TRACKS,softenLoop} from '../music.js';
 import {Adventure} from '../core.js';
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 function fakeAudio(){
@@ -29,4 +29,8 @@ test('음악 설정은 기존 저장을 이전하고 다음 마을·이어하기
 });
 test('원곡 17개의 악보·길이·MP3 자산과 재생 목록이 일치한다',()=>{
  const score=JSON.parse(readFileSync(new URL('../assets/music/score.json',import.meta.url)));assert.equal(score.length,17);for(const t of score){assert.equal(MUSIC_TRACKS[t.id].duration,t.duration);assert.equal(MUSIC_TRACKS[t.id].file,t.file);assert.ok(t.duration>=60);assert.ok(t.peak<.8);assert.ok(t.rms>.07&&t.rms<.1);const bytes=readFileSync(new URL('../assets/music/'+t.file,import.meta.url));assert.equal(bytes.length,t.bytes);assert.equal(bytes.subarray(0,3).toString(),'ID3');}
+});
+
+test('MP3 디코딩 뒤 루프 경계의 클릭을 줄이고 가운데 연주는 그대로 보존한다',()=>{
+ const channels=[new Float32Array(32000).fill(.4),new Float32Array(32000).fill(-.3)],b={length:32000,sampleRate:32000,duration:1,numberOfChannels:2,getChannelData:i=>channels[i]};assert.equal(softenLoop(b,.75),b);for(const a of channels){assert.equal(Math.abs(a[0]),0);assert.equal(Math.abs(a[23999]),0);assert.equal(a[24000],0);assert.ok(Math.abs(a[1000])>.29);assert.ok(Math.abs(a[24001])>.29);}assert.equal(softenLoop({duration:1},1).duration,1);
 });

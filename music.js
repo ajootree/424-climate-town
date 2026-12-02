@@ -101,6 +101,14 @@ export function musicFor(view){
  return {id,duck:modalType==='dialog'||modalType==='travel'?.42:['menu','journal','collection','portal','restart'].includes(modalType)?.5:.8};
 }
 const bound=(n,a,b)=>Math.max(a,Math.min(b,n));
+// Feather the decoded loop edges, including MP3 boundary/filtering artifacts.
+export function softenLoop(buffer,duration){
+ if(typeof buffer.getChannelData!=='function')return buffer;
+ const end=Math.min(buffer.length-1,Math.round(Math.min(buffer.duration,duration)*buffer.sampleRate)-1),fade=Math.min(Math.round(buffer.sampleRate*.003),Math.floor(end/2));
+ if(fade<2)return buffer;
+ for(let ch=0;ch<buffer.numberOfChannels;ch++){const samples=buffer.getChannelData(ch);for(let i=0;i<fade;i++){const gain=i/(fade-1);samples[i]*=gain;samples[end-i]*=gain;}if(end+1<samples.length)samples[end+1]=0;}
+ return buffer;
+}
 export class MusicPlayer{
  constructor({contextFactory,fetcher,tracks=MUSIC_TRACKS,clock=()=>Date.now()}={}){
   this.contextFactory=contextFactory||(()=>{const Ctor=globalThis.AudioContext||globalThis.webkitAudioContext;if(!Ctor)return null;try{return new Ctor({sampleRate:32000,latencyHint:'playback'});}catch{return new Ctor();}});
@@ -122,7 +130,7 @@ export class MusicPlayer{
   if(this.cache.has(id)){const b=this.cache.get(id);this.cache.delete(id);this.cache.set(id,b);return b;}
   if(this.pending.has(id))return this.pending.get(id);
   const track=this.tracks[id];if(!track)throw new Error('Unknown music cue: '+id);
-  const job=(async()=>{const url=typeof EMBEDDED_MUSIC!=='undefined'?EMBEDDED_MUSIC[track.file]:`assets/music/${track.file}?v=music-25`;const response=await this.fetcher(url);if(!response.ok)throw new Error('Music unavailable: '+id);const buffer=await this.context.decodeAudioData(await response.arrayBuffer());this.cache.set(id,buffer);while(this.cache.size>2)this.cache.delete(this.cache.keys().next().value);return buffer;})();
+  const job=(async()=>{const url=typeof EMBEDDED_MUSIC!=='undefined'?EMBEDDED_MUSIC[track.file]:`assets/music/${track.file}?v=music-26`;const response=await this.fetcher(url);if(!response.ok)throw new Error('Music unavailable: '+id);const buffer=await this.context.decodeAudioData(await response.arrayBuffer());softenLoop(buffer,track.duration);this.cache.set(id,buffer);while(this.cache.size>2)this.cache.delete(this.cache.keys().next().value);return buffer;})();
   this.pending.set(id,job);try{return await job;}finally{this.pending.delete(id);}
  }
  async switchTo(id,generation){

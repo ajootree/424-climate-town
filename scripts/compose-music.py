@@ -122,7 +122,7 @@ def perform(t):
  delete(synth);delsettings(st)
  clip=pcm[length:];clip-=clip.mean(axis=0)
  rms=float(np.sqrt(np.mean(clip**2)));gain=min(10**(-21/20)/max(rms,1e-6),.76/max(float(np.max(np.abs(clip))),1e-6));clip*=gain
- # A 3 ms equal-power seam blend avoids clicks without an audible silent gap.
+ # A 3 ms source seam blend; the player also feathers decoded MP3 loop edges.
  seam=96;ramp=np.linspace(0,1,seam);head=clip[:seam].copy();tail=clip[-seam:].copy();common=(head+tail)/2
  clip[:seam]=head*ramp[:,None]+common*(1-ramp[:,None]);clip[-seam:]=tail*(1-ramp[:,None])+common*ramp[:,None]
  wav=TMP/(t['id']+'.wav');write(wav,SR,np.int16(np.clip(clip,-1,1)*32767))

@@ -1,6 +1,6 @@
 # 다섯 마을 수호대
 
-초등 과학4-2 기후변화 단원을 바탕으로 만든 2D 횡스크롤 RPG입니다. [GitHub Pages에서 플레이](https://ajootree.github.io/424-climate-town/?v=music-25)할 수 있습니다. 빌드 없이 `index.html`을 제공하는 정적 사이트이며, GitHub Pages의 `main / (root)` 배포를 사용합니다.
+초등 과학4-2 기후변화 단원을 바탕으로 만든 2D 횡스크롤 RPG입니다. [GitHub Pages에서 플레이](https://ajootree.github.io/424-climate-town/?v=music-26)할 수 있습니다. 빌드 없이 `index.html`을 제공하는 정적 사이트이며, GitHub Pages의 `main / (root)` 배포를 사용합니다.
 
 ## 플레이 구간
 
