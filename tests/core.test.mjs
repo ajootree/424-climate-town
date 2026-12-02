@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Adventure,QUESTS,QUESTIONS,LESSONS,FINAL_TEST,REVIEW_TEST,ENERGY,COLD,DROUGHT,FLOOD,SNOW,CHARTS,RESEARCH,LINK_MISSION} from '../core.js';
+import {Adventure,QUESTS,QUESTIONS,LESSONS,FINAL_TEST,REVIEW_TEST,ENERGY,COLD,DROUGHT,FLOOD,SNOW,CHARTS,RESEARCH,LINK_MISSION,finalTestCheckpoint} from '../core.js';
 
 test('기력은 정답10 회복, 기본10·스킬25 소모로 조정한다',()=>{
  const g=new Adventure();assert.equal(ENERGY.attack,10);assert.equal(ENERGY.skill,25);assert.equal(ENERGY.charge,10);assert.ok(g.spend(100));assert.equal(g.spend(10),false);assert.equal(g.charge(false),0);assert.equal(g.charge(true),10);assert.ok(g.spend(10));assert.equal(g.s.energy,0);assert.equal(g.spend(25),false);for(let i=0;i<10;i++)g.charge(true);assert.equal(g.s.energy,100);
@@ -173,4 +173,8 @@ test('연결판은 카드 이동·오답 수정·정답 고정과 첫 시도를 
 test('연결판 원자료는 기존 수치와 일치하며 정답 카드가 각각 한 번씩 쓰인다',()=>{
  assert.equal(new Set(LINK_MISSION.cases.map(c=>c.activity)).size,5);assert.equal(new Set(LINK_MISSION.cases.map(c=>c.impact)).size,5);assert.deepEqual(LINK_MISSION.cases.map(c=>Number(c.year.slice(0,4))),[2014,2018,2022,2023,2025]);assert.equal(CHARTS.textbookDrought.rows[0][1],249);assert.equal(CHARTS.heatAnnual.series[0].values[0],31);for(const c of LINK_MISSION.cases){assert.ok(CHARTS[c.chart]?.source);assert.ok(c.limit);assert.ok(c.hint);}
  const broken=finalFixture({weaveStarted:true,weaveCompleted:true,weaveActivities:{bad:'outdoor'},weaveActivityOrder:['bad'],weaveFirst:['bad','heat-2018|outdoor|heat-work|extra'],graduationSeen:true,endingSeen:true});assert.equal(broken.s.weaveCompleted,false);assert.equal(broken.s.graduationSeen,false);assert.equal(broken.s.weaveFirst.length,0);assert.equal(new Set(broken.s.weaveActivityOrder).size,5);
+});
+
+test('마지막 테스트 체크포인트는 원래 진행을 바꾸지 않고 외형과 소리 설정을 유지한다',()=>{
+ const original=new Adventure({version:1,playerName:'이어온별',hair:3,color:2,profileReady:true,quest:1,energy:37,hp:4,music:false,sound:true});const before=original.serialize(),checkpoint=finalTestCheckpoint(JSON.parse(before));assert.equal(original.serialize(),before);const g=new Adventure(checkpoint);assert.equal(g.s.playerName,'이어온별');assert.equal(g.s.hair,3);assert.equal(g.s.color,2);assert.equal(g.s.music,false);assert.equal(g.s.energy,160);assert.equal(g.s.hp,8);assert.ok(g.weaveReady());assert.equal(g.s.weaveStarted,false);assert.equal(g.s.endingSeen,false);assert.equal(g.s.graduationSeen,false);assert.equal(g.s.x,4870);assert.equal(new Adventure(finalTestCheckpoint(null)).s.playerName,'수호대원');
 });

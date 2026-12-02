@@ -1,13 +1,17 @@
-import {Adventure, QUESTS, QUESTIONS, HAIRSTYLES, HAIR_COLORS, LESSONS, FINAL_TEST, REVIEW_TEST, ENERGY, LINK_MISSION, clamp} from './core.js?v=compact-27';
-import {MusicPlayer,musicFor} from './music.js?v=compact-27';
-import {IMAGE_FILES,SPRITE_DATA} from './asset-data.js?v=compact-27';
+import {Adventure, QUESTS, QUESTIONS, HAIRSTYLES, HAIR_COLORS, LESSONS, FINAL_TEST, REVIEW_TEST, ENERGY, LINK_MISSION, finalTestCheckpoint, clamp} from './core.js?v=final-test-28';
+import {MusicPlayer,musicFor} from './music.js?v=final-test-28';
+import {IMAGE_FILES,SPRITE_DATA} from './asset-data.js?v=final-test-28';
 
 const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d',{alpha:false});
-const SAVE_KEY='five-villages-sun-v1';
+const ORIGINAL_SAVE_KEY='five-villages-sun-v1';
+const FINAL_TEST_MODE=typeof location!=='undefined'&&new URLSearchParams(location.search).get('test')==='final';
+const SAVE_KEY=FINAL_TEST_MODE?ORIGINAL_SAVE_KEY+'-final-test':ORIGINAL_SAVE_KEY;
 const FONT_HEADING='"NEXON Lv1 Gothic","Malgun Gothic",sans-serif';
 const FONT_BODY='"NEXON Lv2 Gothic","Malgun Gothic",sans-serif';
 let saved=null;try{saved=JSON.parse(localStorage.getItem(SAVE_KEY));}catch{}
+if(FINAL_TEST_MODE&&!saved){let original=null;try{const raw=localStorage.getItem(ORIGINAL_SAVE_KEY);if(raw){original=JSON.parse(raw);localStorage.setItem(ORIGINAL_SAVE_KEY+'-before-final-test',raw);}}catch{}saved=finalTestCheckpoint(original);try{localStorage.setItem(SAVE_KEY,JSON.stringify(saved));}catch{}}
 let model=new Adventure(saved),s=model.s;
+function returnToOriginalGame(){save();const url=new URL(location.href);url.searchParams.delete('test');location.assign(url.href);}
 function content(){return model.content();}
 function cold(){return s.chapter===1;}
 function drought(){return s.chapter===2;}
@@ -430,7 +434,7 @@ function start(newGame=false){
   if(!s.playerName)s.playerName='수호대원';s.profileReady=true;s.appearanceReady=true;
   const started=s.introSeen||s.chapter>0||s.quest>0||s.accepted||s.finished;if(started)s.introSeen=true;mode=started?'play':'intro';scene=0;sceneTime=0;nameInput.blur();nameInput.hidden=true;
  }
- releaseOtherVillages();player={x:s.x,y:ground,vx:0,vy:0,dir:1,onGround:true,attack:0,cooldown:0,invincible:0};resetEnemies();tone();clearInput();syncCamera();if(!newGame){save();if(s.finished&&!s.restored.includes(s.chapter))beginRestoration();}
+ releaseOtherVillages();player={x:s.x,y:ground,vx:0,vy:0,dir:1,onGround:true,attack:0,cooldown:0,invincible:0};resetEnemies();tone();clearInput();syncCamera();if(!newGame){save();if(s.finished&&!s.restored.includes(s.chapter))beginRestoration();if(FINAL_TEST_MODE&&!modal){if(s.graduationSeen)openCertificate();else openFinale();}}
 }
 function finishIntro(){if(!s.profileReady){mode='create';return;}mode='play';s.introSeen=true;player.x=230;player.y=ground;s.x=230;syncCamera();save();}
 function nextScene(){if(intro[scene].blackout)return;const elapsed=Math.max(0,sceneTime-introDelay());if(!typingDone(introText(),elapsed)){sceneTime=(Array.from(introText()).length+1)/TYPE_SPEED+introDelay();return;}advanceScene();}
@@ -653,7 +657,7 @@ function drawMenu(){
   heading(label,x+43,y,25);button(s[toggle]?'켜짐':'꺼짐',x+w-207,y-22,165,44,()=>{s[toggle]=!s[toggle];syncMusic();save();},{size:23});hits[hits.length-1].label=label+' '+(s[toggle]?'끄기':'켜기');
   text(`음량 ${Math.round(s[key]*100)}%`,x+43,y+49,23,'#786147');button('−',x+w-207,y+27,77,45,()=>changeAudioVolume(key,-.1),{size:29});hits[hits.length-1].label=label+' 줄이기';button('+',x+w-119,y+27,77,45,()=>changeAudioVolume(key,.1),{size:27});hits[hits.length-1].label=label+' 키우기';
  }
- button('메뉴 닫고 모험 계속',W/2-210,503,420,54,closeMenu,{size:26});button('게임 시작 화면으로',W/2-190,570,380,48,()=>{save();modal=null;mode='title';saved={...s};},{size:24});
+ button('메뉴 닫고 모험 계속',W/2-210,503,420,54,closeMenu,{size:26});button(FINAL_TEST_MODE?'원래 진행으로 돌아가기':'게임 시작 화면으로',W/2-190,570,380,48,()=>{if(FINAL_TEST_MODE){returnToOriginalGame();return;}save();modal=null;mode='title';saved={...s};},{size:24});
 }
 
 function drawRestart(){const w=Math.min(670,W-60),x=(W-w)/2;panel(x,200,w,310);paragraphs('이 기기의 저장을 지우고\n새로 시작할까요?',W/2,270,w-70,32,45,'#49321e','center');button('새 모험 취소',W/2-250,400,225,62,()=>modal=null,{size:27});button('새로 시작',W/2+25,400,225,62,()=>{modal=null;start(true);},{size:27});}
@@ -750,5 +754,5 @@ function buildSharedAtlases(){buildAtlas(images.ribbon,1,1,['ribbon']);buildAtla
 }
 async function load(){const fontReady=document.fonts?Promise.all([
  document.fonts.load('700 28px "NEXON Lv1 Gothic"','가나다 ABC 123'),document.fonts.load('400 28px "NEXON Lv2 Gothic"','가나다 ABC 123'),document.fonts.load('700 28px "NEXON Lv2 Gothic"','가나다 ABC 123')
-]).catch(error=>console.warn('Using fallback fonts:',error)):Promise.resolve();await Promise.all([loadImages(BOOT_KEYS),fontReady]);buildAtlas(images.ribbon,1,1,['ribbon']);resize();document.querySelector('#loading').remove();mode='title';requestAnimationFrame(frame);}
+]).catch(error=>console.warn('Using fallback fonts:',error)):Promise.resolve();await Promise.all([loadImages(BOOT_KEYS),fontReady]);buildAtlas(images.ribbon,1,1,['ribbon']);resize();document.querySelector('#loading').remove();mode='title';requestAnimationFrame(frame);if(FINAL_TEST_MODE){document.title='마지막 단계 테스트 · 다섯 마을 수호대';start(false);}}
 load().catch(e=>{document.querySelector('#loading span').textContent='그림을 불러오지 못했어요. 새로고침해 주세요.';console.error('Asset load failed:',e);});
