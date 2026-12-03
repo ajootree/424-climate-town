@@ -1,4 +1,4 @@
-import {SCHOOL_REGIONS,searchSchools} from './cloud-save.js?v=school-save-37';
+import {SCHOOL_REGIONS,searchSchools} from './cloud-save.js?v=local-save-38';
 export class AccountUI{
  constructor({document,onSubmit,onClose,onChange=()=>{}}){this.root=document.querySelector('#account-shell');if(!this.root?.querySelector)return;this.form=this.root.querySelector('form');this.schoolInput=this.root.querySelector('[name=school]');this.region=this.root.querySelector('[name=region]');this.results=this.root.querySelector('#school-results');this.message=this.root.querySelector('#account-message');this.chosen=this.root.querySelector('#chosen-school');this.submit=this.root.querySelector('[type=submit]');this.toggle=this.root.querySelector('#account-toggle');this.confirm=this.root.querySelector('#password-confirm-row');this.register=false;this.school=null;this.epoch=0;this.searchAbort=null;this.onChange=onChange;
  for(const [value,label]of SCHOOL_REGIONS){const option=document.createElement('option');option.value=value;option.textContent=label;this.region.append(option);}
