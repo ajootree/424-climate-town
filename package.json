@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node scripts/build-static.mjs",
     "test": "node --test tests/*.test.mjs",
-    "check": "node --check game.js && node --check core.js && node --check music.js && node --check asset-data.js"
+    "check": "node --check game.js && node --check core.js && node --check music.js && node --check asset-data.js && node --check postgame.js"
   },
   "devDependencies": {
     "@napi-rs/canvas": "^1.1.1"

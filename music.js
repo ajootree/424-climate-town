@@ -96,7 +96,9 @@ export function musicFor(view){
  if(modalType==='finale')return {id:finaleStep>=1&&finaleStep<=5?VILLAGE_MUSIC[finaleStep-1]+'-restored':'finale',duck:paused?.18:.85};
  if(modalType==='restoration'||modalType==='blessing')return {id:'finale',duck:.85};
  if(READING_MUSIC.has(modalType))return {id:'study',duck:.52};
- if(modalType==='routeRun'||modalType==='routePrepare')return {id:'runner',duck:paused?.22:.85};
+ if(modalType==='bossTrial')return {id:'boss',duck:paused?.22:.85};
+ if(modalType==='climbTrial')return {id:'runner',duck:paused?.22:.8};
+ if(modalType==='routeRun'||modalType==='routePrepare'||modalType==='endlessRoad')return {id:'runner',duck:paused?.22:.85};
  const village=VILLAGE_MUSIC[chapter]||'sun',id=encounter?(boss?'boss':'battle'):village+(restored?'-restored':'');
  return {id,duck:modalType==='dialog'||modalType==='travel'?.42:['menu','journal','collection','portal','restart'].includes(modalType)?.5:.8};
 }
