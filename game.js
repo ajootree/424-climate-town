@@ -1,7 +1,7 @@
-import {Adventure, QUESTS, QUESTIONS, HAIRSTYLES, HAIR_COLORS, LESSONS, FINAL_TEST, REVIEW_TEST, ENERGY, LINK_MISSION, finalTestCheckpoint, clamp} from './core.js?v=sky-climb-34';
-import {MusicPlayer,musicFor} from './music.js?v=sky-climb-34';
-import {BossTrial,EndlessRoad,SkyClimb,POSTGAME_RULES} from './postgame.js?v=sky-climb-34';
-import {IMAGE_FILES,SPRITE_DATA} from './asset-data.js?v=sky-climb-34';
+import {Adventure, QUESTS, QUESTIONS, HAIRSTYLES, HAIR_COLORS, LESSONS, FINAL_TEST, REVIEW_TEST, ENERGY, LINK_MISSION, finalTestCheckpoint, clamp} from './core.js?v=sun-cast-35';
+import {MusicPlayer,musicFor} from './music.js?v=sun-cast-35';
+import {BossTrial,EndlessRoad,SkyClimb,POSTGAME_RULES} from './postgame.js?v=sun-cast-35';
+import {IMAGE_FILES,SPRITE_DATA} from './asset-data.js?v=sun-cast-35';
 
 const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d',{alpha:false});
 const ORIGINAL_SAVE_KEY='five-villages-sun-v1';
@@ -494,6 +494,31 @@ function updateBossMagic(dt){
  }
  bossMagic=bossMagic.filter(m=>m.phase!=='impact'||m.t<.4);
 }
+// The sun boss casts with its roots; no emblem is placed over its face.
+function drawBossActor(boss,x,flip=false,alpha=1,castTargetX=null){
+ if(viewChapter()!==0){sprite('boss',x,boss.y,220,flip,alpha);return;}
+ let sx=1,sy=1,angle=0;
+ if(boss.phase==='cast'){
+  const t=boss.phaseT||0,charge=t<.34?Math.sin(clamp(t/.34,0,1)*Math.PI/2):Math.max(0,1-(t-.34)/.35),flick=t>=.34&&t<.75?Math.sin((t-.34)/.41*Math.PI):0;
+  const direction=(castTargetX??boss.x-1)<boss.x?-1:1;sx=1+.022*charge;sy=1-.035*charge+.012*flick;angle=direction*(-.018*charge+.028*flick);
+ }else if(boss.phase==='warn'){const charge=clamp((boss.phaseT||0)/1.1,0,1);sx=1+.022*charge;sy=1-.04*charge;}
+ else if(boss.phase==='strike'){const release=1-clamp((boss.phaseT||0)/.3,0,1);sx=1-.012*release;sy=1+.025*release;}
+ ctx.save();ctx.translate(x,boss.y);ctx.rotate(angle);ctx.scale(sx,sy);sprite('boss',0,0,220,flip,alpha);ctx.restore();
+}
+function drawBossCasting(boss,spells,cameraX,warnTime,pulseSeal=true){
+ if(boss.phase!=='cast')return;
+ if(viewChapter()!==0){sprite('magicCast',boss.x-cameraX,boss.y-115,100+(pulseSeal?Math.sin((boss.phaseT||0)*5)*6:0),false,.85);return;}
+ const warnings=spells.filter(m=>m.phase==='warn');if(!warnings.length)return;
+ const direction=warnings[0].x<boss.x?-1:1,startX=boss.x+direction*132,startY=boss.y-82,aboveY=boss.y-330,chargeTime=.34,forkTime=.9;
+ for(const [i,m]of warnings.entries()){
+  const t=clamp(m.t,0,warnTime);if(i>0&&t<forkTime)continue;let x=startX,y=startY,size;
+  if(t<chargeTime){const p=t/chargeTime;size=26+38*p;y-=6*Math.sin(p*Math.PI/2);}
+  else if(t<forkTime){const p=(t-chargeTime)/(forkTime-chargeTime),ease=p*p*(3-2*p);size=64+62*p;y=startY-6+(aboveY-startY+6)*ease;}
+  else{const p=clamp((t-forkTime)/(warnTime-forkTime),0,1),ease=p*p*(3-2*p);size=126;x=startX+(m.x-startX)*ease;y=aboveY+(boss.y-440-aboveY)*ease;}
+  sprite('magicSeed',x-cameraX,y,size,false,i?clamp((t-forkTime)/.12,0,1):1);
+ }
+}
+
 function drawBossMagic(groundLayer){
  for(const m of bossMagic){const x=m.x-cam;if(groundLayer){if(m.phase!=='impact'){const pulse=.78+.18*Math.sin(m.t*9);ctx.save();ctx.globalAlpha=pulse;spriteRect('magicWarning',x-78,ground-17,156,49);ctx.restore();}}
   else if(m.phase==='fall')sprite('magicSeed',x,m.y,126);
@@ -507,7 +532,7 @@ function drawWorld(){drawBackground();drawBossMagic(true);for(const p of encount
  for(const n of npcs()){const x=n.x-cam;if(x<-150||x>W+150)continue;const ph=n.id==='chief'?115:108,blend=restorationProgress();if(blend>0&&!s.restored.includes(viewChapter())){sprite(n.art,x,ground,ph,false,1-blend);sprite(restoredPerson(n.art),x,ground,ph,false,blend);}else sprite(n.art,x,ground,ph);outlined(n.role,x,ground+23,20);hits.push({x:x-55,y:ground-120,w:110,h:150,fn:()=>{if(Math.abs(player.x-n.x)<140)talk(n);else notify('가까이 다가가서 이야기해요.',1.8);},label:n.role});const index=['chief','courier','caretaker','observer','chief'][s.quest];drawNpcQuest(n);}
  if(!encounter&&s.completed.includes(1)){sprite('crate',2290-cam,ground,52);sprite('crate',2333-cam,ground,44);}if(!encounter&&restorationProgress()<1&&(s.completed.includes(2)||s.quest===2)){if(snow()){for(const [id,art,x]of [['water','snowBoots',2455],['cups','snowShovel',2530],['cloth','snowBag',2620]])if(s.supplies.includes(id))sprite(art,x-cam,ground,65);}else if(flood()){for(const [id,art,x]of [['water','floodWater',2455],['cups','floodBlanket',2530],['cloth','floodBag',2620]])if(s.supplies.includes(id))sprite(art,x-cam,ground,65);}else if(drought()){for(const [id,art,x]of [['water','dryWater',2455],['cups','dryCloth',2530],['cloth','dryHose',2620]])if(s.supplies.includes(id))sprite(art,x-cam,ground,65);}else if(cold()){if(s.supplies.includes('water'))sprite('coldCoat',2455-cam,ground,65);if(s.supplies.includes('cups'))sprite('coldGloves',2530-cam,ground,50);if(s.supplies.includes('cloth'))sprite('coldPipe',2500-cam,ground,80);}else{if(s.supplies.includes('cloth'))sprite('clothShade',2500-cam,ground,150);if(s.supplies.includes('water'))sprite('water',2455-cam,ground,65);if(s.supplies.includes('cups'))sprite('crate',2530-cam,ground,50);}}
  for(const o of objects()){const x=o.x-cam;if(x<-120||x>W+120)continue;const isPortal=['portal','exit','road','route','warp'].includes(o.kind);const h=isPortal?155:o.kind==='stone'?112:o.kind==='clue'&&o.id==='resident'?105:o.art==='platform'?34:72;const bob=o.kind==='clue'?0:Math.sin(time*2+o.x)*3;sprite(o.art,x,o.y+bob,h);outlined(isPortal?(o.kind==='exit'?'마을로':o.kind==='warp'?'워프':'포탈'):o.kind==='clue'?'조사':o.kind==='research'?'자료 읽기':'발견!',x,o.y-h-19,21,'#ffe3a1');hits.push({x:x-58,y:o.y-h-18,w:116,h:h+38,fn:()=>{if(Math.abs(player.x-o.x)<140&&Math.abs(player.y-o.y)<130)interact(o);else notify('가까이 가서 살펴봐요.',1.8);},label:o.name});}
- for(const e of activeEnemies()){if(e.hp<=0||e.x-cam<-250||e.x-cam>W+250)continue;if(e.type==='boss'&&s.quest<4)continue;const h=e.type==='boss'?220:e.type==='dust'?67:74;const bob=e.type==='boss'&&e.phase==='warn'?Math.sin(time*20)*3:0;sprite(e.type,e.x-cam+bob,e.y,h,e.dir===1,e.hit>0?.6:1);if(e.type==='boss'){outlined(content().bossName,e.x-cam,e.y-h-54,26);drawResourceMeter(e.x-cam-155,e.y-h-36,310,32,e.hp/e.max,`보스 체력 ${e.hp} / ${e.max}`,'boss');if(e.phase==='cast'){sprite('magicCast',e.x-cam,e.y-115,100+Math.sin(e.phaseT*5)*6,false,.85);outlined('옆으로 피하기!',e.x-cam,e.y-h-90,27,'#ffe1a0');}if(e.phase==='warn'){spriteRect('magicWarning',e.x-cam-BOSS.slamRadius,ground-17,BOSS.slamRadius*2,49);}if(e.phase==='strike')spriteRect('magicImpact',e.x-cam-BOSS.slamRadius,ground-95,BOSS.slamRadius*2,105);if(e.phase==='warn')outlined('점프!',e.x-cam,e.y-h-90,29,'#ffe1a0');if(e.phase==='rest')outlined('공격 기회!',e.x-cam,e.y-h-90,25,'#e7f2c5');}}
+ for(const e of activeEnemies()){if(e.hp<=0||e.x-cam<-250||e.x-cam>W+250)continue;if(e.type==='boss'&&s.quest<4)continue;const h=e.type==='boss'?220:e.type==='dust'?67:74;const bob=e.type==='boss'&&e.phase==='warn'&&viewChapter()!==0?Math.sin(time*20)*3:0;if(e.type==='boss')drawBossActor(e,e.x-cam+bob,e.dir===1,e.hit>0?.6:1,bossMagic[0]?.x??player.x);else sprite(e.type,e.x-cam,e.y,h,e.dir===1,e.hit>0?.6:1);if(e.type==='boss'){outlined(content().bossName,e.x-cam,e.y-h-54,26);drawResourceMeter(e.x-cam-155,e.y-h-36,310,32,e.hp/e.max,`보스 체력 ${e.hp} / ${e.max}`,'boss');if(e.phase==='cast'){drawBossCasting(e,bossMagic,cam,BOSS.warnTime);outlined('옆으로 피하기!',e.x-cam,e.y-h-90,27,'#ffe1a0');}if(e.phase==='warn'){spriteRect('magicWarning',e.x-cam-BOSS.slamRadius,ground-17,BOSS.slamRadius*2,49);}if(e.phase==='strike')spriteRect('magicImpact',e.x-cam-BOSS.slamRadius,ground-95,BOSS.slamRadius*2,105);if(e.phase==='warn')outlined('점프!',e.x-cam,e.y-h-90,29,'#ffe1a0');if(e.phase==='rest')outlined('공격 기회!',e.x-cam,e.y-h-90,25,'#e7f2c5');}}
  drawThought();
  const art=playerPose();sprite(art,player.x-cam,player.y,110,player.dir<0,player.invincible>0&&Math.floor(time*9)%2?.45:1);
  drawBossMagic(false);
@@ -770,7 +795,7 @@ function drawTrialControls(boss=false){const by=H-104;spriteRect('joyBase',30,by
 function drawPostTrial(){const m=modal,r=m.run;if(m.type==='bossTrial')drawBossTrial(r);else if(m.type==='endlessRoad')drawEndlessRoad(r);else drawClimbTrial(r);button('일시정지',W-185,20,160,48,()=>{m.paused=true;clearInput();},{size:22,disabled:r.status!=='running'});if(m.paused||r.status!=='running')drawTrialOverlay();}
 function drawBossTrial(r){const p=r.player,b=r.boss,bg=[images.arena,images.winterArena,images.droughtArena,images.floodArena,images.snowArena][r.chapter],cx=clamp(p.x-W*.42,0,Math.max(0,2200-W));ctx.drawImage(bg,cx,0,W,H,0,0,W,H);
  for(const spell of r.magic){const x=spell.x-cx;if(spell.phase!=='impact')spriteRect('magicWarning',x-78,551,156,49);if(spell.phase==='fall')sprite('magicSeed',x,spell.y,126);if(spell.phase==='impact')sprite('magicImpact',x,580,100,false,1-spell.t/.4);}
- if(b.phase==='warn')spriteRect('magicWarning',b.x-cx-135,551,270,49);if(b.phase==='strike')spriteRect('magicImpact',b.x-cx-135,473,270,105);sprite('boss',b.x-cx,b.y,220,false,b.hit>0?.6:1);if(b.phase==='cast')sprite('magicCast',b.x-cx,453,100,false,.85);trialHero(r,p.x-cx,p.y);for(const f of r.floaters)outlined(f.text,f.x-cx,f.y,26,'#fff2bc');
+ if(b.phase==='warn')spriteRect('magicWarning',b.x-cx-135,551,270,49);if(b.phase==='strike')spriteRect('magicImpact',b.x-cx-135,473,270,105);drawBossActor(b,b.x-cx,false,b.hit>0?.6:1,r.magic[0]?.x??p.x);drawBossCasting(b,r.magic,cx,1.6,false);trialHero(r,p.x-cx,p.y);for(const f of r.floaters)outlined(f.text,f.x-cx,f.y,26,'#fff2bc');
  panel(15,12,264,140);for(let i=0;i<8;i++){ctx.globalAlpha=i<r.hp?1:.25;ui(305,59,65,60,27+i*29,24,28,26);}ctx.globalAlpha=1;drawResourceMeter(25,65,243,35,r.energy/160,`기력 ${Math.floor(r.energy)} / 160`,'energy');text('도전 전용 · 기력 자동 회복',147,118,17,'#526d45','center');heading(model.content(r.chapter).bossName,W/2,32,25,'#fff2ce','center');drawResourceMeter(W/2-190,58,380,36,b.hp/b.max,`보스 체력 ${b.hp} / ${b.max}`,'boss');outlined(`${r.runTime.toFixed(1)}초`,W-105,111,23);outlined(b.phase==='warn'?'충격파는 점프!':b.phase==='cast'?'낙하 표시를 피해요!':'공격 기회!',W/2,142,24,'#ffe1a0');drawTrialControls(true);}
 function drawEndlessRoad(r){ctx.drawImage(images.routeBg,0,0,W,H);for(const e of r.events.map(e=>({...e,p:(r.runTime-e.start)/e.travel})).filter(e=>e.p>=0&&e.p<1.1).sort((a,b)=>a.p-b.p))for(let lane=0;lane<3;lane++){if(lane===e.safe)continue;const at=routePoint(lane,e.p),h=20+(e.art==='routeBarrier'?130:85)*clamp(routeDepth(e.p),0,1.25);sprite(e.art,at.x,at.y,h,false,clamp((1.1-e.p)/.1,0,1));}const pos=routePoint(r.visualLane,1);drawRunnerHero(r,pos.x,620+Math.sin(r.runTime*18)*1.2);panel(W/2-230,15,460,111);heading('끝없는 우회길',W/2,48,29,'#49321e','center');text(`${r.distance}m · 안전 통과 ${r.passed}곳`,W/2,91,25,'#526d45','center');for(const [dir,key,x]of [[-1,'routeLeft',95],[1,'routeRight',W-95]]){spriteRect(key,x-51,H-112,102,102);hits.push({x:x-61,y:H-123,w:122,h:123,label:dir<0?'왼쪽 길':'오른쪽 길',fn:()=>r.step(dir)});}}
 function drawClimbTrial(r){const bg=images.arena;ctx.drawImage(bg,(bg.width-W)/2,0,W,H,0,0,W,H);veil(.14);const ox=(W-920)/2,cy=r.cameraY;for(const p of r.platforms){const y=p.y-cy;if(y<-60||y>800)continue;spriteRect('platform',ox+p.x,y-14,p.w,48);if(p.checkpoint&&p.index){sprite(p.index===r.total?'guardianMedal':'returnPortal',ox+p.x+(p.index===r.total?p.w/2:p.w-30),y,57);outlined(p.index===r.total?'정상':'쉼터',ox+p.x+p.w/2,y+26,20,'#fff5d2');}}
