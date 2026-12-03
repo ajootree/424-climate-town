@@ -1,5 +1,5 @@
 // Postgame games own their physics and resources; village blessings never enter these runs.
-export const POSTGAME_RULES={speed:190,jump:690,gravity:1600,bossHp:720,energy:160,hearts:8,energyRegen:18};
+export const POSTGAME_RULES={speed:190,jump:690,gravity:1600,bossHp:720,bossSlamRadius:300,energy:160,hearts:8,energyRegen:18};
 const pgClamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 function pgPlayer(x,y){return {x,y,vx:0,vy:0,dir:1,onGround:true,attack:0,cooldown:0,invincible:0,distance:0};}
 export class BossTrial{
@@ -11,7 +11,7 @@ export class BossTrial{
   if(b.phase==='rest'&&b.phaseT>=2.1){b.phaseT=0;if(b.turn++%2===0){b.phase='cast';const x=pgClamp(p.x,180,2020),targets=b.hp<=b.max/2?[x,x-210,x+210]:[x];this.magic=targets.map(x=>({x:pgClamp(x,180,2020),y:128,phase:'warn',t:0,hit:false}));}else b.phase='warn';}
   else if(b.phase==='cast'&&b.phaseT>=2.85){b.phase='rest';b.phaseT=0;}
   else if(b.phase==='warn'&&b.phaseT>=1.1){b.phase='strike';b.phaseT=0;}
-  else if(b.phase==='strike'){if(Math.abs(p.x-b.x)<135&&p.y>498)this.hurt();if(b.phaseT>=.3){b.phase='rest';b.phaseT=0;}}
+  else if(b.phase==='strike'){if(Math.abs(p.x-b.x)<POSTGAME_RULES.bossSlamRadius&&p.y>498)this.hurt();if(b.phaseT>=.3){b.phase='rest';b.phaseT=0;}}
   if(Math.abs(p.x-b.x)<38&&Math.abs(p.y-b.y)<85)this.hurt();
   for(const m of this.magic){m.t+=dt;if(m.phase==='warn'){if(m.t>=1.6){m.phase='fall';m.t=0;}continue;}if(m.phase==='fall'){const prev=m.y;m.y=128+440*Math.min(1,m.t/.75)**2;if(!m.hit&&Math.abs(p.x-m.x)<44&&m.y>=p.y-92&&prev-42<=p.y){this.hurt();m.hit=true;}if(m.t>=.75){m.phase='impact';m.t=0;if(!m.hit&&Math.abs(p.x-m.x)<62&&p.y>498){this.hurt();m.hit=true;}}}}
   this.magic=this.magic.filter(m=>m.phase!=='impact'||m.t<.4);for(const f of this.floaters){f.t-=dt;f.y-=25*dt;}this.floaters=this.floaters.filter(f=>f.t>0);
