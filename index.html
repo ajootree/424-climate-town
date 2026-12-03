@@ -10,7 +10,7 @@
   <link rel="preload" href="assets/fonts/optimized/nexon-lv1-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/optimized/nexon-lv2-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/optimized/nexon-lv2-bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=local-save-38">
+  <link rel="stylesheet" href="style.css?v=pin-39">
 </head>
 <body>
   <main id="game-shell" aria-label="다섯 마을 수호대 게임">
@@ -21,11 +21,12 @@
       <form autocomplete="off">
         <div class="account-school"><label for="school-name">학교</label><div class="school-search-row"><select name="region" aria-label="학교 지역"></select><input id="school-name" name="school" type="search" placeholder="학교 이름 검색" maxlength="40"><button id="school-search" type="button">검색</button></div><div id="school-results" aria-label="실제 학교 검색 결과"></div><p id="chosen-school"></p></div>
         <label>닉네임 <small>이름은 쓰지 않아요</small><input name="nickname" maxlength="8" minlength="2" required placeholder="예: 구름토끼" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-        <label>비밀번호 <small>8글자 이상</small><input name="password" type="password" minlength="8" maxlength="72" required autocomplete="current-password"></label>
-        <label id="password-confirm-row" hidden>비밀번호 한 번 더<input name="confirmPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password"></label>
+        <label>비밀번호 <small>숫자 4자리</small><input name="password" type="password" minlength="4" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" required autocomplete="current-password"></label>
+        <label id="password-confirm-row" hidden>비밀번호 한 번 더<input name="confirmPassword" type="password" minlength="4" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" autocomplete="new-password"></label>
+        <label id="password-warning-row" hidden><input name="acknowledged" type="checkbox"><span>비밀번호를 잊어버리면 찾을 수 없어요. 확인했어요.</span></label>
         <p id="account-message" role="status" aria-live="polite"></p><button class="account-submit" type="submit">내 모험 불러오기</button>
       </form>
-      <button id="account-toggle" type="button">처음 왔어요 · 새로 등록</button><p class="account-note">학교는 나이스 학교정보에서 골라요. 비밀번호는 이 기기에 남기지 않아요.</p>
+      <button id="account-toggle" type="button">처음 왔어요 · 새로 등록</button><p class="account-note">비밀번호를 잊어버리면 찾을 수 없어요.</p>
     </section>
     <div id="loading" role="status"><strong>다섯 마을 수호대</strong><span>그림과 모험을 준비하고 있어요…</span><progress id="load-progress" max="100" value="0"></progress></div>
     <div id="rotate"><strong>가로로 돌려주세요</strong><span>넓게 펼쳐지는 모험이 기다려요.</span></div>
@@ -35,6 +36,6 @@
       <button id="a-jump">점프</button><button id="a-attack">공격</button><button id="a-interact">대화 또는 조사</button><button id="a-charge">기력 충전</button>
     </div>
   </main>
-  <script type="module" src="game.js?v=local-save-38"></script>
+  <script type="module" src="game.js?v=pin-39"></script>
 </body>
 </html>

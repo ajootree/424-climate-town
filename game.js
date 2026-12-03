@@ -1,10 +1,10 @@
-import {Adventure, QUESTS, QUESTIONS, HAIRSTYLES, HAIR_COLORS, LESSONS, FINAL_TEST, REVIEW_TEST, ENERGY, LINK_MISSION, finalTestCheckpoint, clamp} from './core.js?v=local-save-38';
-import {MusicPlayer,musicFor} from './music.js?v=local-save-38';
-import {BossTrial,EndlessRoad,SkyClimb,POSTGAME_RULES} from './postgame.js?v=local-save-38';
-import {IMAGE_FILES,SPRITE_DATA} from './asset-data.js?v=local-save-38';
-import {CloudSave} from './cloud-save.js?v=local-save-38';
-import {CLOUD_CONFIG} from './cloud-config.js?v=local-save-38';
-import {AccountUI} from './account-ui.js?v=local-save-38';
+import {Adventure, QUESTS, QUESTIONS, HAIRSTYLES, HAIR_COLORS, LESSONS, FINAL_TEST, REVIEW_TEST, ENERGY, LINK_MISSION, finalTestCheckpoint, clamp} from './core.js?v=pin-39';
+import {MusicPlayer,musicFor} from './music.js?v=pin-39';
+import {BossTrial,EndlessRoad,SkyClimb,POSTGAME_RULES} from './postgame.js?v=pin-39';
+import {IMAGE_FILES,SPRITE_DATA} from './asset-data.js?v=pin-39';
+import {CloudSave} from './cloud-save.js?v=pin-39';
+import {CLOUD_CONFIG} from './cloud-config.js?v=pin-39';
+import {AccountUI} from './account-ui.js?v=pin-39';
 
 const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d',{alpha:false});
 const ORIGINAL_SAVE_KEY='five-villages-sun-v1';

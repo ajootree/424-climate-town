@@ -59,3 +59,14 @@ begin
 end $$;
 revoke all on function public.ct_save_checkpoint(jsonb,integer) from public,anon;
 grant execute on function public.ct_save_checkpoint(jsonb,integer) to authenticated;
+
+-- Stable game-specific HMAC key. Not available to browser/anonymous/authenticated roles.
+create table public.ct_pin_secret (
+ id smallint primary key default 1 check (id=1),
+ secret text not null default (gen_random_uuid()::text || gen_random_uuid()::text),
+ created_at timestamptz not null default now()
+);
+alter table public.ct_pin_secret enable row level security;
+revoke all on public.ct_pin_secret from public,anon,authenticated,service_role;
+grant select on public.ct_pin_secret to service_role;
+insert into public.ct_pin_secret(id) values(1);
