@@ -1,0 +1,1 @@
+export const CLOUD_CONFIG={endpoint:'https://paycsshgmkbxwwnwsqsx.supabase.co/functions/v1/climate-town',authUrl:'https://paycsshgmkbxwwnwsqsx.supabase.co/auth/v1',publicKey:'sb_publishable_0j5xgHYW_kzc-InVjMvgOQ_jWrveM34'};
