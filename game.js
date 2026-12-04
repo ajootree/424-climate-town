@@ -403,7 +403,7 @@ function leaveArena(){if(!encounter)return;const back=encounter.returnX;bossMagi
 function checkArenaClear(){if(encounter&&!encounter.cleared&&!enemiesLeft()){bossMagic=[];encounter.cleared=true;encounter.exitX=clamp(player.x+160,260,ARENA_WIDTH-150);notify('처치 완료! 마을로 돌아가자.',3);tone(880,.18);save();}}
 function syncNameInput(){nameInput.hidden=mode!=='create'||accountOpen;if(nameInput.hidden)return;const r=canvas.getBoundingClientRect();Object.assign(nameInput.style,{left:`${(W/2-180)/W*100}%`,top:`${542/H*100}%`,width:`${360/W*100}%`,height:`${41/H*100}%`,fontSize:`${29*r.height/H}px`});}
 function chooseStyle(kind,value){if(!['hair','color'].includes(kind)||!Number.isInteger(value)||value<0||value>3)return;s[kind]=value;profileError='';tone(540,.05);}
-function confirmCharacter(){if(cloud.profile)nameInput.value=cloud.profile.nickname;if(!model.setProfile(s.hair,s.color,nameInput.value)){profileError='닉네임을 적어줘! 이름은 쓰지 않아요.';return;}nameInput.blur();nameInput.hidden=true;clearInput();mode=s.introSeen?'play':'intro';scene=0;sceneTime=0;syncCamera();save();}
+function confirmCharacter(){if(cloud.profile)nameInput.value=cloud.profile.nickname;if(!model.setProfile(s.hair,s.color,nameInput.value)){profileError='별명을 적어 주세요.';return;}nameInput.blur();nameInput.hidden=true;clearInput();mode=s.introSeen?'play':'intro';scene=0;sceneTime=0;syncCamera();save();}
 function say(role,art,lines,done,doneLabel='대화 마치기'){clearInput();modal={type:'dialog',role,art,lines:Array.isArray(lines)?lines:[lines],index:0,elapsed:0,done,doneLabel};announce(modal.lines[0]);}
 function nextDialog(){const m=modal;if(!m||m.type!=='dialog')return;if(!typingDone(m.lines[m.index],m.elapsed)){m.elapsed=(Array.from(m.lines[m.index]).length+1)/TYPE_SPEED;return;}if(++m.index<m.lines.length){m.elapsed=0;announce(m.lines[m.index]);}else{modal=null;m.done?.();save();}}
 function startPractice(q,indices=null,done=null,actionLabel='선택 결과 확인하기'){
@@ -608,7 +608,7 @@ function drawCreate(){
  for(const [kind,title,labels,by] of [['hair','헤어스타일',HAIRSTYLES,154],['color','머리색',HAIR_COLORS,344]]){
   heading(title,rightX,by-24,25);for(let i=0;i<4;i++){const bx=rightX+i*(cw+gap),selected=s[kind]===i;panel(bx,by,cw,150);drawHead(kind==='hair'?i:s.hair,kind==='color'?i:s.color,bx+cw/2,by+100,76);heading(labels[i],bx+cw/2,by+116,19,selected?'#4e723d':'#69513a','center');if(selected)ui(300,199,55,58,bx+cw-29,by+5,22,23);hits.push({x:bx,y:by,w:cw,h:150,fn:()=>chooseStyle(kind,i),label:`${title}: ${labels[i]}`});}
  }
- text('닉네임 · 이름은 쓰지 않아요',W/2,515,24,'#5b4530','center');panel(W/2-210,533,420,56);if(profileError)text(profileError,W/2,607,19,'#a34d31','center');button('모험 시작',W/2-205,627,410,52,confirmCharacter,{size:28});button('시작 화면',x+23,56,120,40,()=>{nameInput.blur();mode='title';modal=null;},{size:20});
+ text('실명 대신 별명을 써 주세요',W/2,515,24,'#5b4530','center');panel(W/2-210,533,420,56);if(profileError)text(profileError,W/2,607,19,'#a34d31','center');button('모험 시작',W/2-205,627,410,52,confirmCharacter,{size:28});button('시작 화면',x+23,56,120,40,()=>{nameInput.blur();mode='title';modal=null;},{size:20});
 }
 function drawPortal(m){const w=Math.min(780,W-60),x=(W-w)/2,y=68;panel(x,y,w,584);ribbon('포탈 입장 준비',W/2-200,y-30,400);sprite('portal',x+135,y+275,188+Math.sin(time*1.6)*2);heading(m.portal.title,x+265,y+92,28);text(`남은 몬스터 ${enemiesLeft()}마리`,x+265,y+143,26);text(`체력 ${s.hp}/${model.maxHp()} · 기력 ${s.energy}/${model.maxEnergy()}`,x+265,y+193,24);
  text('체력 회복 완료',W/2,y+340,26,'#567249','center');text('기력이 부족하면 책 버튼으로 충전',W/2,y+393,24,'#7d6549','center');
