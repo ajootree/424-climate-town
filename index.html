@@ -15,12 +15,12 @@
 <body>
   <main id="game-shell" aria-label="다섯 마을 수호대 게임">
     <canvas id="game" tabindex="0" aria-label="횡스크롤 게임. 방향키로 이동, 스페이스로 점프, Z로 공격 또는 대화, X로 스킬, E로 대화, Q로 기력 충전."></canvas>
-    <input id="player-name" type="text" maxlength="8" placeholder="닉네임 (이름 금지)" aria-label="수호대 닉네임, 이름 사용 금지, 최대 8글자" autocomplete="off" autocapitalize="off" spellcheck="false" hidden>
+    <input id="player-name" type="text" maxlength="8" placeholder="예: 구름토끼" aria-label="실명 대신 별명을 써 주세요. 최대 8글자" autocomplete="off" autocapitalize="off" spellcheck="false" hidden>
     <section id="account-shell" role="dialog" aria-modal="true" aria-labelledby="account-title" hidden>
       <header><h2 id="account-title">내 모험 불러오기</h2><button type="button" id="account-close" aria-label="로그인 창 닫기">×</button></header>
       <form autocomplete="off">
         <div class="account-school"><label for="school-name">학교</label><div class="school-search-row"><select name="region" aria-label="학교 지역"></select><input id="school-name" name="school" type="search" placeholder="학교 이름 검색" maxlength="40"><button id="school-search" type="button">검색</button></div><div id="school-results" aria-label="실제 학교 검색 결과"></div><p id="chosen-school"></p></div>
-        <label>닉네임 <small>이름은 쓰지 않아요</small><input name="nickname" maxlength="8" minlength="2" required placeholder="예: 구름토끼" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <label>닉네임 <small>실명 대신 별명을 써 주세요</small><input name="nickname" maxlength="8" minlength="2" required placeholder="예: 구름토끼" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
         <label>비밀번호 <small>숫자 4자리</small><input name="password" type="password" minlength="4" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" required autocomplete="current-password"></label>
         <label id="password-confirm-row" hidden>비밀번호 한 번 더<input name="confirmPassword" type="password" minlength="4" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" autocomplete="new-password"></label>
         <label id="password-warning-row" hidden><input name="acknowledged" type="checkbox"><span>비밀번호를 잊어버리면 찾을 수 없어요. 확인했어요.</span></label>
